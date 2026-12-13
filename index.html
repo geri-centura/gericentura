@@ -138,7 +138,10 @@
     header{gap:12px}
   }
   @media (prefers-reduced-motion:reduce){
-    .js *,.js *::after{animation:none!important;clip-path:none!important;transform:none;stroke-dashoffset:0!important;fill-opacity:1!important}
+    /* Tanpa animasi: langsung tampilkan keadaan akhir. Jangan reset transform global,
+       supaya blok miring (skew) dan posisi judul tetap utuh. */
+    .js *,.js *::after{animation:none!important;clip-path:none!important;stroke-dashoffset:0!important;fill-opacity:1!important}
+    .js .slab i,.js .slab b{transform:none!important}
     .js .frame .sweep,.js .line::after{display:none}
   }
 
