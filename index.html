@@ -4,17 +4,262 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geri Centura · Coming soon</title>
+<meta name="theme-color" content="#0B0D0C">
+<meta name="description" content="Geri Centura, automotive marketing specialist. Coming soon.">
+<meta property="og:title" content="Geri Centura · Coming soon">
+<meta property="og:description" content="Automotive marketing specialist.">
+<meta property="og:image" content="https://gericentura.com/assets/coming-soon.jpg">
+<meta name="theme-color" content="#F4F6F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -6 160 82'%3E%3Crect x='-6' y='-6' width='160' height='82' fill='%230251B0'/%3E%3Cg transform='skewX(-14)' fill='%23D1FF42'%3E%3Cpath d='M18 0H78V17H35V53H61V43H47V30H78V70H18Z'/%3E%3Cpath d='M86 0H142V17H103V53H142V70H86Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-  html,body{height:100%;margin:0}
-  body{display:flex;align-items:center;justify-content:center;background:#f6f3ee;color:#2b2724;font-family:Georgia,"Times New Roman",serif;text-align:center}
-  h1{font-weight:400;font-size:clamp(2rem,6vw,3.5rem);letter-spacing:.04em;margin:0 0 .5rem}
-  p{font-family:system-ui,-apple-system,sans-serif;font-size:1rem;letter-spacing:.2em;text-transform:uppercase;color:#8a7f74;margin:0}
+  :root{
+    --ink:#0B0D0C;   /* Pit Black */
+    --blue:#0251B0;  /* Elite Blue */
+    --lime:#D1FF42;  /* Volt Lime */
+    --paper:#F4F6F2; /* Paper */
+    --muted:#5d635f;
+    --edge:clamp(28px,6vh,64px); /* jarak atas (ke logo) = jarak bawah (dari foto/email) */
+    --ease:cubic-bezier(.7,0,.2,1);
+    --pad:clamp(20px,6vw,104px);  /* margin kiri = kanan */
+    --gap:clamp(28px,9vw,150px);  /* ruang antara logo dan foto */
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    overflow-x:hidden;background:var(--paper);color:var(--ink);
+    font-family:Inter,system-ui,sans-serif;
+    min-height:100vh;display:flex;flex-direction:column;
+  }
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+  header{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:var(--edge) var(--pad) 0}
+  header a{color:var(--ink);text-decoration:none}
+  header a:hover{color:var(--blue)}
+  .logo{display:block;height:24px;width:auto;overflow:visible}
+  .logo .wm{font-family:Archivo,sans-serif;font-weight:900;font-style:italic;font-stretch:115%;font-variation-settings:"wdth" 115;font-size:64px;letter-spacing:-.01em;text-transform:uppercase;fill:#0B0D0C;stroke:#0B0D0C;stroke-width:1}
+  .ig{display:inline-flex;align-items:center;gap:8px}
+  .ig svg{width:18px;height:18px}
+
+  main{
+    flex:1;position:relative;
+    display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);
+    width:100%;margin:0 auto;
+    padding:var(--edge) var(--pad) var(--edge);
+  }
+  .left{display:flex;flex-direction:column;justify-content:space-between;padding:0;min-width:0}
+  .label{display:block;color:var(--blue)}
+
+  .left{container-type:inline-size}
+  .brands{list-style:none;margin:40px 0 0;padding:0;display:flex;flex-wrap:nowrap;align-items:center;gap:.75em;font-size:min(21.75px,calc(100cqw / 34.5))}
+  .brands img{display:block;height:1em;width:auto;filter:grayscale(1) contrast(1.15);opacity:.85;transition:filter .3s,opacity .3s}
+  .brands img:hover{filter:none;opacity:1}
+  .brands .deus img{height:1.15em}
+  .brands .repsol img{height:1.2em}
+  .brands .michelin img{height:.7em}
+  .brands .kawasaki img{height:.9em}
+  .brands .tall img{height:1.4em}
+
+  .contact{font-size:15px;margin:0}
+  .contact .mono{display:block;color:var(--muted);margin-bottom:8px}
+  .contact a{display:inline-block;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:500;padding:6px 12px;transition:background .3s,color .3s}
+  .contact a:hover{background:var(--blue);color:var(--paper)}
+
+  /* Foto + blok biru miring + garis lime */
+  .photo{position:relative;min-width:0;min-height:440px}
+  .slab{position:absolute;top:28px;bottom:28px;right:calc(18px + 12%);width:44%;transform:skewX(-14deg)}
+  .slab i{position:absolute;inset:0;background:var(--blue);transform-origin:bottom}
+  .slab b{position:absolute;top:0;bottom:0;right:-18px;width:18px;background:var(--lime);transform-origin:top}
+  .frame{position:absolute;top:0;bottom:0;left:0;height:100%;aspect-ratio:468/716;max-width:100%;overflow:hidden}
+  .frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform .8s var(--ease)}
+  .frame:hover img{transform:scale(1.08)}
+  .frame .sweep{position:absolute;top:-10%;bottom:-10%;left:0;width:22%;background:var(--lime);transform:skewX(-14deg) translateX(-260%)}
+
+  /* COMING SOON: satu baris, Archivo Expanded Black Italic, menyeberang ke foto */
+  h1{
+    position:absolute;z-index:2;left:var(--title-left,30%);right:auto;width:var(--title-w,auto);top:50%;transform:translateY(-50%);
+    margin:0;pointer-events:none;line-height:0;
+    font-size:clamp(36px,5vw,64px);
+  }
+  h1 svg{width:100%;height:auto;overflow:visible;display:block}
+  h1 text{
+    font-family:Archivo,sans-serif;font-weight:900;font-style:italic;font-stretch:125%;font-variation-settings:"wdth" 125;
+    font-size:100px;text-transform:uppercase;
+    fill:var(--ink);stroke:var(--ink);stroke-width:1.5;
+    pointer-events:visiblePainted;cursor:default;transition:fill .35s ease,stroke .35s ease;
+  }
+  /* Hover: tiap kata jadi Elite Blue, tanpa garis tepi */
+  h1 text:hover{fill:var(--blue)!important;stroke:var(--blue)!important}
+
+  /* ---------- Animasi masuk: garis-garis yang membentuk logo, kata dan foto ---------- */
+  .js .draw path,.js .draw text,.js h1 text{fill-opacity:0;stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600)}
+  .js .draw path{stroke:currentColor;stroke-width:1.2}
+  .go .draw path,.go .draw text,.go h1 text{animation:draw 1.3s var(--ease) forwards var(--d,0s),fill .5s ease forwards calc(var(--d,0s) + 1s)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes fill{to{fill-opacity:1}}
+
+  .js .slab i{transform:scaleY(0)}
+  .js .slab b{transform:scaleY(0)}
+  .go .slab i{animation:grow .9s var(--ease) forwards .15s}
+  .go .slab b{animation:grow .9s var(--ease) forwards .45s}
+  @keyframes grow{to{transform:scaleY(1)}}
+
+  .js .frame img{clip-path:inset(0 100% 0 0)}
+  .go .frame img{animation:wipe 1.1s var(--ease) forwards .55s}
+  .go .frame .sweep{animation:sweep 1.1s var(--ease) forwards .55s}
+  @keyframes wipe{to{clip-path:inset(-40% -40% -40% -40%)}}
+  @keyframes sweep{to{transform:skewX(-14deg) translateX(620%)}}
+
+  /* Elemen kecil: garis lime tipis menyapu, lalu isinya muncul */
+  .line{position:relative;display:inline-block}
+  .line>*{display:inline-block}
+  .line>.ig{display:inline-flex}
+  .js .line>*{clip-path:inset(-40% 140% -40% -40%)}
+  .js .line::after{content:"";position:absolute;top:-4px;bottom:-4px;left:0;width:3px;background:var(--lime);transform:skewX(-14deg);opacity:0}
+  .go .line>*{animation:wipe .7s var(--ease) forwards var(--d,0s)}
+  .go .line::after{animation:cursor .7s var(--ease) forwards var(--d,0s)}
+  @keyframes cursor{0%{left:0;opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
+
+  @media (max-width:760px){
+    :root{--edge:24px;--pad:22px}
+    main{grid-template-columns:1fr;gap:26px;padding:var(--edge) var(--pad) var(--edge)}
+    .photo{order:-1;min-height:0;height:clamp(260px,50svh,460px)}
+    .frame{width:80%;aspect-ratio:auto}
+    .slab{top:18px;bottom:18px;right:58px;width:34%}
+    .slab b{right:-10px;width:10px}
+    .left{justify-content:flex-start;gap:30px;padding-top:0}
+    h1{position:static;transform:none;margin:0;font-size:inherit}
+    h1 svg{width:100%;height:auto}
+    .brands{flex-wrap:wrap;gap:16px 22px;font-size:15px;margin-top:24px}
+    .contact .mono{margin-bottom:10px}
+    .logo{height:14px}
+    header{gap:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .js *,.js *::after{animation:none!important;clip-path:none!important;transform:none;stroke-dashoffset:0!important;fill-opacity:1!important}
+    .js .frame .sweep,.js .line::after{display:none}
+  }
+
+  /* ================= VERSI 2: background Pit Black ================= */
+  :root{--muted:#C7D1DD} /* Steel untuk teks sekunder */
+  body{background:var(--ink);color:var(--paper)}
+  header a{color:var(--paper)}
+  header a:hover{color:var(--lime)}
+  .logo .wm{fill:var(--paper);stroke:var(--paper)}
+  .label{color:#C7D1DD}
+  .brands img{filter:grayscale(1) brightness(0) invert(1);opacity:.75}
+  .brands img:hover{filter:grayscale(1) brightness(0) invert(1);opacity:1}
+  /* COMING = Paper, SOON = Volt Lime; hover tiap kata Elite Blue */
+  h1 #t1{fill:var(--paper);stroke:var(--paper)}
+  h1 #t2{fill:var(--lime);stroke:var(--lime)}
 </style>
+<script>document.documentElement.className='js'</script>
 </head>
 <body>
+  <header>
+    <a href="/" aria-label="Geri Centura">
+      <svg class="logo draw" viewBox="0 -2 640 74" role="img" aria-label="Geri Centura">
+        <path style="--d:.1s;color:#0251B0" fill="#0251B0" d="M14 0H30L16 70H0Z"/>
+        <path style="--d:.25s;color:#D1FF42" fill="#D1FF42" d="M36 0H52L38 70H22Z"/>
+        <text class="wm" x="64" y="58" style="--d:.35s">Geri Centura</text>
+      </svg>
+    </a>
+    <span class="line" style="--d:1.6s"><a class="mono ig" href="https://www.instagram.com/geri.centura/" target="_blank" rel="noopener" aria-label="Instagram @geri.centura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span style="text-transform:none">@geri.centura</span></a></span>
+  </header>
+
   <main>
-    <h1>Geri Centura</h1>
-    <p>Coming soon</p>
+    <h1 aria-label="Coming soon"><svg aria-hidden="true" viewBox="0 0 900 200"><text id="t1" x="0" y="88" style="--d:.9s">Coming</text><text id="t2" x="0" y="180" style="--d:1.1s">Soon</text></svg></h1>
+
+    <div class="left">
+      <div>
+        <span class="line" style="--d:1.2s"><span class="mono label">Automotive marketing specialist</span></span>
+        <ul class="brands" aria-label="Brands">
+          <li class="line tall" style="--d:1.45s"><img src="assets/logos/bmw-motorrad.svg" alt="BMW Motorrad"></li>
+          <li class="line michelin" style="--d:1.6s"><img src="assets/logos/michelin.svg" alt="Michelin"></li>
+          <li class="line kawasaki" style="--d:1.75s"><img src="assets/logos/kawasaki.svg" alt="Kawasaki"></li>
+          <li class="line repsol" style="--d:1.9s"><img src="assets/logos/repsol.svg" alt="Repsol"></li>
+          <li class="line deus" style="--d:2.05s"><img src="assets/logos/deus.svg" alt="Deus Ex Machina"></li>
+        </ul>
+      </div>
+
+      <p class="contact"><span class="line" style="--d:2.3s"><span><span class="mono">Contact</span><a href="mailto:team@gericentura.com">team@gericentura.com</a></span></span></p>
+    </div>
+
+    <div class="photo">
+      <div class="slab" aria-hidden="true"><i></i><b></b></div>
+      <div class="frame">
+        <img src="assets/coming-soon.jpg" alt="Geri Centura riding a trail bike through a water splash in Canggu, Bali" width="1120" height="1400">
+        <span class="sweep" aria-hidden="true"></span>
+      </div>
+    </div>
   </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var started = false;
+      function start() {
+        if (started) return; started = true;
+        try { measure(); } catch (e) {}
+        root.classList.add('go');
+      }
+      function fitBox(svg) {
+        var b = svg.getBBox();
+        svg.setAttribute('viewBox', [b.x - 4, b.y - 4, b.width + 12, b.height + 8].join(' '));
+      }
+      function measure() {
+        // Panjang garis untuk tiap bentuk, supaya garisnya "menggambar" tepat sekali.
+        document.querySelectorAll('.draw path').forEach(function (p) {
+          p.style.setProperty('--len', Math.ceil(p.getTotalLength()));
+        });
+        // Ukuran kotak SVG judul mengikuti teks setelah font termuat.
+        fitBox(document.querySelector('h1 svg'));
+        document.querySelectorAll('h1 text').forEach(function (t) { t.style.setProperty('--len', 900); });
+        // Logo: lebar kotak SVG mengikuti panjang tulisan GERI CENTURA.
+        var wm = document.querySelector('.logo .wm');
+        if (wm) { var b = wm.getBBox(); wm.ownerSVGElement.setAttribute('viewBox', '0 -2 ' + Math.ceil(b.x + b.width + 4) + ' 74'); wm.style.setProperty('--len', 1600); }
+        alignTitle();
+      }
+      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
+      setTimeout(start, 1200);
+      // Desktop: COMING dan SOON ditumpuk, rata kiri dengan logo Michelin.
+      // Ukurannya 2x versi satu baris (yang ujung kanannya masuk 100px ke foto).
+      function alignTitle() {
+        var main = document.querySelector('main');
+        var t1 = document.getElementById('t1'), t2 = document.getElementById('t2'), svg = t1.ownerSVGElement;
+        if (window.innerWidth <= 760) {
+          main.style.removeProperty('--title-w');
+          t2.removeAttribute('transform'); t2.setAttribute('y', 180); fitBox(svg); return;
+        }
+        var m = document.querySelector('.brands .michelin img'), d = document.querySelector('.brands .deus img'),
+            photo = document.querySelector('.photo');
+        if (!m || !d || !photo) return;
+        var mr = main.getBoundingClientRect(), mb = m.getBoundingClientRect(), db = d.getBoundingClientRect();
+        var mL = mb.left - mr.left, dL = db.left - mr.left, dR = db.right - mr.left;
+        var pL = photo.getBoundingClientRect().left - mr.left;
+        t2.removeAttribute('transform'); t2.setAttribute('y', 0);
+        var c = t1.getBBox(), so = t2.getBBox();
+        // COMING: mulai di tepi kiri Michelin dan berhenti 24px sebelum foto (tidak menembus).
+        var scale = (pL - 24 - mL) / c.width;                  // px per unit SVG, sama untuk SOON
+        // SOON: ukuran sama, mulai di Deus Ex Machina; kalau perlu digeser supaya minimal 35% menembus foto.
+        var sW = so.width * scale;
+        var start = Math.min(dL, pL - 0.65 * sW);
+        var dx = (start - mL) / scale + c.x - so.x;
+        var dy = 88 + 20 - so.y;                                // baris kedua tepat di bawah COMING
+        t2.setAttribute('transform', 'translate(' + dx + ' ' + dy + ')');
+        // Kotak SVG tanpa padding supaya tepi huruf pas dengan logo.
+        var b = svg.getBBox();
+        svg.setAttribute('viewBox', [c.x, b.y, b.width + (b.x - c.x), b.height].join(' '));
+        main.style.setProperty('--title-left', mL + 'px');
+        main.style.setProperty('--title-w', ((b.width + (b.x - c.x)) * scale) + 'px');
+      }
+      alignTitle();
+      window.addEventListener('load', alignTitle);
+      window.addEventListener('resize', alignTitle);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignTitle);
+    })();
+  </script>
 </body>
 </html>
