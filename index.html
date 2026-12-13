@@ -65,7 +65,7 @@
   .contact{font-size:15px;margin:0}
   .contact .mono{display:block;color:var(--muted);margin-bottom:8px}
   .contact a{display:inline-block;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:500;padding:6px 12px;transition:background .3s,color .3s}
-  .contact a:hover{background:var(--blue);color:var(--paper)}
+  @media (hover:hover){.contact a:hover{background:var(--blue);color:var(--paper)}}
 
   /* Foto + blok biru miring + garis lime */
   .photo{position:relative;min-width:0;min-height:440px}
@@ -74,7 +74,7 @@
   .slab b{position:absolute;top:var(--drop,56px);bottom:var(--tail,-28px);right:-18px;width:18px;background:var(--lime);transform-origin:top} /* lime turun sedikit, tidak sejajar dengan biru */
   .frame{position:absolute;top:0;bottom:0;left:0;height:100%;aspect-ratio:468/716;max-width:100%;overflow:hidden}
   .frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform .8s var(--ease)}
-  .frame:hover img{transform:scale(1.08)}
+  @media (hover:hover){.frame:hover img{transform:scale(1.08)}}
   .frame .sweep{position:absolute;top:-10%;bottom:-10%;left:0;width:22%;background:var(--lime);transform:skewX(-14deg) translateX(-260%)}
 
   /* COMING SOON: satu baris, Archivo Expanded Black Italic, menyeberang ke foto */
@@ -91,7 +91,8 @@
     pointer-events:visiblePainted;cursor:default;transition:fill .35s ease,stroke .35s ease;
   }
   /* Hover: tiap kata jadi Elite Blue, tanpa garis tepi */
-  h1 text:hover{fill:var(--blue)!important;stroke:var(--blue)!important}
+  /* Hanya di perangkat dengan mouse (di HP, tap tidak membuat warna "nyangkut") */
+  @media (hover:hover){h1 text:hover{fill:var(--blue)!important;stroke:var(--blue)!important}}
 
   /* ---------- Animasi masuk: garis-garis yang membentuk logo, kata dan foto ---------- */
   .js .draw path,.js .draw text,.js h1 text{fill-opacity:0;stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600)}
@@ -154,9 +155,9 @@
   .label{color:#C7D1DD}
   .brands img{filter:grayscale(1) brightness(0) invert(1);opacity:.75}
   .brands img:hover{filter:grayscale(1) brightness(0) invert(1);opacity:1}
-  /* COMING = Paper, SOON = Volt Lime; hover tiap kata Elite Blue */
+  /* COMING = Paper, SOON = Elite Blue; hover COMING jadi Elite Blue */
   h1 #t1{fill:var(--paper);stroke:var(--paper)}
-  h1 #t2{fill:var(--lime);stroke:var(--lime)}
+  h1 #t2{fill:var(--blue);stroke:var(--blue)}
 </style>
 <script>document.documentElement.className='js'</script>
 </head>
@@ -193,7 +194,7 @@
     <div class="photo">
       <div class="slab" aria-hidden="true"><i></i><b></b></div>
       <div class="frame">
-        <img src="assets/coming-soon.jpg" alt="Geri Centura riding a trail bike through a water splash in Canggu, Bali" width="1120" height="1400">
+        <img src="assets/coming-soon.jpg?v=3" alt="Geri Centura riding a trail bike through a water splash in Canggu, Bali" width="1120" height="1400">
         <span class="sweep" aria-hidden="true"></span>
       </div>
     </div>
