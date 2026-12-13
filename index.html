@@ -64,7 +64,7 @@
 
   .contact{font-size:15px;margin:0}
   .contact .mono{display:block;color:var(--muted);margin-bottom:8px}
-  .contact a{display:inline-block;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:500;padding:6px 12px;transition:background .3s,color .3s}
+  .contact a{display:inline-block;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:500;padding:6px 12px;border-radius:6px;transition:background .3s,color .3s}
   @media (hover:hover){.contact a:hover{background:var(--blue);color:var(--paper)}}
 
   /* Foto + blok biru miring + garis lime */
@@ -129,7 +129,8 @@
     .photo{order:-1;min-height:0;height:clamp(260px,50svh,460px)}
     .frame{width:80%;aspect-ratio:auto}
     .slab{top:18px;bottom:18px;right:58px;width:34%}
-    .slab b{right:-10px;width:10px;--drop:28px;--tail:-18px}
+    .slab b{right:-10px;width:10px;--drop:28px;--tail:0px}
+    .photo{overflow-y:clip} /* aksen tidak boleh keluar dari tinggi foto */
     .left{justify-content:flex-start;gap:30px;padding-top:0}
     h1{position:static;transform:none;margin:0;font-size:inherit}
     h1 svg{width:100%;height:auto}
@@ -155,9 +156,9 @@
   .label{color:#C7D1DD}
   .brands img{filter:grayscale(1) brightness(0) invert(1);opacity:.75}
   .brands img:hover{filter:grayscale(1) brightness(0) invert(1);opacity:1}
-  /* COMING = Paper, SOON = Elite Blue; hover COMING jadi Elite Blue */
+  /* COMING = Paper, SOON = Volt Lime; hover tiap kata jadi Elite Blue (hanya mouse) */
   h1 #t1{fill:var(--paper);stroke:var(--paper)}
-  h1 #t2{fill:var(--blue);stroke:var(--blue)}
+  h1 #t2{fill:var(--lime);stroke:var(--lime)}
 </style>
 <script>document.documentElement.className='js'</script>
 </head>
