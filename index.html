@@ -71,7 +71,7 @@
   .photo{position:relative;min-width:0;min-height:440px}
   .slab{position:absolute;top:28px;bottom:28px;right:calc(18px + 12%);width:44%;transform:skewX(-14deg)}
   .slab i{position:absolute;inset:0;background:var(--blue);transform-origin:bottom}
-  .slab b{position:absolute;top:0;bottom:0;right:-18px;width:18px;background:var(--lime);transform-origin:top}
+  .slab b{position:absolute;top:var(--drop,56px);bottom:var(--tail,-28px);right:-18px;width:18px;background:var(--lime);transform-origin:top} /* lime turun sedikit, tidak sejajar dengan biru */
   .frame{position:absolute;top:0;bottom:0;left:0;height:100%;aspect-ratio:468/716;max-width:100%;overflow:hidden}
   .frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform .8s var(--ease)}
   .frame:hover img{transform:scale(1.08)}
@@ -128,7 +128,7 @@
     .photo{order:-1;min-height:0;height:clamp(260px,50svh,460px)}
     .frame{width:80%;aspect-ratio:auto}
     .slab{top:18px;bottom:18px;right:58px;width:34%}
-    .slab b{right:-10px;width:10px}
+    .slab b{right:-10px;width:10px;--drop:28px;--tail:-18px}
     .left{justify-content:flex-start;gap:30px;padding-top:0}
     h1{position:static;transform:none;margin:0;font-size:inherit}
     h1 svg{width:100%;height:auto}
