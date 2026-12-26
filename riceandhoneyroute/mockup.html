@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Padi & Madu mockup HP</title>
-<meta name="claude:search" content="Mockup halaman produk Padi & Madu, rute motor di Tabanan, Bali. Landing page sinematik satu halaman: foto gunung dan sawah penuh layar dengan judul besar, pengendara motor saat senja, kartu geser, tumpukan poster, harga, dan FAQ di latar hitam.">
+<meta name="claude:search" content="Mockup halaman produk Padi & Madu, rute motor di Tabanan, Bali. Landing page interaktif: foto gunung dan sawah dengan judul serif, lebah yang mengikuti kursor, kartu yang mekar saat digulir, peta bernomor yang berganti gambar, pita bersilangan, harga, dan FAQ.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#121212">
@@ -16,11 +16,15 @@
 <!-- ===== AKHIR META PIXEL ===== -->
 
 <!-- Semua foto di assets/pexels/ adalah contoh dari Pexels. Ganti dengan foto dan video rute asli sebelum tayang. -->
+<script>document.documentElement.className="js"</script>
+<link rel="preload" href="assets/fonts/judul.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Inter;src:url(assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Judul;src:url(assets/fonts/judul.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Tulisan;src:url(assets/fonts/tulisan.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Poster;src:url(assets/fonts/poster.woff2) format("woff2");font-display:swap}
-:root{color-scheme:only dark;--hitam:#121212;--biru:#0A6CF0;--g:22px}
+:root{color-scheme:only dark;--hitam:#121212;--biru:#0A6CF0;--tua:#12372A;--madu:#FFC21A;--lemon:#E4F58A;--e:cubic-bezier(.2,.9,.25,1);--pegas:cubic-bezier(.3,1.7,.5,1);--g:22px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--hitam)}
 body{margin:0;background:var(--hitam);color:#fff;font:17px/1.4 Inter,system-ui,sans-serif;font-optical-sizing:auto;overflow-x:clip}
@@ -30,42 +34,104 @@ h2{font-size:clamp(39px,10.8vw,60px);line-height:1.06;font-weight:400;letter-spa
 .isi{max-width:1000px;margin-inline:auto;padding-inline:var(--g)}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 .biru{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:7px;background:var(--biru);color:#fff;font-weight:550;font-size:17px;letter-spacing:-.01em}
-.biru:active{filter:brightness(.88)}
+.biru{position:relative;overflow:hidden;transition:transform .35s var(--pegas)}.biru::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#fff0 35%,#ffffff6b 50%,#fff0 65%);transform:translateX(-110%)}.biru:hover::after{transform:translateX(110%);transition:transform .7s}.biru:active{filter:brightness(.88)}
 .cek{display:inline-block;border:1px dashed #ffffff80;border-radius:5px;padding:2px 8px;font-size:14px;color:#ffffffd0}
 
-.hero{position:relative;min-height:clamp(690px,100svh,900px);display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
-.hero picture{position:absolute;inset:0;z-index:-1}
-.hero picture img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.hero picture::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c161f59,#0c161f00 22%,#0a0f0a00 50%,#0a0f0a8c 78%,#0a0f0ab3)}
-nav{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;padding-block:18px}
-.logo{height:15px;width:auto;display:block}
-nav ul{display:none;gap:28px;font-size:14px}
-nav .putih{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border-radius:7px;background:#fff;color:var(--biru);font-weight:550;font-size:15px}
-.putih svg,.pojok svg{width:12px}
-h1{margin-top:clamp(34px,8svh,84px);text-align:center;font-weight:640;font-size:min(18.1vw,150px);line-height:.88;letter-spacing:-.037em;text-transform:uppercase}
-h1 span{display:block}
-.kaki{margin-top:auto;padding-top:150px;padding-bottom:26px;width:100%;display:grid;gap:22px}
-.kaki>div>p{font-size:23px;line-height:1.17;letter-spacing:-.02em;font-feature-settings:"cv11"}
-.kecil{display:flex;align-items:center;gap:12px;margin-top:15px;font-size:14px;line-height:1.3}
-.kecil span{display:flex}.kecil img{width:36px;height:36px;border-radius:50%;object-fit:cover;margin-left:-10px;border:1.5px solid #ffffffd9}.kecil img:first-child{margin:0}
-.panel{background:#5a625a80;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);border-radius:9px;padding:13px}
-.panel>p{display:inline-block;font-size:14.5px;font-weight:550;padding:0 1px 7px;border-bottom:1.5px solid #fff;margin-bottom:12px}
-.panel>div{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.kolom{background:#fff;color:#1b1b1b;border-radius:7px;min-height:54px;display:flex;align-items:center;gap:9px;padding:6px 9px;font-size:15px;line-height:1.2;letter-spacing:-.02em}
-.kolom i{flex:none;width:30px;height:30px;border-radius:6px;background:#f0f0f0;display:grid;place-items:center}.kolom svg{width:15px}
-.kolom small{display:block;font-size:13px;color:#666}
-.panel .biru{grid-column:1/-1}
-.kaki .ragu{font-size:14.5px;margin-top:8px;letter-spacing:0}.ragu a{font-weight:650;display:inline-block;padding:8px 0}
+/* tirai pembuka */
+.tirai{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+.tirai i{position:absolute;inset:0;animation:tirai .72s cubic-bezier(.7,0,.25,1) both}
+.tirai i:nth-child(1){background:var(--lemon);animation-delay:.24s}.tirai i:nth-child(2){background:var(--madu);animation-delay:.15s}.tirai i:nth-child(3){background:var(--tua);animation-delay:.06s}
+@keyframes tirai{to{transform:translate3d(101%,0,0);visibility:hidden}}
 
-.fakta{background:#fff;color:#111}
-.fakta ul{display:flex;align-items:center;justify-content:space-between;gap:34px;padding-block:27px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
-.fakta ul::-webkit-scrollbar{display:none}
-.fakta li{flex:none;font-size:19px;line-height:1.02;letter-spacing:-.03em}
-.fakta li:nth-child(1){font-weight:650;font-size:16px;color:#14285a}
-.fakta li:nth-child(2){font-weight:750}
-.fakta li:nth-child(3){font-weight:750;font-size:17px;letter-spacing:.05em;text-transform:uppercase}
-.fakta li:nth-child(4){font-weight:800;font-size:17px;letter-spacing:0;display:flex;gap:4px}.fakta li:nth-child(4){align-items:center}.fakta b{background:#111;color:#fff;padding:3px 6px}
-.fakta li:nth-child(5){font-weight:650;display:flex;align-items:center;gap:7px}.fakta li:nth-child(5)::before{content:"";width:17px;height:17px;border-radius:50%;background:#111}
+/* pembuka */
+.hero{position:relative;height:clamp(660px,100svh,940px);isolation:isolate;overflow:hidden;background:#16241f;display:flex;flex-direction:column;align-items:center;text-align:center}
+.foto{position:absolute;inset:-7% -6%;z-index:-2;will-change:transform}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;animation:masuk 2.2s var(--e) both}
+@keyframes masuk{from{transform:scale(1.28)}}
+.foto.depan{z-index:-1;-webkit-mask:linear-gradient(#0000 50%,#000 64%);mask:linear-gradient(#0000 50%,#000 64%)}
+.foto.belakang::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c161f73,#0c161f33 40%,#0a0f0a00 60%)}
+.lari{overflow:hidden;white-space:nowrap;width:100%}
+.lari>div{display:flex;width:max-content;will-change:transform}
+.lari span{display:flex;align-items:center;flex:none}
+.atas{background:var(--lemon);color:var(--tua);font-size:13px;font-weight:750;letter-spacing:-.01em;text-transform:uppercase;padding:8px 0}
+.atas span{padding-right:30px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 14px;position:relative;z-index:3}
+nav>a{font-size:14px;font-weight:750;text-transform:uppercase;letter-spacing:-.01em;min-height:44px;display:flex;align-items:center;position:relative}
+nav>a::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--e)}
+nav>a:hover::after{transform:scaleX(1);transform-origin:left}
+nav div{display:flex;gap:7px}
+.pil{position:relative;overflow:hidden;display:flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:99px;background:#fff;color:#1d1830;border:2px solid #1d1830;font-size:13px;font-weight:750;text-transform:uppercase;letter-spacing:-.01em;transition:transform .35s var(--pegas);isolation:isolate}
+.pil::before{content:"";position:absolute;z-index:-1;inset:-2px;background:var(--madu);transform:translateY(105%) skewY(-8deg);transition:transform .4s var(--e)}
+.pil svg{width:9px;height:9px}
+.merek{font:400 clamp(43px,11.5vw,62px)/1 Tulisan,cursive;rotate:-8deg;margin-top:2px;position:relative;z-index:2;-webkit-text-stroke:.6px #fff;text-shadow:0 2px 18px #0005;transition:rotate .5s var(--pegas),scale .5s var(--pegas)}
+.merek:hover{rotate:5deg;scale:1.1}
+h1{margin:clamp(20px,5.2svh,58px) 14px 0;font:400 min(12.3vw,62px)/.97 Judul,Georgia,serif;letter-spacing:-.025em;text-transform:uppercase;-webkit-text-stroke:.018em #fff;text-wrap:balance;text-shadow:0 2px 26px #0006;cursor:default}
+.kata{display:inline-block;white-space:nowrap}
+.kata i{display:inline-block;font-style:normal;transition:transform .45s var(--pegas)}
+.hero .kecil{margin:16px 26px 0;max-width:27em;font-size:13.5px;line-height:1.42;font-weight:750;text-transform:uppercase;letter-spacing:-.005em;text-shadow:0 1px 12px #0009}
+.mulai{display:inline-flex;gap:4px;margin-top:22px;position:relative;z-index:3;color:#1d1830}
+.mulai span{display:grid;place-items:center;height:54px;border-radius:99px;background:#fff;border:2px solid #1d1830;transition:transform .4s var(--pegas),background .25s}
+.mulai span:first-child{padding:0 28px;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:-.01em}
+.mulai span:last-child{width:54px;overflow:hidden}.mulai svg{width:18px;grid-area:1/1;transition:transform .4s var(--e)}.mulai svg+svg{transform:translate(-32px,32px)}
+@media(hover:hover){.pil:hover::before{transform:none}.pil:hover{transform:translateY(-2px) rotate(-2deg)}
+.mulai:hover span{background:var(--madu)}.mulai:hover span:first-child{transform:translateX(-5px) rotate(-2deg)}.mulai:hover span:last-child{transform:translateX(5px) scale(1.1)}
+.mulai:hover svg:first-child{transform:translate(32px,-32px)}.mulai:hover svg+svg{transform:none}}
+.js .naik{animation:naik .75s var(--e) both;animation-delay:calc(.62s + var(--d)*.085s)}
+@keyframes naik{from{transform:translateY(75%) rotate(5deg);opacity:0}}
+.cap{position:absolute;z-index:4;width:104px;height:104px;display:grid;place-content:center;color:#1d1830;font:400 14px/1 Judul,serif;text-transform:uppercase;cursor:default;rotate:var(--r);transition:rotate .6s var(--pegas),scale .6s var(--pegas)}
+.cap:hover{rotate:calc(var(--r)*-1.4);scale:1.14}
+.cap svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;filter:drop-shadow(0 5px 9px #0004)}
+.cap b{display:block;font-weight:400;font-size:38px;line-height:.95;letter-spacing:-.03em;padding-bottom:.13em}.cap small{font-size:13px;line-height:1.1}
+.cap.a{--r:-9deg;left:12px;bottom:58px}.cap.b{--r:8deg;right:12px;bottom:84px}
+.js .cap{animation:tempel .55s var(--pegas) both;animation-delay:1.35s}.js .cap.b{animation-delay:1.5s}
+@keyframes tempel{from{transform:scale(2.2);opacity:0}}
+/* pembatas miring */
+.miring{position:absolute;z-index:3;left:0;right:0;bottom:-1px;height:58px;overflow:hidden;pointer-events:none}
+.miring i{position:absolute;left:-120px;right:-120px;bottom:0;height:var(--t);background:var(--p) 0 0/72px 100% repeat-x;animation:miring var(--w) linear infinite}
+.miring i:nth-child(1){--t:58px;--w:5s;--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 58' preserveAspectRatio='none'%3E%3Cpath d='M0 58V44L58 0L72 44V58Z' fill='%23E4F58A'/%3E%3C/svg%3E")}
+.miring i:nth-child(2){--t:46px;--w:3.6s;--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46V36L58 0L72 36V46Z' fill='%23FFC21A'/%3E%3C/svg%3E")}
+.miring i:nth-child(3){--t:34px;--w:2.6s;--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34V31L58 0L72 31V34Z' fill='%2312263a'/%3E%3C/svg%3E")}
+@keyframes miring{to{transform:translate3d(72px,0,0)}}
+
+/* lebah pengikut */
+.lebah{position:fixed;z-index:20;left:0;top:0;width:34px;height:34px;margin:-17px;pointer-events:none;will-change:transform;opacity:0;transition:opacity .5s}
+.lebah.ada{opacity:1}.lebah svg{width:100%;overflow:visible;display:block}
+.lebah .w{animation:kepak .09s linear infinite alternate;transform-origin:20px 15px}@keyframes kepak{from{transform:scaleY(.45)}to{transform:scaleY(1.05)}}
+
+/* gerakan muncul */
+.js [data-m]{opacity:0;transform:var(--dari);transition:transform .95s var(--e),opacity .6s;transition-delay:calc(var(--i,0)*90ms)}
+.js [data-m=kiri]{--dari:translateX(-90px) rotate(-5deg)}.js [data-m=kanan]{--dari:translateX(90px) rotate(5deg)}.js [data-m=atas]{--dari:translateY(-70px)}.js [data-m=bawah]{--dari:translateY(80px)}.js [data-m=depan]{--dari:scale(1.7) rotate(8deg)}.js [data-m=belakang]{--dari:scale(.35) rotate(-14deg)}
+.js [data-m].in{opacity:1;transform:none}
+.js h2 .kata{opacity:0;transform:translateY(70%) rotate(7deg);transition:transform .8s var(--e),opacity .45s;transition-delay:calc(var(--i)*70ms)}.js h2.in .kata{opacity:1;transform:none}
+
+/* peta terkunci */
+.peta{height:430svh;position:relative}
+.layar{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:var(--lemon);color:var(--tua);display:flex;align-items:center}
+.layar .isi{width:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;height:min(100%,860px);padding-block:20px 18px}
+.gambar{position:relative;min-height:0}
+.gambar img{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.55) rotate(-24deg);transition:transform .75s var(--e),opacity .4s}
+.gambar img.on{opacity:1;transform:none;transition:transform .9s var(--pegas),opacity .3s}.gambar img.lewat{transform:scale(1.35) rotate(18deg)}
+.nomor li{display:grid;grid-template-columns:44px 1fr;gap:14px;position:relative;padding-bottom:13px;opacity:.42;transition:opacity .4s,transform .6s var(--e);cursor:pointer}
+.nomor li.on{opacity:1}.nomor li.kini{transform:translateX(8px)}
+.nomor i{width:44px;height:44px;border:2px solid;border-radius:50%;display:grid;place-items:center;font:400 16px/1 Judul,serif;transition:background .4s,color .4s,scale .5s var(--pegas)}
+.nomor .kini i{background:var(--tua);color:#fff;border-color:var(--tua);scale:1.1}
+.nomor li:not(:last-child)::before,.nomor li:not(:last-child)::after{content:"";position:absolute;left:21px;top:46px;bottom:-2px;width:2px;background:currentColor;opacity:.3}
+.nomor li::after{opacity:1!important;transform:scaleY(var(--p,0));transform-origin:top}
+.nomor h3{font:400 23px/1.05 Judul,serif;text-transform:uppercase;letter-spacing:-.02em}
+.nomor p{font-size:15px;line-height:1.32;margin-top:4px;font-weight:500}
+.logo{height:15px;width:auto;display:block}.pojok svg{width:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* jalan dengan motor kecil */
+.gelap{position:relative;isolation:isolate;overflow:clip}
+.aspal{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+
+/* pita silang */
+.silang{position:relative;height:230px;margin-top:90px;overflow:clip}
+.silang .lari{position:absolute;left:-5%;width:110%;font:400 34px/1 Judul,serif;text-transform:uppercase;letter-spacing:-.02em;padding:13px 0;transition:rotate .7s var(--pegas)}
+.silang .lari span{gap:26px;padding-right:26px}.silang svg{width:27px;height:27px}
+.silang .lari:nth-child(1){background:var(--tua);top:42px;rotate:3deg}.silang .lari:nth-child(2){background:var(--lemon);color:var(--tua);top:112px;rotate:-5deg}.silang .lari:nth-child(3){background:var(--madu);color:var(--tua);top:80px;rotate:-1.5deg}
+.silang:hover .lari:nth-child(1){rotate:-4deg}.silang:hover .lari:nth-child(2){rotate:4deg}.silang:hover .lari:nth-child(3){rotate:1.5deg}
 
 .senja{position:relative;isolation:isolate;padding-top:72px;text-align:center}
 .senja picture{position:absolute;z-index:-2;inset:0;overflow:hidden}.senja{background:linear-gradient(#12263a,#1f384c 210px,var(--hitam) 600px)}.senja picture img{position:absolute;top:135px;left:50%;transform:translateX(-46%);width:max(118%,460px);height:auto;aspect-ratio:2460/2700;-webkit-mask:var(--m);mask:var(--m);--m:linear-gradient(#0000,#000 22%,#000 74%,#0000 99%)}
@@ -77,9 +143,10 @@ h1 span{display:block}
 .panah button:disabled{background:#ffffff80}.panah svg{width:11px}
 .kartu{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:var(--g);scroll-padding-inline:var(--g)}
 .kartu::-webkit-scrollbar{display:none}
-.kartu li{position:relative;flex:0 0 min(74vw,290px);aspect-ratio:355/434;border-radius:8px;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;padding:17px;isolation:isolate}
-.kartu li>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
-.kartu li::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#000000a8,#00000080 18%,#0000 42%,#0000 48%,#121212d9 86%)}
+.kartu{padding-block:44px;margin-block:-44px}.kartu li{flex:0 0 min(74vw,290px);scroll-snap-align:start;position:relative;perspective:900px;z-index:calc(3 - var(--n))}.js .kartu li{transform:translateX(calc((1 - var(--k,1))*var(--n)*-92%)) rotate(calc((1 - var(--k,1))*(var(--n)*9deg - 7deg)))}
+.lembar{position:relative;aspect-ratio:355/434;border-radius:8px;overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out;display:flex;flex-direction:column;justify-content:space-between;padding:17px;isolation:isolate}
+.lembar>img{position:absolute;inset:-6%;z-index:-1;width:112%;height:112%;object-fit:cover;transform:translate(var(--gx,0),var(--gy,0)) scale(var(--gz,1));transition:transform .5s ease-out}
+.lembar::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#000000a8,#00000080 18%,#0000 42%,#0000 48%,#121212d9 86%)}
 .kartu h3{font-size:19px;line-height:1.2;font-weight:500;letter-spacing:.005em;padding-right:46px}
 .kartu h3+p{font-size:14px;margin-top:4px}
 .pojok{position:absolute;right:15px;top:16px;width:34px;height:34px;border-radius:6px;background:#fff;color:var(--biru);display:grid;place-items:center}.pojok::after{content:"";position:absolute;inset:-6px}
@@ -90,15 +157,16 @@ h1 span{display:block}
 .siap{padding-top:92px}
 .siap .isi{display:grid;gap:56px}
 .langkah{margin-top:42px}
-.langkah button{width:100%;border:0;border-bottom:1px solid #ffffff38;background:none;color:#ffffff85;font:inherit;font-size:17px;text-align:left;padding:16px 0;cursor:pointer;min-height:58px;transition:color .25s,border-color .25s}
+.langkah button{position:relative;width:100%;border:0;border-bottom:1px solid #ffffff38;background:none;color:#ffffff85;font:inherit;font-size:17px;text-align:left;padding:16px 0;cursor:pointer;min-height:58px;transition:color .25s,border-color .25s}
 .langkah button span{display:none;font-size:15px;line-height:1.35;margin-top:5px}
-.langkah [aria-expanded=true]{color:#fff;border-color:#fff}.langkah [aria-expanded=true] span{display:block}
+.langkah [aria-expanded=true]{color:#fff}.langkah button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#fff;transform:scaleX(0);transform-origin:left}.langkah [aria-expanded=true]::after{transform:none}.langkah.jalan [aria-expanded=true]::after{animation:isi 3.2s linear both}@keyframes isi{from{transform:scaleX(0)}}.langkah button:hover{color:#fff;padding-left:10px}.langkah button{transition:color .25s,padding .35s var(--e)}.langkah [aria-expanded=true] span{display:block}
 .poster{position:relative;width:min(74%,330px);aspect-ratio:424/526;margin:22px auto 30px}
 .poster>div{position:absolute;inset:0;border-radius:8px;overflow:hidden;box-shadow:0 6px 30px #0008}
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.poster>:nth-child(1){transform:rotate(-7deg) translate(-5%,2%)}
-.poster>:nth-child(2){transform:rotate(6.5deg) translate(5%,1%)}
-.poster>:nth-child(3){transform:rotate(3deg) translateY(-4%)}
+.poster>div{transition:transform .75s var(--e)}
+.poster>[data-p="0"]{z-index:4}.poster>[data-p="1"]{z-index:3;transform:rotate(4deg) translate(2%,-4%)}.poster>[data-p="2"]{z-index:2;transform:rotate(-7deg) translate(-5%,2%)}.poster>[data-p="3"]{z-index:1;transform:rotate(8deg) translate(6%,1%)}
+.poster>.pergi{z-index:5;transform:translate(120%,-10%) rotate(26deg);transition-duration:.38s}
+.poster:hover>[data-p="1"]{transform:rotate(9deg) translate(15%,-5%)}.poster:hover>[data-p="2"]{transform:rotate(-14deg) translate(-19%,1%)}.poster:hover>[data-p="3"]{transform:rotate(17deg) translate(24%,8%)}.poster:hover>[data-p="0"]{transform:scale(1.03) rotate(-1.5deg)}
 .poster b{position:absolute;left:0;right:0;top:23.5%;text-align:center;font:400 min(24.5vw,108px)/1 Poster,serif;color:#F2BE1D;letter-spacing:.02em}
 .poster small{position:absolute;right:14%;top:19.5%;font-size:13px;letter-spacing:.01em}
 .poster .depan{clip-path:polygon(0 43.5%,33% 43.5%,42% 46%,55% 50.5%,75% 55.5%,100% 60.5%,100% 100%,0 100%)}
@@ -111,10 +179,11 @@ h1 span{display:block}
 details{border-bottom:1px solid #ffffff38}details[open]{border-color:#fff}
 summary{list-style:none;cursor:pointer;min-height:60px;padding:17px 0;color:#ffffffb0;line-height:1.3}
 summary::-webkit-details-marker{display:none}[open] summary{color:#fff;padding-bottom:7px}
+[open] p{animation:turun .45s var(--e)}@keyframes turun{from{opacity:0;transform:translateY(-14px)}}summary{transition:padding .35s var(--e),color .25s}summary:hover{padding-left:10px;color:#fff}
 details p{font-size:16px;line-height:1.45;padding-bottom:19px;color:#ffffffd6;max-width:38em}
 
 .akhir{position:relative;isolation:isolate;margin-top:60px;padding-top:270px;text-align:center}
-.akhir>img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+.akhir{overflow:hidden}.akhir>img{position:absolute;z-index:-2;inset:-8% 0;width:100%;height:116%;will-change:transform;object-fit:cover;object-position:42% 50%}
 .akhir::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(var(--hitam),#12121200 40%,#12121266 62%,var(--hitam) 95%)}
 .akhir .biru{max-width:320px;margin:26px auto 0}
 footer{margin-top:90px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding-bottom:26px;font-size:15px}
@@ -125,68 +194,75 @@ footer p{flex-basis:100%;text-align:left;font-size:13px;color:#ffffff99}
 
 @media(min-width:820px){
 :root{--g:40px}
-.logo{height:19px}nav ul{display:flex}
-.hero{min-height:min(100svh,860px)}
-.hero picture img{object-position:50% 40%}
-h1{font-size:min(15.2vw,176px);margin-top:clamp(30px,6svh,70px)}
-.kaki{grid-template-columns:.8fr 1.25fr;gap:40px;align-items:start;padding-top:80px;padding-bottom:44px}
-.panel>div{grid-template-columns:1fr 1fr .8fr}.panel .biru{grid-column:auto;padding:0 10px}
-.fakta ul{padding-block:38px}
-.senja picture img{top:0;--m:linear-gradient(#000 74%,#0000 99%);width:100%;min-width:1250px;transform:translateX(-50%);aspect-ratio:3800/2700}
+.logo{height:19px}
+nav{padding:16px 26px}nav>a,.pil{font-size:14px}.pil{min-height:44px;padding:0 19px}
+.merek{margin-top:-46px;font-size:74px}
+h1{font-size:min(8.3vw,14.5svh,128px);margin-top:clamp(20px,5svh,54px)}
+.hero .kecil{font-size:15px}
+.cap{width:156px;height:156px}.cap b{font-size:60px}.cap small{font-size:17px}.cap.a{left:4vw;bottom:88px}.cap.b{right:4vw;bottom:120px}
+.miring{height:84px}.miring i:nth-child(1){--t:84px}.miring i:nth-child(2){--t:66px}.miring i:nth-child(3){--t:48px}
+.layar .isi{grid-template-rows:none;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center;max-width:1140px;padding-block:50px}.gambar{height:100%}
+.nomor li{grid-template-columns:58px 1fr;gap:26px;padding-bottom:34px}.nomor i{width:58px;height:58px;font-size:20px}.nomor li:not(:last-child)::before,.nomor li:not(:last-child)::after{left:28px;top:60px}.nomor h3{font-size:32px}.nomor p{font-size:17px}
+.silang{height:340px}.silang .lari{font-size:58px;padding:17px 0}.silang svg{width:42px;height:42px}.silang .lari:nth-child(1){top:60px}.silang .lari:nth-child(2){top:172px}.silang .lari:nth-child(3){top:118px}
+.senja picture img{top:0;--m:linear-gradient(#0000,#000 15%,#000 74%,#0000 99%);width:100%;min-width:1250px;transform:translateX(-50%);aspect-ratio:3800/2700}
 .geser{margin-top:max(430px,calc(62vw - 300px))}
 .kartu{padding-left:max(var(--g),calc(50vw - 280px));scroll-padding-left:max(var(--g),calc(50vw - 280px))}
 .siap .isi{grid-template-columns:1.1fr 1fr;align-items:end}.poster{width:78%}.poster b{font-size:104px}
 .harga .isi,.tanya .isi{grid-template-columns:1fr 1fr;gap:60px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tirai,.lebah{display:none}.js [data-m],.js h2 .kata{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <!-- Nanti: ganti <picture> dengan video rute asli kalau sudah ada -->
-  <picture><source media="(min-width:820px)" srcset="assets/pexels/hero-lebar.webp"><img src="assets/pexels/hero-hp.webp" alt="Gunung berawan di atas sawah berundak" fetchpriority="high"></picture>
-  <nav class="isi"><a href="/" aria-label="Geri Centura, ke halaman utama"><svg class="logo" viewBox="0 -2 659 74" role="img" aria-label="Geri Centura"><path fill="#0251B0" d="M14 0H30L16 70H0Z"/><path fill="#D1FF42" d="M36 0H52L38 70H22Z"/><g fill="currentColor"><path transform="translate(64.0 58) scale(0.0640 -0.0640)" d="M402 -12Q229 -12 140 55Q51 123 51 258Q51 333 69 395Q87 458 120 506Q159 571 220 614Q280 657 360 678Q440 700 533 700Q613 700 681 686Q749 672 801 645Q852 617 880 576Q909 535 909 480Q909 470 908 460Q907 450 905 439H676Q677 442 677 445Q677 448 677 451Q677 470 666 485Q656 500 636 510Q616 520 590 526Q564 531 534 531Q484 531 445 520Q406 509 378 487Q349 465 331 435Q313 404 305 364Q302 343 299 330Q297 316 296 307Q295 298 294 292Q294 286 294 281Q294 240 312 212Q331 185 367 171Q404 157 459 157Q504 157 544 166Q584 176 610 195Q637 214 641 240L642 244H454L479 384H896L828 0H699L689 73Q651 45 606 26Q561 7 511 -3Q460 -12 402 -12Z"/><path transform="translate(123.6 58) scale(0.0640 -0.0640)" d="M28 0 149 688H828L798 519H357L340 428H720L692 268H312L294 169H744L714 0Z"/><path transform="translate(174.5 58) scale(0.0640 -0.0640)" d="M28 0 149 688H663Q735 688 782 663Q829 638 852 597Q875 555 875 504Q875 445 857 397Q838 349 803 313Q769 278 719 256L808 0H549L484 221H304L265 0ZM333 385H548Q568 385 587 396Q605 406 617 424Q630 443 630 468Q630 494 615 508Q600 523 576 523H356Z"/><path transform="translate(230.0 58) scale(0.0640 -0.0640)" d="M28 0 149 688H386L264 0Z"/><path transform="translate(254.0 58) scale(0.0640 -0.0640)" d=""/><path transform="translate(269.2 58) scale(0.0640 -0.0640)" d="M421 -12Q236 -12 143 58Q51 128 51 263Q51 327 68 381Q85 435 116 478Q150 551 205 600Q261 650 338 675Q415 700 511 700Q617 700 695 671Q774 642 816 588Q859 534 859 458Q859 446 858 432Q857 419 854 405H626Q627 412 628 418Q628 424 628 430Q628 460 613 483Q597 506 568 519Q540 531 498 531Q455 531 422 519Q388 506 365 483Q341 460 327 430Q312 400 306 365Q302 344 299 330Q297 317 296 308Q295 299 295 294Q294 288 294 283Q294 247 308 218Q322 189 352 173Q382 157 429 157Q481 157 519 172Q557 187 581 214Q604 242 611 279H832Q817 191 764 125Q711 60 624 24Q537 -12 421 -12Z"/><path transform="translate(324.6 58) scale(0.0640 -0.0640)" d="M28 0 149 688H828L798 519H357L340 428H720L692 268H312L294 169H744L714 0Z"/><path transform="translate(375.5 58) scale(0.0640 -0.0640)" d="M28 0 149 688H352L593 401Q600 392 610 378Q620 365 631 351Q641 338 649 327L657 327Q659 344 663 364Q666 384 670 405L718 688H938L817 0H615L374 290Q360 306 343 326Q327 347 317 361L309 360Q307 343 303 320Q299 297 295 277L248 0Z"/><path transform="translate(434.9 58) scale(0.0640 -0.0640)" d="M243 0 332 504H67L99 688H866L834 504H569L480 0Z"/><path transform="translate(486.4 58) scale(0.0640 -0.0640)" d="M431 -12Q256 -12 166 52Q76 117 76 241Q76 259 78 278Q79 296 83 316L149 688H386L320 317Q319 306 318 296Q317 287 317 277Q317 221 349 189Q381 157 444 157Q518 157 565 200Q613 244 626 317L691 688H928L859 301Q841 194 787 125Q733 55 644 22Q555 -12 431 -12Z"/><path transform="translate(545.2 58) scale(0.0640 -0.0640)" d="M28 0 149 688H663Q735 688 782 663Q829 638 852 597Q875 555 875 504Q875 445 857 397Q838 349 803 313Q769 278 719 256L808 0H549L484 221H304L265 0ZM333 385H548Q568 385 587 396Q605 406 617 424Q630 443 630 468Q630 494 615 508Q600 523 576 523H356Z"/><path transform="translate(600.7 58) scale(0.0640 -0.0640)" d="M-38 0 384 688H650L828 0H581L562 93H263L211 0ZM355 258H527L505 371Q503 383 501 398Q498 413 496 429Q493 446 491 463Q488 480 486 495H480Q471 476 459 454Q448 432 437 410Q426 389 416 371Z"/></g></svg></a>
-    <ul><li><a href="#rute">Rutenya</a></li><li><a href="#cara">Cara kerja</a></li><li><a href="#tanya">Tanya jawab</a></li></ul>
-    <a class="putih" data-beli href="#harga">Beli <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M4 2h6v6"/></svg></a></nav>
-  <h1><span>Rute Padi</span> <span>& Madu</span></h1>
-  <div class="isi kaki">
-    <div><p>Rute motor di Tabanan, lewat sawah dan jalan desa, berakhir di kebun madu.</p>
-      <div class="kecil"><span><img src="assets/pexels/sawah.webp" alt=""><img src="assets/pexels/jalan.webp" alt=""><img src="assets/pexels/madu.webp" alt=""></span>Sawah, pohon tinggi, dan madu<br>dalam satu perjalanan</div></div>
-    <div><div class="panel"><p>Rute siap pakai di Google Maps</p>
-      <div>
-        <div class="kolom"><i><svg viewBox="0 0 16 16" fill="none" stroke="#333" stroke-width="1.3"><path d="M8 15s5-4.600 5-8.500a5 5 0 0 0-10 0C3 10.400 8 15 8 15z"/><circle cx="8" cy="6.500" r="1.800"/></svg></i><span><small>Mulai</small>Tabanan</span></div>
-        <div class="kolom"><i><svg viewBox="0 0 16 16" fill="none" stroke="#333" stroke-width="1.300"><path d="M3 15V2h9l-2 3.500L12 9H3"/></svg></i><span><small>Tujuan</small>Kebun madu</span></div>
-        <a class="biru" data-beli href="#harga">Beli rutenya</a>
-      </div></div>
-      <p class="ragu">Masih ragu? <a href="#rute">Lihat isi rutenya &nbsp;→</a></p></div>
-  </div>
-</header>
+<div class="tirai" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<div class="fakta"><ul class="isi" tabindex="0" aria-label="Ringkasan rute"><li>Catatan rute</li><li>08.00-12.00</li><li>Oktober<br>sampai Mei</li><li><b>1</b>JAM<b>24</b>MENIT</li><li>Google Maps</li></ul></div>
+<header class="hero" id="atas">
+  <!-- Nanti: ganti kedua <picture> dengan video rute asli kalau sudah ada -->
+  <picture class="foto belakang" data-dalam="10"><source media="(min-width:820px)" srcset="assets/pexels/hero-lebar.webp"><img src="assets/pexels/hero-hp.webp" alt="Gunung berawan di atas sawah berundak" fetchpriority="high"></picture>
+  <picture class="foto depan" data-dalam="30" aria-hidden="true"><source media="(min-width:820px)" srcset="assets/pexels/hero-lebar.webp"><img src="assets/pexels/hero-hp.webp" alt=""></picture>
+  <div class="lari atas" data-lari="-38" data-isi="Rute motor Tabanan|Jam terbaik 08.00-12.00|Oktober sampai Mei|Satu link Google Maps" aria-hidden="true"></div>
+  <nav><a href="https://gericentura.com/">Geri Centura</a>
+    <div><a class="pil" data-beli data-magnet href="#harga">Check out</a><a class="pil" data-magnet href="mailto:team@gericentura.com?subject=Rute%20Padi%20%26%20Madu">Kontak <svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="currentColor"/></svg></a></div></nav>
+  <p class="merek naik" style="--d:0" data-dalam="-14">Padi & Madu</p>
+  <h1 aria-label="Dari sawah ke kebun madu" data-huruf data-dalam="-22">Dari sawah ke kebun madu</h1>
+  <p class="kecil naik" style="--d:7">Rute motor di Tabanan, Bali, lewat sawah dan jalan desa berpohon tinggi. Buka linknya, lalu ikuti jalannya.</p>
+  <a class="mulai naik" style="--d:9" href="#rute" data-magnet aria-label="Mulai, lihat rutenya"><span>Mulai</span><span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 15L15 3M5 3h10v10"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 15L15 3M5 3h10v10"/></svg></span></a>
+  <div class="cap a"><svg viewBox="0 0 100 100"><path d="M50 2L84 15L98 49L84 84L50 98L16 84L2 49L16 15Z" fill="#FFC21A"/><path d="M50 7L80 19L93 49L80 80L50 93L20 80L7 49L20 19Z" fill="none" stroke="#1d1830" stroke-width="1.4"/><path d="M50 10L78 21L90 49L78 78L50 90L22 78L10 49L22 21Z" fill="none" stroke="#1d1830" stroke-width=".6"/></svg><small>Sekitar</small><b data-hitung="84">84</b><small>Menit</small></div>
+  <div class="cap b"><svg viewBox="0 0 100 100"><path d="M4 4H96V96H4Z" fill="#E4F58A"/><path d="M9 9H91V91H9Z" fill="none" stroke="#1d1830" stroke-width="1.4"/><path d="M12 12H88V88H12Z" fill="none" stroke="#1d1830" stroke-width=".6"/></svg><b data-hitung="8">8</b><small>Bulan<br>terbaik</small></div>
+  <div class="miring" aria-hidden="true"><i></i><i></i><i></i></div>
+</header>
 
 <section class="senja" id="rute">
   <picture><source media="(min-width:820px)" srcset="assets/pexels/motor-lebar.webp"><img src="assets/pexels/motor.webp" alt="Pengendara duduk di atas motor di padang rumput saat senja" loading="lazy"></picture>
-  <div class="isi"><h2>Rute yang Bakal Kamu Suka</h2><p class="sub">Satu perjalanan motor, dipilih untuk pemandangannya.</p></div>
+  <div class="isi"><h2>Rute yang Bakal Kamu Suka</h2><p class="sub" data-m="bawah">Satu perjalanan motor, dipilih untuk pemandangannya.</p></div>
   <div class="geser">
     <div class="isi panah"><button id="kiri" aria-label="Kartu sebelumnya" disabled><svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2L2 8l6 6"/></svg></button><button id="kanan" aria-label="Kartu berikutnya"><svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l6 6-6 6"/></svg></button></div>
     <ul class="kartu" id="kartu" tabindex="0" aria-label="Yang kamu lewati"></ul>
   </div>
 </section>
 
+<section class="peta" id="peta" aria-label="Isi perjalanan"><div class="layar" id="layar"><div class="isi">
+  <div class="gambar" id="gambar" data-dalam="-16"><img class="on" src="assets/peta/peta.svg" alt="Ilustrasi peta jalan, bukan peta rute sebenarnya"><img src="assets/peta/sawah.svg" alt="Ilustrasi sawah dari atas" loading="lazy"><img src="assets/peta/lebah.svg" alt="Ilustrasi lebah di sarangnya" loading="lazy"><img src="assets/peta/madu.svg" alt="Ilustrasi stoples madu" loading="lazy"></div>
+  <ol class="nomor" id="nomor"></ol>
+</div></div></section>
+
+<div class="gelap" id="gelap"><svg class="aspal" id="aspal" aria-hidden="true"></svg>
 <section class="siap" id="cara"><div class="isi">
-  <div><h2>Dari Bayar Sampai Berangkat</h2><p class="sub">Beli sekali, buka di HP, lalu ikuti jalannya.</p><div class="langkah" id="langkah"></div></div>
-  <div class="poster" aria-hidden="true">
-    <div><img src="assets/pexels/poster2.webp" alt="" loading="lazy"></div><div><img src="assets/pexels/poster3.webp" alt="" loading="lazy"></div><div><img src="assets/pexels/sawah.webp" alt="" loading="lazy"></div>
-    <div><img src="assets/pexels/bali.webp" alt="" loading="lazy"><small>Dari sawah ke kebun madu</small><b>BALI</b><img class="depan" src="assets/pexels/bali.webp" alt="" loading="lazy"></div>
+  <div><h2>Dari Bayar Sampai Berangkat</h2><p class="sub" data-m="bawah">Beli sekali, buka di HP, lalu ikuti jalannya.</p><div class="langkah" id="langkah"></div></div>
+  <div class="poster" id="poster" aria-hidden="true" data-m="belakang">
+    <div data-p="0"><img src="assets/pexels/bali.webp" alt="" loading="lazy"><small>Dari sawah ke kebun madu</small><b>BALI</b><img class="depan" src="assets/pexels/bali.webp" alt="" loading="lazy"></div>
+    <div data-p="1"><img src="assets/pexels/sawah.webp" alt="" loading="lazy"></div><div data-p="2"><img src="assets/pexels/poster2.webp" alt="" loading="lazy"></div><div data-p="3"><img src="assets/pexels/poster3.webp" alt="" loading="lazy"></div>
   </div>
 </div></section>
 
+<div class="silang" aria-hidden="true"><div class="lari" data-lari="46" data-isi="Pelan-pelan saja|Nikmati jalannya"></div><div class="lari" data-lari="-60" data-isi="Tabanan|Bali|Padi & Madu"></div><div class="lari" data-lari="70" data-isi="Sawah|Pohon tinggi|Lebah|Madu"></div></div>
+
 <section class="harga" id="harga"><div class="isi">
-  <div><h2>Satu Harga, Satu Rute</h2><p class="sub">Link rutenya dikirim ke emailmu setelah bayar.</p></div>
-  <div><p class="angka">Rp··.000</p><span class="cek">Harga belum diputuskan</span>
+  <div><h2>Satu Harga, Satu Rute</h2><p class="sub" data-m="bawah">Link rutenya dikirim ke emailmu setelah bayar.</p></div>
+  <div><p class="angka" data-huruf data-m="depan">Rp··.000</p><span class="cek">Harga belum diputuskan</span>
     <ul><li>Link rute di Google Maps</li><li>Catatan jam dan bulan terbaik</li><li>Tujuan akhir di kebun madu</li></ul>
-    <a class="biru" data-beli data-utama href="#harga">Beli rutenya</a><p class="bayar">QRIS, e-wallet, atau kartu lewat Mayar</p></div>
+    <a class="biru" data-magnet data-beli data-utama href="#harga">Beli rutenya</a><p class="bayar">QRIS, e-wallet, atau kartu lewat Mayar</p></div>
 </div></section>
 
 <section class="tanya" id="tanya"><div class="isi">
@@ -201,8 +277,10 @@ h1{font-size:min(15.2vw,176px);margin-top:clamp(30px,6svh,70px)}
   </div>
 </div></section>
 
+</div>
+
 <section class="akhir"><img src="assets/pexels/akhir.webp" alt="Sawah berundak di antara pohon kelapa" loading="lazy">
-  <div class="isi"><h2>Sampai Ketemu di Tabanan</h2><a class="biru" data-beli href="#harga">Beli rutenya</a>
+  <div class="isi"><h2>Sampai Ketemu di Tabanan</h2><a class="biru" data-magnet data-beli href="#harga">Beli rutenya</a>
   <footer><svg class="logo" viewBox="0 -2 659 74" role="img" aria-label="Geri Centura"><path fill="#0251B0" d="M14 0H30L16 70H0Z"/><path fill="#D1FF42" d="M36 0H52L38 70H22Z"/><g fill="currentColor"><path transform="translate(64.0 58) scale(0.0640 -0.0640)" d="M402 -12Q229 -12 140 55Q51 123 51 258Q51 333 69 395Q87 458 120 506Q159 571 220 614Q280 657 360 678Q440 700 533 700Q613 700 681 686Q749 672 801 645Q852 617 880 576Q909 535 909 480Q909 470 908 460Q907 450 905 439H676Q677 442 677 445Q677 448 677 451Q677 470 666 485Q656 500 636 510Q616 520 590 526Q564 531 534 531Q484 531 445 520Q406 509 378 487Q349 465 331 435Q313 404 305 364Q302 343 299 330Q297 316 296 307Q295 298 294 292Q294 286 294 281Q294 240 312 212Q331 185 367 171Q404 157 459 157Q504 157 544 166Q584 176 610 195Q637 214 641 240L642 244H454L479 384H896L828 0H699L689 73Q651 45 606 26Q561 7 511 -3Q460 -12 402 -12Z"/><path transform="translate(123.6 58) scale(0.0640 -0.0640)" d="M28 0 149 688H828L798 519H357L340 428H720L692 268H312L294 169H744L714 0Z"/><path transform="translate(174.5 58) scale(0.0640 -0.0640)" d="M28 0 149 688H663Q735 688 782 663Q829 638 852 597Q875 555 875 504Q875 445 857 397Q838 349 803 313Q769 278 719 256L808 0H549L484 221H304L265 0ZM333 385H548Q568 385 587 396Q605 406 617 424Q630 443 630 468Q630 494 615 508Q600 523 576 523H356Z"/><path transform="translate(230.0 58) scale(0.0640 -0.0640)" d="M28 0 149 688H386L264 0Z"/><path transform="translate(254.0 58) scale(0.0640 -0.0640)" d=""/><path transform="translate(269.2 58) scale(0.0640 -0.0640)" d="M421 -12Q236 -12 143 58Q51 128 51 263Q51 327 68 381Q85 435 116 478Q150 551 205 600Q261 650 338 675Q415 700 511 700Q617 700 695 671Q774 642 816 588Q859 534 859 458Q859 446 858 432Q857 419 854 405H626Q627 412 628 418Q628 424 628 430Q628 460 613 483Q597 506 568 519Q540 531 498 531Q455 531 422 519Q388 506 365 483Q341 460 327 430Q312 400 306 365Q302 344 299 330Q297 317 296 308Q295 299 295 294Q294 288 294 283Q294 247 308 218Q322 189 352 173Q382 157 429 157Q481 157 519 172Q557 187 581 214Q604 242 611 279H832Q817 191 764 125Q711 60 624 24Q537 -12 421 -12Z"/><path transform="translate(324.6 58) scale(0.0640 -0.0640)" d="M28 0 149 688H828L798 519H357L340 428H720L692 268H312L294 169H744L714 0Z"/><path transform="translate(375.5 58) scale(0.0640 -0.0640)" d="M28 0 149 688H352L593 401Q600 392 610 378Q620 365 631 351Q641 338 649 327L657 327Q659 344 663 364Q666 384 670 405L718 688H938L817 0H615L374 290Q360 306 343 326Q327 347 317 361L309 360Q307 343 303 320Q299 297 295 277L248 0Z"/><path transform="translate(434.9 58) scale(0.0640 -0.0640)" d="M243 0 332 504H67L99 688H866L834 504H569L480 0Z"/><path transform="translate(486.4 58) scale(0.0640 -0.0640)" d="M431 -12Q256 -12 166 52Q76 117 76 241Q76 259 78 278Q79 296 83 316L149 688H386L320 317Q319 306 318 296Q317 287 317 277Q317 221 349 189Q381 157 444 157Q518 157 565 200Q613 244 626 317L691 688H928L859 301Q841 194 787 125Q733 55 644 22Q555 -12 431 -12Z"/><path transform="translate(545.2 58) scale(0.0640 -0.0640)" d="M28 0 149 688H663Q735 688 782 663Q829 638 852 597Q875 555 875 504Q875 445 857 397Q838 349 803 313Q769 278 719 256L808 0H549L484 221H304L265 0ZM333 385H548Q568 385 587 396Q605 406 617 424Q630 443 630 468Q630 494 615 508Q600 523 576 523H356Z"/><path transform="translate(600.7 58) scale(0.0640 -0.0640)" d="M-38 0 384 688H650L828 0H581L562 93H263L211 0ZM355 258H527L505 371Q503 383 501 398Q498 413 496 429Q493 446 491 463Q488 480 486 495H480Q471 476 459 454Q448 432 437 410Q426 389 416 371Z"/></g></svg><a href="https://www.instagram.com/geri.centura/">@geri.centura</a><a href="mailto:team@gericentura.com">team@gericentura.com</a><p>Mockup. Foto contoh dari Pexels, bukan foto rute sebenarnya.</p></footer></div>
 </section>
 <div id="pesan" role="status"></div>
@@ -219,7 +297,7 @@ $('kartu').innerHTML = [
   ['sawah', 'Hamparan Sawah', 'Tabanan → Kebun madu', 'Okt-Mei', 'Hamparan sawah, pemandangan utama di rute ini.'],
   ['jalan', 'Jalan Berpohon Tinggi', 'Jalan pedesaan', '08.00-12.00', 'Jalan desa di antara pohon-pohon tinggi.'],
   ['madu', 'Kebun Madu', 'Titik akhir', 'Okt-Mei', 'Rutenya berakhir di sebuah kebun madu.']
-].map(k => `<li><img src="assets/pexels/${k[0]}.webp" alt="" loading="lazy"><div><h3>${k[1]}</h3><p>${k[2]}</p><a class="pojok" href="#harga" aria-label="${k[1]}, lihat harga">${panah}</a></div><div><span class="chip"><span>${kal}${k[3]}</span><span>${pin}Tabanan</span></span><p>${k[4]}</p></div></li>`).join('');
+].map((k, i) => `<li style="--n:${i}"><div class="lembar" data-miring><img src="assets/pexels/${k[0]}.webp" alt="" loading="lazy"><div><h3>${k[1]}</h3><p>${k[2]}</p><a class="pojok" href="#harga" aria-label="${k[1]}, lihat harga">${panah}</a></div><div><span class="chip"><span>${kal}${k[3]}</span><span>${pin}Tabanan</span></span><p>${k[4]}</p></div></div></li>`).join('');
 
 const g = $('kartu'), maju = d => g.scrollBy({ left: d * (g.children[0].offsetWidth + 12), behavior: diam ? 'auto' : 'smooth' });
 $('kiri').onclick = () => maju(-1); $('kanan').onclick = () => maju(1);
@@ -229,13 +307,136 @@ g.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[
 
 $('langkah').innerHTML = [['Bayar', 'Pakai QRIS, e-wallet, atau kartu lewat Mayar.'], ['Cek Email', 'Link rutenya masuk ke email yang kamu isi saat bayar.'], ['Buka di Google Maps', 'Ketuk linknya dan rutenya terbuka di HP.'], ['Berangkat Pagi', 'Mulai antara jam 08.00 dan 12.00, sampai di kebun madu.']]
   .map((l, i) => `<button aria-expanded="${!i}">${l[0]}<span>${l[1]}</span></button>`).join('');
-$('langkah').onclick = e => { const b = e.target.closest('button'); if (b) for (const x of $('langkah').children) x.setAttribute('aria-expanded', x === b); };
+
 
 let jeda;
 document.querySelectorAll('[data-beli]').forEach(a => {
   if (LINK_CHECKOUT) a.href = LINK_CHECKOUT;
   else if ('utama' in a.dataset) a.addEventListener('click', e => { e.preventDefault(); $('pesan').textContent = 'Mockup: nanti tombol ini membuka halaman bayar Mayar.'; $('pesan').classList.add('ada'); clearTimeout(jeda); jeda = setTimeout(() => $('pesan').classList.remove('ada'), 3200); });
 });
+
+// ================= GERAKAN =================
+const semua = (q, a = document) => [...a.querySelectorAll(q)], batas = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const mouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+// Pecah judul jadi kata dan huruf
+const pecah = (el, huruf, naik) => { let n = 0; el.innerHTML = el.textContent.trim().split(/\s+/).map((k, i) => `<span class="kata${naik ? ' naik' : ''}" style="--i:${i};--d:${i + 1}">${huruf ? [...k].map(h => `<i>${h === '&' ? '&amp;' : h}</i>`).join('') : k.replace('&', '&amp;')}</span>`).join(' '); if (naik) el.children[1].after(document.createElement('br')); };
+semua('[data-huruf]').forEach(el => pecah(el, true, el.tagName === 'H1'));
+semua('h2:not(.sr)').forEach(el => { el.setAttribute('aria-label', el.textContent); pecah(el, false); });
+
+// Muncul saat digulir: kiri, kanan, atas, bawah, depan, belakang
+semua('.harga li').forEach((e, i) => { e.dataset.m = i % 2 ? 'kiri' : 'kanan'; e.style.setProperty('--i', i); });
+semua('.tanya details').forEach((e, i) => { e.dataset.m = i % 2 ? 'kiri' : 'kanan'; });
+semua('.langkah button').forEach((e, i) => { e.dataset.m = 'kiri'; e.style.setProperty('--i', i); });
+const muncul = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); muncul.unobserve(e.target); if (e.target.dataset.m) setTimeout(() => e.target.removeAttribute('data-m'), 1700); } }), { rootMargin: '0px 0px -9% 0px' });
+semua('[data-m],h2').forEach(e => muncul.observe(e));
+
+// Angka cap menghitung naik
+if (!diam) semua('[data-hitung]').forEach(b => { const n = +b.dataset.hitung, t0 = performance.now() + 1500; b.textContent = 0; const h = t => { const p = batas((t - t0) / 1300); b.textContent = Math.round(n * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(h); }; requestAnimationFrame(h); });
+
+// Teks berjalan
+const daun = '<svg viewBox="0 0 28 28" width="28"><path d="M14 1L25 7.500V20.500L14 27L3 20.500V7.500Z" fill="currentColor"/></svg>';
+const lari = semua('[data-lari]').map(el => {
+  const isi = el.dataset.isi.split('|').map(t => `<span>${t.replace('&', '&amp;')}${el.classList.contains('atas') ? '' : daun}</span>`).join('');
+  el.innerHTML = `<div>${isi.repeat(12)}</div>`;
+  return { el, d: el.firstChild, v: +el.dataset.lari, x: 0 };
+});
+
+// Peta bernomor yang terkunci
+const langkahPeta = [['Buka Petanya', 'Satu link, terbuka di Google Maps.'], ['Lewati Sawah', 'Jalan desa dengan hamparan sawah.'], ['Masuk Rumah Lebah', 'Rutenya mengarah ke kebun madu.'], ['Sampai di Madu', 'Titik akhir perjalananmu.']];
+$('nomor').innerHTML = langkahPeta.map((l, i) => `<li><i>0${i + 1}</i><div><h3>${l[0]}</h3><p>${l[1]}</p></div></li>`).join('');
+const warna = [[18, 18, 18], [228, 245, 138], [184, 226, 128], [255, 214, 92], [255, 186, 52], [18, 18, 18]];
+const titik = [0, .07, .3, .53, .76, .955], baris = [...$('nomor').children], gambar = [...$('gambar').children];
+const campur = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+baris.forEach((b, i) => b.onclick = () => { const p = $('peta'); scrollTo({ top: p.getBoundingClientRect().top + scrollY + (p.offsetHeight - innerHeight) * (.1 + i * .225), behavior: diam ? 'auto' : 'smooth' }); });
+let kini = -1;
+const petaGerak = () => {
+  const r = $('peta').getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+  const p = batas(-r.top / (r.height - innerHeight));
+  let j = 0; while (j < 4 && p > titik[j + 1]) j++;
+  let c;
+  if (p < .07) c = campur(warna[0], warna[1], p / .07);
+  else if (p > .955) c = campur(warna[4], warna[5], (p - .955) / .045);
+  else { const q = (p - .07) / .2125, a = Math.min(3, Math.floor(q)), f = batas((q - a - .8) / .2); c = campur(warna[a + 1], warna[Math.min(4, a + 2)], f); }
+  const gelap = p < .035 || p > .978;
+  $('layar').style.background = `rgb(${c})`; $('layar').style.color = gelap ? '#fff' : '';
+  const q = batas((p - .05) / .88) * 4, k = Math.min(3, Math.floor(q));
+  baris.forEach((b, i) => b.style.setProperty('--p', batas(q - i)));
+  if (k !== kini) { kini = k; baris.forEach((b, i) => { b.classList.toggle('on', i <= k); b.classList.toggle('kini', i === k); }); gambar.forEach((g, i) => { g.classList.toggle('on', i === k); g.classList.toggle('lewat', i < k); g.setAttribute('aria-hidden', i !== k); }); }
+};
+
+// Kartu mekar dari tumpukan
+const kartuGerak = () => { const r = g.getBoundingClientRect(); if (r.top < innerHeight * 1.2 && r.bottom > 0) g.style.setProperty('--k', diam ? 1 : batas((innerHeight * .93 - r.top) / (innerHeight * .42)).toFixed(3)); };
+
+// Langkah bayar dan poster berganti sendiri
+const lk = $('langkah'), pos = $('poster'); let ke = 0, otomatis;
+const pilih = n => {
+  if (n === ke) return; const lama = pos.children[ke]; ke = n;
+  [...lk.children].forEach((x, i) => x.setAttribute('aria-expanded', i === n));
+  if (!diam) lama.classList.add('pergi');
+  setTimeout(() => { [...pos.children].forEach((c, i) => c.dataset.p = (i - n + 4) % 4); lama.classList.remove('pergi'); }, diam ? 0 : 330);
+};
+lk.onclick = e => { const b = e.target.closest('button'); if (b) { clearInterval(otomatis); otomatis = 0; lk.classList.remove('jalan'); pilih([...lk.children].indexOf(b)); } };
+new IntersectionObserver(([e]) => { if (otomatis === 0 || diam) return; clearInterval(otomatis); lk.classList.toggle('jalan', e.isIntersecting); if (e.isIntersecting) otomatis = setInterval(() => pilih((ke + 1) % 4), 3200); }).observe(lk);
+
+// Jalan aspal dengan motor-motor kecil
+const NS = 'http://www.w3.org/2000/svg', as = $('aspal'); let jalur, P = 0, motor = [];
+const bikin = () => {
+  const W = $('gelap').offsetWidth, H = $('gelap').offsetHeight, n = Math.round(H / 430), m = W < 820 ? 40 : 90; let x = W * .8, y = -60, d = `M${x} ${y}`;
+  for (let i = 0; i < n; i++) { const nx = i % 2 ? W - m : m, ny = y + H / n * 1.04; d += `C${x} ${y + (ny - y) * .55} ${nx} ${ny - (ny - y) * .55} ${nx} ${ny}`; x = nx; y = ny; }
+  const warnaMotor = ['#0A6CF0', '#FFC21A', '#E4572E', '#8CC63F', '#fff'], tebal = W < 820 ? 30 : 46;
+  as.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  as.innerHTML = `<path d="${d}" fill="none" stroke="#1e1f1e" stroke-width="${tebal}"/><path d="${d}" fill="none" stroke="#343634" stroke-width="2" stroke-dasharray="12 16"/>` + warnaMotor.map(c => `<g><g transform="scale(${W < 820 ? .72 : 1})"><rect x="-20" y="-3.500" width="40" height="7" rx="3.500" fill="#000"/><path d="M-13-6Q0-10 12-5V5Q0 10-13 6Z" fill="${c}"/><path d="M11-12L14 0L11 12" fill="none" stroke="#999" stroke-width="3" stroke-linecap="round"/><ellipse cx="-3" rx="6" ry="10" fill="#3b4a42"/><circle cx="1" r="6.500" fill="#fff"/><path d="M18 0L60-15V15Z" fill="#FFF3C4" opacity=".13"/></g></g>`).join('');
+  jalur = as.children[0]; P = jalur.getTotalLength(); motor = [...as.children].slice(2);
+};
+bikin(); let tunggu; new ResizeObserver(() => { clearTimeout(tunggu); tunggu = setTimeout(bikin, 200); }).observe($('gelap'));
+
+// Lebah mengikuti kursor (atau jari di HP)
+const kawan = diam ? [] : Array.from({ length: mouse ? 5 : 3 }, (_, i) => {
+  const e = document.createElement('div'); e.className = 'lebah'; e.setAttribute('aria-hidden', true); e.style.width = e.style.height = [34, 26, 22, 30, 20, 24][i] + 'px';
+  e.innerHTML = '<svg viewBox="0 0 40 40"><g class="w" fill="#fff" opacity=".88"><ellipse cx="17" cy="9" rx="6" ry="10" transform="rotate(-22 17 9)"/><ellipse cx="25" cy="9" rx="5" ry="9" transform="rotate(18 25 9)"/></g><ellipse cx="19" cy="23" rx="15" ry="9.500" fill="#FFC21A"/><path d="M10 15.500q-3 7.500 0 15h4q-3-7.500 0-16.500zM19 13.500q-3 9 0 19h4.500q-3-10 0-18.500z" fill="#1b1b16"/><circle cx="32" cy="21" r="6.500" fill="#1b1b16"/><circle cx="34" cy="19.500" r="1.800" fill="#fff"/><path d="M34 15q1-5 5-5" stroke="#1b1b16" stroke-width="1.500" fill="none"/></svg>';
+  document.body.append(e); return { e, x: innerWidth * (i % 2 ? 1.1 : -.1), y: innerHeight * (.2 + i * .12), vx: 0, vy: 0, f: i * 1.7 };
+});
+let mx = innerWidth * .5, my = innerHeight * .4, sx = 0, sy = 0, diamSejak = -9999;
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX; my = e.clientY; diamSejak = performance.now(); } }, { passive: true });
+addEventListener('pointerdown', e => { mx = e.clientX; my = e.clientY; diamSejak = performance.now(); }, { passive: true });
+
+// Tombol magnet, kartu miring 3D, huruf yang menghindar
+if (mouse && !diam) {
+  semua('[data-magnet]').forEach(b => { b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .22}px ${(e.clientY - r.top - r.height / 2) * .35}px`; }); b.addEventListener('pointerleave', () => { b.style.transition = 'translate .5s var(--pegas)'; b.style.translate = ''; setTimeout(() => b.style.transition = '', 500); }); });
+  semua('[data-miring]').forEach(b => { b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; for (const [k, v] of [['--rx', -y * 20 + 'deg'], ['--ry', x * 24 + 'deg'], ['--gx', -x * 5 + '%'], ['--gy', -y * 5 + '%'], ['--gz', 1.1]]) b.style.setProperty(k, v); }); b.addEventListener('pointerleave', () => ['--rx', '--ry', '--gx', '--gy', '--gz'].forEach(k => b.style.removeProperty(k))); });
+  semua('[data-huruf]').forEach(h => { const hs = semua('i', h); let ps;
+    const ukur = () => { ps = hs.map(i => { const r = i.parentNode.getBoundingClientRect(); return [r.left + i.offsetLeft - i.parentNode.offsetLeft * (i.offsetParent !== i.parentNode) + i.offsetWidth / 2, r.top + r.height / 2]; }); };
+    h.addEventListener('pointerenter', ukur);
+    h.addEventListener('pointermove', e => { if (!ps) ukur(); hs.forEach((i, n) => { const dx = ps[n][0] - e.clientX, dy = ps[n][1] - e.clientY, j = Math.hypot(dx, dy), k = batas(1 - j / 150); i.style.transform = k ? `translate(${dx / (j || 1) * k * 20}px,${-k * 26}px) rotate(${(n % 2 ? 1 : -1) * k * 16}deg)` : ''; }); });
+    h.addEventListener('pointerleave', () => hs.forEach(i => i.style.transform = '')); });
+}
+
+// Satu putaran animasi untuk semuanya
+const dalam = semua('[data-dalam]').map(e => [e, +e.dataset.dalam]), akhir = document.querySelector('.akhir'), hero = $('atas'), senja = document.querySelector('.senja picture img');
+let lalu = performance.now(), sl = scrollY, laju = 0;
+const saatScroll = () => { petaGerak(); kartuGerak(); };
+const putar = t => {
+  const dt = Math.min(.05, (t - lalu) / 1000), y = scrollY; lalu = t; laju += ((y - sl) / (dt || .016) - laju) * .12; sl = y;
+  const lihat = e => { const r = e.getBoundingClientRect(); return r.bottom > -50 && r.top < innerHeight + 50 && r; };
+  sx += ((mouse ? mx / innerWidth - .5 : Math.sin(t / 2600) * .32) - sx) * .07; sy += ((mouse ? my / innerHeight - .5 : Math.cos(t / 3100) * .22) - sy) * .07;
+  const diHero = y < innerHeight * 1.1;
+  for (const [e, d] of dalam) { if (e.id === 'gambar') { e.style.translate = `${sx * d}px ${sy * d + Math.sin(t / 900) * 7}px`; } else if (diHero) e.style.translate = `${sx * -d}px ${sy * -d * .8 + y * (d > 0 ? .42 - d * .009 : .12)}px`; }
+  for (const l of lari) if (lihat(l.el)) { const w = l.d.scrollWidth / 12 || 1; l.x = (l.x + (l.v + Math.sign(l.v) * Math.abs(laju) * .35) * dt) % w; l.d.style.transform = `translate3d(${l.x - (l.v > 0 ? w : 0)}px,0,0)`; }
+  let r = lihat(as);
+  if (r && P) motor.forEach((m, i) => { const s = (t * (.055 + i * .012) + P * i / motor.length + y * .25) % P, a = jalur.getPointAtLength(s); if (a.y + r.top < -60 || a.y + r.top > innerHeight + 60) { m.style.display = 'none'; return; } const b = jalur.getPointAtLength(s + 3), z = r.height && 1; m.style.display = ''; m.setAttribute('transform', `translate(${a.x} ${a.y * z}) rotate(${Math.atan2(b.y - a.y, b.x - a.x) * 57.3})`); });
+  if ((r = lihat(akhir))) akhir.firstElementChild.style.transform = `translate3d(${sx * -16}px,${(r.top / innerHeight) * -7}%,0) scale(1.05)`;
+  if (lihat(senja)) senja.style.scale = 1 + batas((innerHeight - senja.getBoundingClientRect().top) / 2600) * .09;
+  const aktif = t - diamSejak < 2600, boleh = mouse || diHero || kini >= 2 && $('peta').getBoundingClientRect().bottom > innerHeight && $('peta').getBoundingClientRect().top < 0 || lihat(akhir);
+  kawan.forEach((k, i) => {
+    const s = t / 1000 + k.f, tx = aktif ? mx + Math.cos(s * 2.1) * (46 + i * 17) : innerWidth * (.5 + .46 * Math.sin(s * .43 + i)), ty = aktif ? my + Math.sin(s * 2.7) * (38 + i * 13) : innerHeight * (.42 + .34 * Math.sin(s * .61 + i * 2));
+    k.vx += ((tx - k.x) * (aktif ? 9 : 2.2) - k.vx * 4.200) * dt; k.vy += ((ty - k.y) * (aktif ? 9 : 2.2) - k.vy * 4.200) * dt; k.x += k.vx * dt; k.y += k.vy * dt;
+    k.e.style.transform = `translate3d(${k.x}px,${k.y + Math.sin(s * 9) * 4}px,0) scaleX(${k.vx < 0 ? -1 : 1}) rotate(${batas(k.vy / 22, -26, 26)}deg)`; k.e.classList.toggle('ada', !!boleh && t > 1500);
+  });
+  requestAnimationFrame(putar);
+};
+if (!diam) requestAnimationFrame(putar);
+addEventListener('scroll', saatScroll, { passive: true }); addEventListener('resize', saatScroll); saatScroll();
 }
 </script>
 </body>
