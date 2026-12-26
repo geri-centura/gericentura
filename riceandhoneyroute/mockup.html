@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Padi & Madu mockup HP</title>
-<meta name="claude:search" content="Mockup halaman produk Padi & Madu, rute motor di Tabanan, Bali. Halaman satu kolom untuk HP dengan pemandangan sawah bergerak, tumpukan kartu pos, motor yang berjalan mengikuti scroll, harga, dan FAQ. Hijau sawah dan kuning madu.">
+<meta name="claude:search" content="Mockup halaman produk Padi & Madu, rute motor di Tabanan, Bali. Landing page sinematik satu halaman: foto gunung dan sawah penuh layar dengan judul besar, pengendara motor saat senja, kartu geser, tumpukan poster, harga, dan FAQ di latar hitam.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1F6F6C">
+<meta name="theme-color" content="#121212">
 <meta name="description" content="Rute motor di Tabanan, Bali, lewat sawah dan jalan desa, berakhir di kebun madu.">
 
 <!-- ===== TEMPAT TAG VERIFIKASI DOMAIN (diisi sesi admin) ===== -->
@@ -15,233 +15,182 @@
 <!-- ===== TEMPAT META PIXEL (diisi sesi admin) ===== -->
 <!-- ===== AKHIR META PIXEL ===== -->
 
-<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Semua foto di assets/pexels/ adalah contoh dari Pexels. Ganti dengan foto dan video rute asli sebelum tayang. -->
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Archivo;src:url(assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:PinyonAmp;src:url(assets/fonts/pinyon-amp.woff2) format("woff2");font-display:swap}
-:root{color-scheme:only light;--tua:#12372A;--daun:#2F7D3B;--muda:#D3E47A;--madu:#FFBE1A;--beras:#F3F6E4;--g:22px;--e:cubic-bezier(.2,.8,.2,1)}
+@font-face{font-family:Inter;src:url(assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Poster;src:url(assets/fonts/poster.woff2) format("woff2");font-display:swap}
+:root{color-scheme:only dark;--hitam:#121212;--biru:#0A6CF0;--g:22px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--beras);color:var(--tua);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-img{display:block;max-width:100%}
-h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
-a{color:inherit}
-h2{font-size:clamp(36px,10.4vw,64px);line-height:.98;font-weight:800;font-stretch:112%;letter-spacing:-.025em;text-wrap:balance}
-h3{font-size:21px;line-height:1.15;font-weight:750;font-stretch:106%}
-section{padding:76px var(--g)}
-.isi{max-width:1080px;margin-inline:auto}
-.lead{margin-top:16px;max-width:34em}
-:focus-visible{outline:3px solid var(--madu);outline-offset:3px}
-.beli{display:flex;align-items:center;justify-content:center;min-height:58px;padding:0 26px;border-radius:14px;background:var(--madu);color:var(--tua);font-weight:800;font-size:18px;font-stretch:106%;text-decoration:none;transition:transform .15s}
-.beli:active{transform:scale(.97)}
-.cek{display:inline-block;border:1.5px dashed currentColor;border-radius:6px;padding:1px 8px;font-size:14px;font-weight:600;line-height:1.45}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--hitam)}
+body{margin:0;background:var(--hitam);color:#fff;font:17px/1.4 Inter,system-ui,sans-serif;font-optical-sizing:auto;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-decoration:none}img{display:block}
+h2{font-size:clamp(39px,10.8vw,60px);line-height:1.06;font-weight:400;letter-spacing:-.03em;font-feature-settings:"cv11"}
+.sub{margin-top:14px;font-size:19px;line-height:1.32;letter-spacing:-.01em;font-feature-settings:"cv11"}
+.isi{max-width:1000px;margin-inline:auto;padding-inline:var(--g)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.biru{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:7px;background:var(--biru);color:#fff;font-weight:550;font-size:17px;letter-spacing:-.01em}
+.biru:active{filter:brightness(.88)}
+.cek{display:inline-block;border:1px dashed #ffffff80;border-radius:5px;padding:2px 8px;font-size:14px;color:#ffffffd0}
 
-/* hero */
-.hero{--H:clamp(620px,100svh,880px);position:relative;height:var(--H);padding:0;overflow:hidden;background:#1F6F6C;color:#fff;display:flex;flex-direction:column;clip-path:inset(0)}
-.lap,.lap i{position:absolute;inset:0;display:block}
-.langit{background:url(assets/draft/langit.svg) 56% 0/auto 100%}
-.lap i{right:auto;width:calc(var(--H)*1.77778*3);background:0 0/auto 100% repeat-x;animation:geser var(--t) linear infinite;will-change:transform}
-@keyframes geser{to{transform:translate3d(calc(var(--H)*-1.77778),0,0)}}
-.hero header,.hero .judul,.hero .bawah{position:relative;z-index:2}
-.hero header{display:flex;justify-content:space-between;align-items:center;padding:18px var(--g)}
-.logo{height:15px;width:auto;display:block;color:#fff}
-.hero header a{display:flex;align-items:center;min-height:44px;font-weight:650;font-size:15px;text-decoration:none}
-.judul{padding:min(5vh,40px) calc(var(--g) - 4px) 0;text-align:center}
-h1{font-size:min(25.5vw,190px);line-height:.79;font-weight:900;font-stretch:118%;letter-spacing:-.045em;display:grid;justify-items:center;position:relative}
-h1 .amp{font-family:PinyonAmp,cursive;font-weight:400;color:var(--madu);font-size:1.5em;line-height:.36;letter-spacing:0;margin:.02em 0 .1em;z-index:1;-webkit-text-stroke:2px var(--madu)}
-.hero .bawah{margin-top:auto;padding:90px var(--g) 26px;background:linear-gradient(#12372a00,#12372ad9 40%,#12372a 62%)}
-.hero .bawah p{font-size:19px;line-height:1.36;font-weight:500;max-width:24em;margin-bottom:18px}
-.hero .bawah small{display:block;margin-top:12px;font-size:14.5px;color:#E3ECCB;text-align:center}
-.nota{position:absolute;z-index:3;left:var(--g);top:64px;font-size:13px;line-height:1.3;background:#12372acc;padding:3px 9px;border-radius:5px}
+.hero{position:relative;min-height:clamp(690px,100svh,900px);display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
+.hero picture{position:absolute;inset:0;z-index:-1}
+.hero picture img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.hero picture::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c161f59,#0c161f00 22%,#0a0f0a00 50%,#0a0f0a8c 78%,#0a0f0ab3)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;padding-block:18px}
+.logo{height:15px;width:auto;display:block}
+nav ul{display:none;gap:28px;font-size:14px}
+nav .putih{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border-radius:7px;background:#fff;color:var(--biru);font-weight:550;font-size:15px}
+.putih svg,.pojok svg{width:12px}
+h1{margin-top:clamp(34px,8svh,84px);text-align:center;font-weight:640;font-size:min(18.1vw,150px);line-height:.88;letter-spacing:-.037em;text-transform:uppercase}
+h1 span{display:block}
+.kaki{margin-top:auto;padding-top:150px;padding-bottom:26px;width:100%;display:grid;gap:22px}
+.kaki>div>p{font-size:23px;line-height:1.17;letter-spacing:-.02em;font-feature-settings:"cv11"}
+.kecil{display:flex;align-items:center;gap:12px;margin-top:15px;font-size:14px;line-height:1.3}
+.kecil span{display:flex}.kecil img{width:36px;height:36px;border-radius:50%;object-fit:cover;margin-left:-10px;border:1.5px solid #ffffffd9}.kecil img:first-child{margin:0}
+.panel{background:#5a625a80;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);border-radius:9px;padding:13px}
+.panel>p{display:inline-block;font-size:14.5px;font-weight:550;padding:0 1px 7px;border-bottom:1.5px solid #fff;margin-bottom:12px}
+.panel>div{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.kolom{background:#fff;color:#1b1b1b;border-radius:7px;min-height:54px;display:flex;align-items:center;gap:9px;padding:6px 9px;font-size:15px;line-height:1.2;letter-spacing:-.02em}
+.kolom i{flex:none;width:30px;height:30px;border-radius:6px;background:#f0f0f0;display:grid;place-items:center}.kolom svg{width:15px}
+.kolom small{display:block;font-size:13px;color:#666}
+.panel .biru{grid-column:1/-1}
+.kaki .ragu{font-size:14.5px;margin-top:8px;letter-spacing:0}.ragu a{font-weight:650;display:inline-block;padding:8px 0}
 
-/* pita */
-.pita{background:var(--madu);overflow:hidden;padding:13px 0;font-weight:750;font-stretch:110%;font-size:17px;white-space:nowrap}
-.pita div{display:flex;width:max-content;animation:pita 26s linear infinite}
-.pita span{display:flex;align-items:center;gap:22px;padding-right:22px}
-.pita svg{width:17px;height:19px}
-@keyframes pita{to{transform:translateX(-50%)}}
+.fakta{background:#fff;color:#111}
+.fakta ul{display:flex;align-items:center;justify-content:space-between;gap:34px;padding-block:27px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.fakta ul::-webkit-scrollbar{display:none}
+.fakta li{flex:none;font-size:19px;line-height:1.02;letter-spacing:-.03em}
+.fakta li:nth-child(1){font-weight:650;font-size:16px;color:#14285a}
+.fakta li:nth-child(2){font-weight:750}
+.fakta li:nth-child(3){font-weight:750;font-size:17px;letter-spacing:.05em;text-transform:uppercase}
+.fakta li:nth-child(4){font-weight:800;font-size:17px;letter-spacing:0;display:flex;gap:4px}.fakta li:nth-child(4){align-items:center}.fakta b{background:#111;color:#fff;padding:3px 6px}
+.fakta li:nth-child(5){font-weight:650;display:flex;align-items:center;gap:7px}.fakta li:nth-child(5)::before{content:"";width:17px;height:17px;border-radius:50%;background:#111}
 
-/* dilewati */
-.lewat{padding-bottom:64px}
-.geser{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);margin:30px calc(var(--g)*-1) 0;padding-inline:var(--g);scrollbar-width:none}
-.geser::-webkit-scrollbar{display:none}
-.geser li{flex:0 0 min(78%,340px);scroll-snap-align:start;position:relative;border-radius:18px;overflow:hidden;background:var(--tua);color:#fff}
-.geser img{width:100%;aspect-ratio:60/76;object-fit:cover}
-.geser div{position:absolute;inset:auto 0 0;padding:90px 18px 18px;background:linear-gradient(#12372a00,#12372aeb 62%)}
-.geser p{font-size:16px;line-height:1.4;margin-top:5px}
-.panah{display:flex;gap:10px;margin-top:18px}
-.panah button{width:48px;height:48px;border:0;border-radius:12px;background:var(--tua);color:#fff;cursor:pointer;display:grid;place-items:center}
-.panah svg,.tumpuk+button svg{width:20px}
+.senja{position:relative;isolation:isolate;padding-top:72px;text-align:center}
+.senja picture{position:absolute;z-index:-2;inset:0;overflow:hidden}.senja{background:linear-gradient(#12263a,#1f384c 210px,var(--hitam) 600px)}.senja picture img{position:absolute;top:135px;left:50%;transform:translateX(-46%);width:max(118%,460px);height:auto;aspect-ratio:2460/2700;-webkit-mask:var(--m);mask:var(--m);--m:linear-gradient(#0000,#000 22%,#000 74%,#0000 99%)}
+.senja::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(#12121200 50%,#12121266 72%,var(--hitam) 96%)}
+.senja .sub{max-width:23em;margin-inline:auto}
+.geser{margin-top:clamp(300px,90vw,500px);text-align:left}
+.panah{display:flex;justify-content:flex-end;gap:10px;margin-bottom:18px}
+.panah button{width:44px;height:44px;border:0;border-radius:7px;background:#fff;color:#222;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.panah button:disabled{background:#ffffff80}.panah svg{width:11px}
+.kartu{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:var(--g);scroll-padding-inline:var(--g)}
+.kartu::-webkit-scrollbar{display:none}
+.kartu li{position:relative;flex:0 0 min(74vw,290px);aspect-ratio:355/434;border-radius:8px;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;padding:17px;isolation:isolate}
+.kartu li>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.kartu li::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#000000a8,#00000080 18%,#0000 42%,#0000 48%,#121212d9 86%)}
+.kartu h3{font-size:19px;line-height:1.2;font-weight:500;letter-spacing:.005em;padding-right:46px}
+.kartu h3+p{font-size:14px;margin-top:4px}
+.pojok{position:absolute;right:15px;top:16px;width:34px;height:34px;border-radius:6px;background:#fff;color:var(--biru);display:grid;place-items:center}.pojok::after{content:"";position:absolute;inset:-6px}
+.chip{display:inline-flex;align-items:center;gap:11px;background:#0000006b;border-radius:5px;padding:5px 8px;font-size:13px;margin-bottom:9px}
+.chip span{display:flex;gap:5px;align-items:center}.chip svg{width:12px}
+.kartu div:last-child p{font-size:15px;line-height:1.34}
 
-/* dapat */
-.dapat{background:var(--tua);color:#fff;overflow:hidden}
-.dapat .isi{display:grid;gap:44px}
-.meja{position:relative;padding:22px 0 10px}
-.tumpuk{position:relative;width:min(100%,420px);aspect-ratio:1/1.16;margin:auto;border:0;padding:0;background:none;color:var(--tua);display:block;cursor:pointer;font:inherit;text-align:left}
-.pos{position:absolute;inset:0;background:#EFE6CB;border-radius:8px;padding:16px;display:grid;grid-template-rows:auto 1fr;gap:12px;box-shadow:0 10px 24px #0006;transition:transform .6s var(--e);transform-origin:50% 90%}
-.pos[data-p="0"]{z-index:3;transform:rotate(-2deg)}
-.pos[data-p="1"]{z-index:2;transform:rotate(4.5deg) scale(.97)}
-.pos[data-p="2"]{z-index:1;transform:rotate(-7deg) scale(.95)}
-.pos.pergi{z-index:4;transform:translate(-112%,-4%) rotate(-19deg)}
-.pos .atas{display:grid;grid-template-columns:1fr 74px;gap:12px;align-items:start}
-.pos b{display:block;font-size:23px;line-height:1.08;font-weight:800;font-stretch:108%;letter-spacing:-.01em}
-.pos .atas span span{display:block;font-size:15px;line-height:1.35;margin-top:6px}
-.pos img{width:100%;height:100%;object-fit:cover;border:6px solid #fff;min-height:0}
-.pos .foto{min-height:0;position:relative}
-.pos .foto::before{content:"";position:absolute;left:50%;top:-10px;width:86px;height:24px;margin-left:-43px;background:#ffbe1ab8;transform:rotate(-3deg)}
-.prangko{background:radial-gradient(circle at 5px 5px,#EFE6CB 3px,#0000 3.4px) -5px -5px/10px 10px,var(--daun);height:88px;padding:8px;display:grid;place-items:center;color:#fff}
-.prangko svg{width:100%;height:100%;background:#1B4A34}
-.capai{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:34px}
-.cap{width:108px;height:108px;display:grid;place-content:center;text-align:center;font-size:13.5px;line-height:1.2;font-weight:600;background:var(--madu);color:var(--tua);rotate:-7deg}
-.cap b{display:block;font-size:21px;line-height:1.05;font-weight:850;font-stretch:100%;letter-spacing:-.02em}
-.cap:nth-child(1){clip-path:polygon(50% 0,62% 9%,77% 6%,82% 20%,96% 26%,93% 41%,100% 54%,91% 66%,91% 81%,76% 85%,67% 98%,52% 93%,37% 99%,28% 86%,13% 83%,12% 68%,0 58%,7% 44%,3% 29%,17% 22%,21% 7%,36% 9%)}
-.cap:nth-child(2){background:var(--muda);rotate:5deg;border-radius:10px;outline:2px solid var(--tua);outline-offset:-8px}
-.cap:nth-child(3){background:#fff;rotate:-3deg;border-radius:50%;outline:2px solid var(--daun);outline-offset:-8px}
-.masuk .cap{animation:cap .5s var(--e) backwards}.masuk .cap:nth-child(2){animation-delay:.16s}.masuk .cap:nth-child(3){animation-delay:.32s}
-@keyframes cap{from{transform:scale(1.9);opacity:0}}
-.daftar{margin-top:26px;border-top:1px solid #ffffff3d}
-.daftar li{padding:16px 0;border-bottom:1px solid #ffffff3d}
-.daftar p{color:#DDE8C6;font-size:16px;margin-top:3px}
+.siap{padding-top:92px}
+.siap .isi{display:grid;gap:56px}
+.langkah{margin-top:42px}
+.langkah button{width:100%;border:0;border-bottom:1px solid #ffffff38;background:none;color:#ffffff85;font:inherit;font-size:17px;text-align:left;padding:16px 0;cursor:pointer;min-height:58px;transition:color .25s,border-color .25s}
+.langkah button span{display:none;font-size:15px;line-height:1.35;margin-top:5px}
+.langkah [aria-expanded=true]{color:#fff;border-color:#fff}.langkah [aria-expanded=true] span{display:block}
+.poster{position:relative;width:min(74%,330px);aspect-ratio:424/526;margin:22px auto 30px}
+.poster>div{position:absolute;inset:0;border-radius:8px;overflow:hidden;box-shadow:0 6px 30px #0008}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster>:nth-child(1){transform:rotate(-7deg) translate(-5%,2%)}
+.poster>:nth-child(2){transform:rotate(6.5deg) translate(5%,1%)}
+.poster>:nth-child(3){transform:rotate(3deg) translateY(-4%)}
+.poster b{position:absolute;left:0;right:0;top:23.5%;text-align:center;font:400 min(24.5vw,108px)/1 Poster,serif;color:#F2BE1D;letter-spacing:.02em}
+.poster small{position:absolute;right:14%;top:19.5%;font-size:13px;letter-spacing:.01em}
+.poster .depan{clip-path:polygon(0 43.5%,33% 43.5%,42% 46%,55% 50.5%,75% 55.5%,100% 60.5%,100% 100%,0 100%)}
 
-/* cara */
-.cara{background:var(--muda)}
-.jalur{position:relative;margin-top:34px;padding-left:124px}
-.jalur>svg{position:absolute;left:0;top:0;width:110px;height:640px;overflow:visible}
-.jalur li{height:160px;padding-top:12px}
-.jalur p{font-size:16px;line-height:1.4;margin-top:5px;max-width:25em}
+.harga,.tanya{padding-top:104px}
+.harga .isi,.tanya .isi{display:grid;gap:34px}
+.angka{font-size:min(20vw,104px);line-height:1;font-weight:640;letter-spacing:-.05em;margin-bottom:14px}
+.harga ul{margin:24px 0}.harga li{padding:15px 0;border-bottom:1px solid #ffffff38}
+.bayar{text-align:center;font-size:14.5px;color:#ffffffb8;margin-top:13px}
+details{border-bottom:1px solid #ffffff38}details[open]{border-color:#fff}
+summary{list-style:none;cursor:pointer;min-height:60px;padding:17px 0;color:#ffffffb0;line-height:1.3}
+summary::-webkit-details-marker{display:none}[open] summary{color:#fff;padding-bottom:7px}
+details p{font-size:16px;line-height:1.45;padding-bottom:19px;color:#ffffffd6;max-width:38em}
 
-/* harga */
-.harga{background:var(--madu)}
-.tiket{margin-top:32px;background:#fff;border-radius:18px;max-width:560px;-webkit-mask:radial-gradient(circle 13px at 0 var(--y),#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% var(--y),#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 var(--y),#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% var(--y),#0000 98%,#000) 100% 0/51% 100% no-repeat;--y:212px}
-.tiket>div{padding:24px 24px 0;height:212px;border-bottom:2px dashed #12372a55}
-.tiket>div+div{height:auto;border:0;padding:24px}
-.angka{font-size:min(17vw,86px);line-height:1;font-weight:900;font-stretch:104%;letter-spacing:-.05em;margin:12px 0 10px}
-.tiket ul{display:grid;gap:9px;margin-bottom:22px}
-.tiket li{display:grid;grid-template-columns:20px 1fr;gap:10px;line-height:1.35}
-.tiket li svg{width:20px;margin-top:1px}
-.tiket small{display:block;font-size:14.5px;text-align:center;margin-top:12px}
-
-/* faq */
-details{border-bottom:1.5px solid #12372a33}
-.faq .isi>div{margin-top:26px;border-top:1.5px solid #12372a33}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;padding:12px 0;font-weight:700;font-size:18px;line-height:1.25}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:15px;height:15px;background:linear-gradient(currentColor 0 0) 50%/100% 2.5px no-repeat,linear-gradient(currentColor 0 0) 50%/2.5px 100% no-repeat;transition:rotate .25s}
-[open] summary::after{rotate:45deg}
-details p{padding:0 30px 20px 0;max-width:38em}
-
-/* penutup */
-.akhir{position:relative;padding:0;color:#fff;background:var(--tua);--H:430px;overflow:hidden}
-.akhir .gambar{position:relative;height:var(--H);overflow:hidden}
-.akhir h2{position:absolute;z-index:2;inset:34px var(--g) auto;text-align:center}
-.akhir footer{padding:26px var(--g) 116px}
-.akhir footer .isi{display:grid;gap:18px}
-.akhir footer p{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:16px}
-.akhir footer p a{min-height:44px;display:flex;align-items:center}
-
-/* bar beli */
-.bar{position:fixed;z-index:9;inset:auto 0 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--tua);color:#fff;display:flex;align-items:center;gap:14px;transform:translateY(110%);visibility:hidden;transition:transform .35s var(--e),visibility .35s}
-.bar.ada{transform:none;visibility:visible}
-.bar span{flex:1;font-size:14px;line-height:1.25}.bar b{display:block;font-size:17px}
-.bar .beli{min-height:50px;font-size:17px;border-radius:12px}
-#pesan{position:fixed;z-index:10;left:14px;right:14px;bottom:86px;margin:auto;max-width:420px;background:#fff;color:var(--tua);border-radius:12px;padding:14px 18px;font-weight:600;font-size:16px;box-shadow:0 8px 30px #0005;opacity:0;visibility:hidden;transition:.25s}
+.akhir{position:relative;isolation:isolate;margin-top:60px;padding-top:270px;text-align:center}
+.akhir>img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+.akhir::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(var(--hitam),#12121200 40%,#12121266 62%,var(--hitam) 95%)}
+.akhir .biru{max-width:320px;margin:26px auto 0}
+footer{margin-top:90px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding-bottom:26px;font-size:15px}
+footer a{display:flex;align-items:center;min-height:44px}
+footer p{flex-basis:100%;text-align:left;font-size:13px;color:#ffffff99}
+#pesan{position:fixed;z-index:10;left:16px;right:16px;bottom:18px;margin:auto;max-width:400px;background:#fff;color:#111;border-radius:8px;padding:14px 17px;font-size:15.5px;opacity:0;visibility:hidden;transition:.25s}
 #pesan.ada{opacity:1;visibility:visible}
 
 @media(min-width:820px){
-:root{--g:40px}section{padding-block:110px}.logo{height:22px}
-.hero .bawah{display:grid;grid-template-columns:1fr 340px;gap:4px 40px;align-items:end;padding-inline:max(var(--g),calc(50vw - 540px))}.hero .bawah p{grid-row:1/3;margin:0;font-size:23px}
-h1{font-size:min(17vw,25vh,210px)}
-.geser li{flex-basis:calc((100% - 24px)/3)}.geser{margin-inline:0;padding-inline:0;scroll-padding-inline:0}.panah{display:none}
-.dapat .isi{grid-template-columns:1fr 1fr;align-items:center}
-.cara .isi,.harga .isi,.faq .isi{display:grid;grid-template-columns:1fr 1fr;gap:60px}.jalur,.tiket,.faq .isi>div{margin-top:0}
-.akhir footer{padding-bottom:110px}
+:root{--g:40px}
+.logo{height:19px}nav ul{display:flex}
+.hero{min-height:min(100svh,860px)}
+.hero picture img{object-position:50% 40%}
+h1{font-size:min(15.2vw,176px);margin-top:clamp(30px,6svh,70px)}
+.kaki{grid-template-columns:.8fr 1.25fr;gap:40px;align-items:start;padding-top:80px;padding-bottom:44px}
+.panel>div{grid-template-columns:1fr 1fr .8fr}.panel .biru{grid-column:auto;padding:0 10px}
+.fakta ul{padding-block:38px}
+.senja picture img{top:0;--m:linear-gradient(#000 74%,#0000 99%);width:100%;min-width:1250px;transform:translateX(-50%);aspect-ratio:3800/2700}
+.geser{margin-top:max(430px,calc(62vw - 300px))}
+.kartu{padding-left:max(var(--g),calc(50vw - 280px));scroll-padding-left:max(var(--g),calc(50vw - 280px))}
+.siap .isi{grid-template-columns:1.1fr 1fr;align-items:end}.poster{width:78%}.poster b{font-size:104px}
+.harga .isi,.tanya .isi{grid-template-columns:1fr 1fr;gap:60px}
 }
-@media(max-width:359px){.cap{width:92px;height:92px;font-size:13px}.cap b{font-size:18px}.jalur{padding-left:112px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<section class="hero" id="atas">
-  <!-- GANTI: saat video asli siap, hapus blok .lap ini dan pakai:
-       <video class="lap" autoplay muted loop playsinline poster="assets/hero.jpg" style="width:100%;height:100%;object-fit:cover"><source src="assets/hero.mp4" type="video/mp4"></video> -->
-  <div class="lap langit" aria-hidden="true">
-    <i style="--t:150s;background-image:url(assets/draft/bukit.svg)"></i>
-    <i style="--t:46s;background-image:url(assets/draft/sawah-geser.svg)"></i>
-    <i style="--t:5s;top:-15%;bottom:15%;background-image:url(assets/draft/semak-kabur.svg)"></i>
+<header class="hero">
+  <!-- Nanti: ganti <picture> dengan video rute asli kalau sudah ada -->
+  <picture><source media="(min-width:820px)" srcset="assets/pexels/hero-lebar.webp"><img src="assets/pexels/hero-hp.webp" alt="Gunung berawan di atas sawah berundak" fetchpriority="high"></picture>
+  <nav class="isi"><a href="/" aria-label="Geri Centura, ke halaman utama"><svg class="logo" viewBox="0 -2 659 74" role="img" aria-label="Geri Centura"><path fill="#0251B0" d="M14 0H30L16 70H0Z"/><path fill="#D1FF42" d="M36 0H52L38 70H22Z"/><g fill="currentColor"><path transform="translate(64.0 58) scale(0.0640 -0.0640)" d="M402 -12Q229 -12 140 55Q51 123 51 258Q51 333 69 395Q87 458 120 506Q159 571 220 614Q280 657 360 678Q440 700 533 700Q613 700 681 686Q749 672 801 645Q852 617 880 576Q909 535 909 480Q909 470 908 460Q907 450 905 439H676Q677 442 677 445Q677 448 677 451Q677 470 666 485Q656 500 636 510Q616 520 590 526Q564 531 534 531Q484 531 445 520Q406 509 378 487Q349 465 331 435Q313 404 305 364Q302 343 299 330Q297 316 296 307Q295 298 294 292Q294 286 294 281Q294 240 312 212Q331 185 367 171Q404 157 459 157Q504 157 544 166Q584 176 610 195Q637 214 641 240L642 244H454L479 384H896L828 0H699L689 73Q651 45 606 26Q561 7 511 -3Q460 -12 402 -12Z"/><path transform="translate(123.6 58) scale(0.0640 -0.0640)" d="M28 0 149 688H828L798 519H357L340 428H720L692 268H312L294 169H744L714 0Z"/><path transform="translate(174.5 58) scale(0.0640 -0.0640)" d="M28 0 149 688H663Q735 688 782 663Q829 638 852 597Q875 555 875 504Q875 445 857 397Q838 349 803 313Q769 278 719 256L808 0H549L484 221H304L265 0ZM333 385H548Q568 385 587 396Q605 406 617 424Q630 443 630 468Q630 494 615 508Q600 523 576 523H356Z"/><path transform="translate(230.0 58) scale(0.0640 -0.0640)" d="M28 0 149 688H386L264 0Z"/><path transform="translate(254.0 58) scale(0.0640 -0.0640)" d=""/><path transform="translate(269.2 58) scale(0.0640 -0.0640)" d="M421 -12Q236 -12 143 58Q51 128 51 263Q51 327 68 381Q85 435 116 478Q150 551 205 600Q261 650 338 675Q415 700 511 700Q617 700 695 671Q774 642 816 588Q859 534 859 458Q859 446 858 432Q857 419 854 405H626Q627 412 628 418Q628 424 628 430Q628 460 613 483Q597 506 568 519Q540 531 498 531Q455 531 422 519Q388 506 365 483Q341 460 327 430Q312 400 306 365Q302 344 299 330Q297 317 296 308Q295 299 295 294Q294 288 294 283Q294 247 308 218Q322 189 352 173Q382 157 429 157Q481 157 519 172Q557 187 581 214Q604 242 611 279H832Q817 191 764 125Q711 60 624 24Q537 -12 421 -12Z"/><path transform="translate(324.6 58) scale(0.0640 -0.0640)" d="M28 0 149 688H828L798 519H357L340 428H720L692 268H312L294 169H744L714 0Z"/><path transform="translate(375.5 58) scale(0.0640 -0.0640)" d="M28 0 149 688H352L593 401Q600 392 610 378Q620 365 631 351Q641 338 649 327L657 327Q659 344 663 364Q666 384 670 405L718 688H938L817 0H615L374 290Q360 306 343 326Q327 347 317 361L309 360Q307 343 303 320Q299 297 295 277L248 0Z"/><path transform="translate(434.9 58) scale(0.0640 -0.0640)" d="M243 0 332 504H67L99 688H866L834 504H569L480 0Z"/><path transform="translate(486.4 58) scale(0.0640 -0.0640)" d="M431 -12Q256 -12 166 52Q76 117 76 241Q76 259 78 278Q79 296 83 316L149 688H386L320 317Q319 306 318 296Q317 287 317 277Q317 221 349 189Q381 157 444 157Q518 157 565 200Q613 244 626 317L691 688H928L859 301Q841 194 787 125Q733 55 644 22Q555 -12 431 -12Z"/><path transform="translate(545.2 58) scale(0.0640 -0.0640)" d="M28 0 149 688H663Q735 688 782 663Q829 638 852 597Q875 555 875 504Q875 445 857 397Q838 349 803 313Q769 278 719 256L808 0H549L484 221H304L265 0ZM333 385H548Q568 385 587 396Q605 406 617 424Q630 443 630 468Q630 494 615 508Q600 523 576 523H356Z"/><path transform="translate(600.7 58) scale(0.0640 -0.0640)" d="M-38 0 384 688H650L828 0H581L562 93H263L211 0ZM355 258H527L505 371Q503 383 501 398Q498 413 496 429Q493 446 491 463Q488 480 486 495H480Q471 476 459 454Q448 432 437 410Q426 389 416 371Z"/></g></svg></a>
+    <ul><li><a href="#rute">Rutenya</a></li><li><a href="#cara">Cara kerja</a></li><li><a href="#tanya">Tanya jawab</a></li></ul>
+    <a class="putih" data-beli href="#harga">Beli <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M4 2h6v6"/></svg></a></nav>
+  <h1><span>Rute Padi</span> <span>& Madu</span></h1>
+  <div class="isi kaki">
+    <div><p>Rute motor di Tabanan, lewat sawah dan jalan desa, berakhir di kebun madu.</p>
+      <div class="kecil"><span><img src="assets/pexels/sawah.webp" alt=""><img src="assets/pexels/jalan.webp" alt=""><img src="assets/pexels/madu.webp" alt=""></span>Sawah, pohon tinggi, dan madu<br>dalam satu perjalanan</div></div>
+    <div><div class="panel"><p>Rute siap pakai di Google Maps</p>
+      <div>
+        <div class="kolom"><i><svg viewBox="0 0 16 16" fill="none" stroke="#333" stroke-width="1.3"><path d="M8 15s5-4.600 5-8.500a5 5 0 0 0-10 0C3 10.400 8 15 8 15z"/><circle cx="8" cy="6.500" r="1.800"/></svg></i><span><small>Mulai</small>Tabanan</span></div>
+        <div class="kolom"><i><svg viewBox="0 0 16 16" fill="none" stroke="#333" stroke-width="1.300"><path d="M3 15V2h9l-2 3.500L12 9H3"/></svg></i><span><small>Tujuan</small>Kebun madu</span></div>
+        <a class="biru" data-beli href="#harga">Beli rutenya</a>
+      </div></div>
+      <p class="ragu">Masih ragu? <a href="#rute">Lihat isi rutenya &nbsp;→</a></p></div>
   </div>
-  <header><a href="/" aria-label="Geri Centura, ke halaman utama"><svg class="logo" viewBox="0 -2 659 74" role="img" aria-label="Geri Centura"><path fill="#0251B0" d="M14 0H30L16 70H0Z"/><path fill="#D1FF42" d="M36 0H52L38 70H22Z"/><g fill="currentColor"><path transform="translate(64.0 58) scale(0.0640 -0.0640)" d="M402 -12Q229 -12 140 55Q51 123 51 258Q51 333 69 395Q87 458 120 506Q159 571 220 614Q280 657 360 678Q440 700 533 700Q613 700 681 686Q749 672 801 645Q852 617 880 576Q909 535 909 480Q909 470 908 460Q907 450 905 439H676Q677 442 677 445Q677 448 677 451Q677 470 666 485Q656 500 636 510Q616 520 590 526Q564 531 534 531Q484 531 445 520Q406 509 378 487Q349 465 331 435Q313 404 305 364Q302 343 299 330Q297 316 296 307Q295 298 294 292Q294 286 294 281Q294 240 312 212Q331 185 367 171Q404 157 459 157Q504 157 544 166Q584 176 610 195Q637 214 641 240L642 244H454L479 384H896L828 0H699L689 73Q651 45 606 26Q561 7 511 -3Q460 -12 402 -12Z"/><path transform="translate(123.6 58) scale(0.0640 -0.0640)" d="M28 0 149 688H828L798 519H357L340 428H720L692 268H312L294 169H744L714 0Z"/><path transform="translate(174.5 58) scale(0.0640 -0.0640)" d="M28 0 149 688H663Q735 688 782 663Q829 638 852 597Q875 555 875 504Q875 445 857 397Q838 349 803 313Q769 278 719 256L808 0H549L484 221H304L265 0ZM333 385H548Q568 385 587 396Q605 406 617 424Q630 443 630 468Q630 494 615 508Q600 523 576 523H356Z"/><path transform="translate(230.0 58) scale(0.0640 -0.0640)" d="M28 0 149 688H386L264 0Z"/><path transform="translate(254.0 58) scale(0.0640 -0.0640)" d=""/><path transform="translate(269.2 58) scale(0.0640 -0.0640)" d="M421 -12Q236 -12 143 58Q51 128 51 263Q51 327 68 381Q85 435 116 478Q150 551 205 600Q261 650 338 675Q415 700 511 700Q617 700 695 671Q774 642 816 588Q859 534 859 458Q859 446 858 432Q857 419 854 405H626Q627 412 628 418Q628 424 628 430Q628 460 613 483Q597 506 568 519Q540 531 498 531Q455 531 422 519Q388 506 365 483Q341 460 327 430Q312 400 306 365Q302 344 299 330Q297 317 296 308Q295 299 295 294Q294 288 294 283Q294 247 308 218Q322 189 352 173Q382 157 429 157Q481 157 519 172Q557 187 581 214Q604 242 611 279H832Q817 191 764 125Q711 60 624 24Q537 -12 421 -12Z"/><path transform="translate(324.6 58) scale(0.0640 -0.0640)" d="M28 0 149 688H828L798 519H357L340 428H720L692 268H312L294 169H744L714 0Z"/><path transform="translate(375.5 58) scale(0.0640 -0.0640)" d="M28 0 149 688H352L593 401Q600 392 610 378Q620 365 631 351Q641 338 649 327L657 327Q659 344 663 364Q666 384 670 405L718 688H938L817 0H615L374 290Q360 306 343 326Q327 347 317 361L309 360Q307 343 303 320Q299 297 295 277L248 0Z"/><path transform="translate(434.9 58) scale(0.0640 -0.0640)" d="M243 0 332 504H67L99 688H866L834 504H569L480 0Z"/><path transform="translate(486.4 58) scale(0.0640 -0.0640)" d="M431 -12Q256 -12 166 52Q76 117 76 241Q76 259 78 278Q79 296 83 316L149 688H386L320 317Q319 306 318 296Q317 287 317 277Q317 221 349 189Q381 157 444 157Q518 157 565 200Q613 244 626 317L691 688H928L859 301Q841 194 787 125Q733 55 644 22Q555 -12 431 -12Z"/><path transform="translate(545.2 58) scale(0.0640 -0.0640)" d="M28 0 149 688H663Q735 688 782 663Q829 638 852 597Q875 555 875 504Q875 445 857 397Q838 349 803 313Q769 278 719 256L808 0H549L484 221H304L265 0ZM333 385H548Q568 385 587 396Q605 406 617 424Q630 443 630 468Q630 494 615 508Q600 523 576 523H356Z"/><path transform="translate(600.7 58) scale(0.0640 -0.0640)" d="M-38 0 384 688H650L828 0H581L562 93H263L211 0ZM355 258H527L505 371Q503 383 501 398Q498 413 496 429Q493 446 491 463Q488 480 486 495H480Q471 476 459 454Q448 432 437 410Q426 389 416 371Z"/></g></svg></a><a href="#tanya">Tanya jawab</a></header>
-  <div class="judul"><h1 aria-label="Padi & Madu"><span aria-hidden="true">PADI</span><span class="amp" aria-hidden="true">&amp;</span><span aria-hidden="true">MADU</span></h1></div>
-  <span class="nota">Ilustrasi sementara, menunggu video</span>
-  <div class="bawah">
-    <p>Rute motor di Tabanan, Bali. Lewat sawah dan jalan desa berpohon tinggi, berakhir di kebun madu.</p>
-    <a class="beli" data-beli href="#harga">Beli rutenya</a>
-    <small>Link Google Maps dikirim ke emailmu setelah bayar.</small>
+</header>
+
+<div class="fakta"><ul class="isi" tabindex="0" aria-label="Ringkasan rute"><li>Catatan rute</li><li>08.00-12.00</li><li>Oktober<br>sampai Mei</li><li><b>1</b>JAM<b>24</b>MENIT</li><li>Google Maps</li></ul></div>
+
+<section class="senja" id="rute">
+  <picture><source media="(min-width:820px)" srcset="assets/pexels/motor-lebar.webp"><img src="assets/pexels/motor.webp" alt="Pengendara duduk di atas motor di padang rumput saat senja" loading="lazy"></picture>
+  <div class="isi"><h2>Rute yang Bakal Kamu Suka</h2><p class="sub">Satu perjalanan motor, dipilih untuk pemandangannya.</p></div>
+  <div class="geser">
+    <div class="isi panah"><button id="kiri" aria-label="Kartu sebelumnya" disabled><svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2L2 8l6 6"/></svg></button><button id="kanan" aria-label="Kartu berikutnya"><svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l6 6-6 6"/></svg></button></div>
+    <ul class="kartu" id="kartu" tabindex="0" aria-label="Yang kamu lewati"></ul>
   </div>
 </section>
 
-<div class="pita" aria-hidden="true"><div id="pita"></div></div>
-
-<section class="lewat"><div class="isi">
-  <h2>Yang kamu lewati</h2>
-  <ul class="geser" id="geser" tabindex="0" aria-label="Pemandangan di rute">
-    <li><img src="assets/draft/kartu-sawah.svg" alt="Ilustrasi sementara sawah berundak"><div><h3>Hamparan sawah</h3><p>Pemandangan utama rute ini.</p></div></li>
-    <li><img src="assets/draft/kartu-pohon.svg" alt="Ilustrasi sementara jalan di antara pohon tinggi"><div><h3>Jalan di antara pohon tinggi</h3><p>Jalan pedesaan yang diapit pepohonan.</p></div></li>
-    <li><img src="assets/draft/kartu-madu.svg" alt="Ilustrasi sementara stoples madu dan sarang lebah"><div><h3>Kebun madu</h3><p>Titik akhir perjalananmu.</p></div></li>
-  </ul>
-  <div class="panah"><button id="kiri" aria-label="Sebelumnya"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M17 10H4M10 4l-6 6 6 6"/></svg></button><button id="kanan" aria-label="Berikutnya"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 10h13M10 4l6 6-6 6"/></svg></button></div>
-</div></section>
-
-<section class="dapat"><div class="isi">
-  <div>
-    <h2>Tinggal ikuti, tidak perlu cari-cari jalan</h2>
-    <ul class="daftar">
-      <li><h3>Rute lengkap di Google Maps</h3><p>Satu link. Buka di HP, lalu ikuti arahnya.</p></li>
-      <li><h3>Waktu berangkat yang pas</h3><p>Jam dan bulan terbaik sudah kami catatkan.</p></li>
-      <li><h3>Tujuan yang jelas</h3><p>Rutenya berakhir di sebuah kebun madu.</p></li>
-    </ul>
+<section class="siap" id="cara"><div class="isi">
+  <div><h2>Dari Bayar Sampai Berangkat</h2><p class="sub">Beli sekali, buka di HP, lalu ikuti jalannya.</p><div class="langkah" id="langkah"></div></div>
+  <div class="poster" aria-hidden="true">
+    <div><img src="assets/pexels/poster2.webp" alt="" loading="lazy"></div><div><img src="assets/pexels/poster3.webp" alt="" loading="lazy"></div><div><img src="assets/pexels/sawah.webp" alt="" loading="lazy"></div>
+    <div><img src="assets/pexels/bali.webp" alt="" loading="lazy"><small>Dari sawah ke kebun madu</small><b>BALI</b><img class="depan" src="assets/pexels/bali.webp" alt="" loading="lazy"></div>
   </div>
-  <div class="meja" id="meja">
-    <button class="tumpuk" id="tumpuk" aria-label="Tumpukan kartu pos, ketuk untuk melihat kartu berikutnya"></button>
-    <div class="capai">
-      <div class="cap"><span>Jam terbaik</span><b>08.00-<br>12.00</b></div>
-      <div class="cap"><span>Bulan terbaik</span><b>Okt-Mei</b></div>
-      <div class="cap"><span>Sekitar</span><b>1 jam<br>24 mnt</b></div>
-    </div>
-    <p style="text-align:center;margin-top:18px"><span class="cek">Durasi dicek ulang setelah titik awal final</span></p>
-  </div>
-</div></section>
-
-<section class="cara"><div class="isi">
-  <h2>Dari bayar sampai berangkat</h2>
-  <ol class="jalur" id="jalur">
-    <svg viewBox="0 0 110 640" aria-hidden="true">
-      <path id="jalan" d="M55 0C55 20 22 14 22 50C22 100 88 110 88 160C88 215 22 235 22 300C22 370 88 380 88 440C88 500 40 510 40 570C40 600 55 600 55 616" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round"/>
-      <path id="lalu" fill="none" stroke="#FFBE1A" stroke-width="24" stroke-linecap="round"/>
-      <path id="garis" fill="none" stroke="#12372A" stroke-width="2" stroke-dasharray="7 9" opacity=".45"/>
-      <g id="motor"><g transform="scale(1.15)"><rect x="-22" y="-4" width="44" height="8" rx="4" fill="#0E2C22"/><path d="M-13 -6Q0 -10 12 -5V5Q0 10 -13 6Z" fill="#0251B0"/><path d="M11 -13L14 0L11 13" fill="none" stroke="#0E2C22" stroke-width="3.5" stroke-linecap="round"/><path d="M-6 -10Q4 -12 11 -12M-6 10Q4 12 11 12" fill="none" stroke="#2F7D3B" stroke-width="6" stroke-linecap="round"/><ellipse cx="-4" rx="7" ry="11" fill="#2F7D3B"/><circle r="7.5" cx="1" fill="#fff" stroke="#0E2C22" stroke-width="2"/><path d="M5 -5Q9 0 5 5" fill="none" stroke="#0E2C22" stroke-width="3"/></g></g>
-    </svg>
-    <li><h3>Bayar</h3><p>QRIS, e-wallet, atau kartu lewat Mayar.</p></li>
-    <li><h3>Cek email</h3><p>Link rutenya masuk ke email yang kamu isi saat bayar.</p></li>
-    <li><h3>Buka di Google Maps</h3><p>Ketuk linknya. Rute langsung terbuka di HP.</p></li>
-    <li><h3>Berangkat pagi</h3><p>Mulai antara jam 08.00 dan 12.00, sampai di kebun madu.</p></li>
-  </ol>
 </div></section>
 
 <section class="harga" id="harga"><div class="isi">
-  <h2>Sekali bayar untuk satu rute</h2>
-  <div class="tiket">
-    <div><h3>Rute Padi & Madu</h3><p class="angka">Rp··.000</p><span class="cek">Harga belum diputuskan</span></div>
-    <div>
-      <ul id="termasuk"></ul>
-      <a class="beli" data-beli href="#harga">Beli rutenya</a>
-      <small>QRIS, e-wallet, kartu</small>
-    </div>
-  </div>
+  <div><h2>Satu Harga, Satu Rute</h2><p class="sub">Link rutenya dikirim ke emailmu setelah bayar.</p></div>
+  <div><p class="angka">Rp··.000</p><span class="cek">Harga belum diputuskan</span>
+    <ul><li>Link rute di Google Maps</li><li>Catatan jam dan bulan terbaik</li><li>Tujuan akhir di kebun madu</li></ul>
+    <a class="biru" data-beli data-utama href="#harga">Beli rutenya</a><p class="bayar">QRIS, e-wallet, atau kartu lewat Mayar</p></div>
 </div></section>
 
-<section class="faq" id="tanya"><div class="isi">
-  <h2>Sebelum kamu beli</h2>
+<section class="tanya" id="tanya"><div class="isi">
+  <h2>Sebelum Kamu Beli</h2>
   <div>
     <details open><summary>Kenapa bayar, kan Google Maps gratis?</summary><p>Google Maps gratis, dan rute ini memang dibuka di sana. Yang kamu beli adalah pilihan jalannya: rute yang disusun untuk pemandangan sawah dan jalan desa, bukan yang paling cepat sampai.</p></details>
     <details><summary>Bisa pakai motor matic?</summary><p><span class="cek">Menunggu kepastian dari Geri</span></p></details>
@@ -252,12 +201,10 @@ h1{font-size:min(17vw,25vh,210px)}
   </div>
 </div></section>
 
-<section class="akhir">
-  <div class="gambar"><div class="lap langit" aria-hidden="true"><i style="--t:150s;background-image:url(assets/draft/bukit.svg)"></i><i style="--t:46s;background-image:url(assets/draft/sawah-geser.svg)"></i><i style="--t:5s;background-image:url(assets/draft/semak-kabur.svg)"></i></div><h2>Sampai ketemu di Tabanan</h2></div>
-  <footer><div class="isi"><svg class="logo" viewBox="0 -2 659 74" role="img" aria-label="Geri Centura"><path fill="#0251B0" d="M14 0H30L16 70H0Z"/><path fill="#D1FF42" d="M36 0H52L38 70H22Z"/><g fill="currentColor"><path transform="translate(64.0 58) scale(0.0640 -0.0640)" d="M402 -12Q229 -12 140 55Q51 123 51 258Q51 333 69 395Q87 458 120 506Q159 571 220 614Q280 657 360 678Q440 700 533 700Q613 700 681 686Q749 672 801 645Q852 617 880 576Q909 535 909 480Q909 470 908 460Q907 450 905 439H676Q677 442 677 445Q677 448 677 451Q677 470 666 485Q656 500 636 510Q616 520 590 526Q564 531 534 531Q484 531 445 520Q406 509 378 487Q349 465 331 435Q313 404 305 364Q302 343 299 330Q297 316 296 307Q295 298 294 292Q294 286 294 281Q294 240 312 212Q331 185 367 171Q404 157 459 157Q504 157 544 166Q584 176 610 195Q637 214 641 240L642 244H454L479 384H896L828 0H699L689 73Q651 45 606 26Q561 7 511 -3Q460 -12 402 -12Z"/><path transform="translate(123.6 58) scale(0.0640 -0.0640)" d="M28 0 149 688H828L798 519H357L340 428H720L692 268H312L294 169H744L714 0Z"/><path transform="translate(174.5 58) scale(0.0640 -0.0640)" d="M28 0 149 688H663Q735 688 782 663Q829 638 852 597Q875 555 875 504Q875 445 857 397Q838 349 803 313Q769 278 719 256L808 0H549L484 221H304L265 0ZM333 385H548Q568 385 587 396Q605 406 617 424Q630 443 630 468Q630 494 615 508Q600 523 576 523H356Z"/><path transform="translate(230.0 58) scale(0.0640 -0.0640)" d="M28 0 149 688H386L264 0Z"/><path transform="translate(254.0 58) scale(0.0640 -0.0640)" d=""/><path transform="translate(269.2 58) scale(0.0640 -0.0640)" d="M421 -12Q236 -12 143 58Q51 128 51 263Q51 327 68 381Q85 435 116 478Q150 551 205 600Q261 650 338 675Q415 700 511 700Q617 700 695 671Q774 642 816 588Q859 534 859 458Q859 446 858 432Q857 419 854 405H626Q627 412 628 418Q628 424 628 430Q628 460 613 483Q597 506 568 519Q540 531 498 531Q455 531 422 519Q388 506 365 483Q341 460 327 430Q312 400 306 365Q302 344 299 330Q297 317 296 308Q295 299 295 294Q294 288 294 283Q294 247 308 218Q322 189 352 173Q382 157 429 157Q481 157 519 172Q557 187 581 214Q604 242 611 279H832Q817 191 764 125Q711 60 624 24Q537 -12 421 -12Z"/><path transform="translate(324.6 58) scale(0.0640 -0.0640)" d="M28 0 149 688H828L798 519H357L340 428H720L692 268H312L294 169H744L714 0Z"/><path transform="translate(375.5 58) scale(0.0640 -0.0640)" d="M28 0 149 688H352L593 401Q600 392 610 378Q620 365 631 351Q641 338 649 327L657 327Q659 344 663 364Q666 384 670 405L718 688H938L817 0H615L374 290Q360 306 343 326Q327 347 317 361L309 360Q307 343 303 320Q299 297 295 277L248 0Z"/><path transform="translate(434.9 58) scale(0.0640 -0.0640)" d="M243 0 332 504H67L99 688H866L834 504H569L480 0Z"/><path transform="translate(486.4 58) scale(0.0640 -0.0640)" d="M431 -12Q256 -12 166 52Q76 117 76 241Q76 259 78 278Q79 296 83 316L149 688H386L320 317Q319 306 318 296Q317 287 317 277Q317 221 349 189Q381 157 444 157Q518 157 565 200Q613 244 626 317L691 688H928L859 301Q841 194 787 125Q733 55 644 22Q555 -12 431 -12Z"/><path transform="translate(545.2 58) scale(0.0640 -0.0640)" d="M28 0 149 688H663Q735 688 782 663Q829 638 852 597Q875 555 875 504Q875 445 857 397Q838 349 803 313Q769 278 719 256L808 0H549L484 221H304L265 0ZM333 385H548Q568 385 587 396Q605 406 617 424Q630 443 630 468Q630 494 615 508Q600 523 576 523H356Z"/><path transform="translate(600.7 58) scale(0.0640 -0.0640)" d="M-38 0 384 688H650L828 0H581L562 93H263L211 0ZM355 258H527L505 371Q503 383 501 398Q498 413 496 429Q493 446 491 463Q488 480 486 495H480Q471 476 459 454Q448 432 437 410Q426 389 416 371Z"/></g></svg><p><a href="https://www.instagram.com/geri.centura/">Instagram @geri.centura</a><a href="mailto:team@gericentura.com">team@gericentura.com</a></p></div></footer>
+<section class="akhir"><img src="assets/pexels/akhir.webp" alt="Sawah berundak di antara pohon kelapa" loading="lazy">
+  <div class="isi"><h2>Sampai Ketemu di Tabanan</h2><a class="biru" data-beli href="#harga">Beli rutenya</a>
+  <footer><svg class="logo" viewBox="0 -2 659 74" role="img" aria-label="Geri Centura"><path fill="#0251B0" d="M14 0H30L16 70H0Z"/><path fill="#D1FF42" d="M36 0H52L38 70H22Z"/><g fill="currentColor"><path transform="translate(64.0 58) scale(0.0640 -0.0640)" d="M402 -12Q229 -12 140 55Q51 123 51 258Q51 333 69 395Q87 458 120 506Q159 571 220 614Q280 657 360 678Q440 700 533 700Q613 700 681 686Q749 672 801 645Q852 617 880 576Q909 535 909 480Q909 470 908 460Q907 450 905 439H676Q677 442 677 445Q677 448 677 451Q677 470 666 485Q656 500 636 510Q616 520 590 526Q564 531 534 531Q484 531 445 520Q406 509 378 487Q349 465 331 435Q313 404 305 364Q302 343 299 330Q297 316 296 307Q295 298 294 292Q294 286 294 281Q294 240 312 212Q331 185 367 171Q404 157 459 157Q504 157 544 166Q584 176 610 195Q637 214 641 240L642 244H454L479 384H896L828 0H699L689 73Q651 45 606 26Q561 7 511 -3Q460 -12 402 -12Z"/><path transform="translate(123.6 58) scale(0.0640 -0.0640)" d="M28 0 149 688H828L798 519H357L340 428H720L692 268H312L294 169H744L714 0Z"/><path transform="translate(174.5 58) scale(0.0640 -0.0640)" d="M28 0 149 688H663Q735 688 782 663Q829 638 852 597Q875 555 875 504Q875 445 857 397Q838 349 803 313Q769 278 719 256L808 0H549L484 221H304L265 0ZM333 385H548Q568 385 587 396Q605 406 617 424Q630 443 630 468Q630 494 615 508Q600 523 576 523H356Z"/><path transform="translate(230.0 58) scale(0.0640 -0.0640)" d="M28 0 149 688H386L264 0Z"/><path transform="translate(254.0 58) scale(0.0640 -0.0640)" d=""/><path transform="translate(269.2 58) scale(0.0640 -0.0640)" d="M421 -12Q236 -12 143 58Q51 128 51 263Q51 327 68 381Q85 435 116 478Q150 551 205 600Q261 650 338 675Q415 700 511 700Q617 700 695 671Q774 642 816 588Q859 534 859 458Q859 446 858 432Q857 419 854 405H626Q627 412 628 418Q628 424 628 430Q628 460 613 483Q597 506 568 519Q540 531 498 531Q455 531 422 519Q388 506 365 483Q341 460 327 430Q312 400 306 365Q302 344 299 330Q297 317 296 308Q295 299 295 294Q294 288 294 283Q294 247 308 218Q322 189 352 173Q382 157 429 157Q481 157 519 172Q557 187 581 214Q604 242 611 279H832Q817 191 764 125Q711 60 624 24Q537 -12 421 -12Z"/><path transform="translate(324.6 58) scale(0.0640 -0.0640)" d="M28 0 149 688H828L798 519H357L340 428H720L692 268H312L294 169H744L714 0Z"/><path transform="translate(375.5 58) scale(0.0640 -0.0640)" d="M28 0 149 688H352L593 401Q600 392 610 378Q620 365 631 351Q641 338 649 327L657 327Q659 344 663 364Q666 384 670 405L718 688H938L817 0H615L374 290Q360 306 343 326Q327 347 317 361L309 360Q307 343 303 320Q299 297 295 277L248 0Z"/><path transform="translate(434.9 58) scale(0.0640 -0.0640)" d="M243 0 332 504H67L99 688H866L834 504H569L480 0Z"/><path transform="translate(486.4 58) scale(0.0640 -0.0640)" d="M431 -12Q256 -12 166 52Q76 117 76 241Q76 259 78 278Q79 296 83 316L149 688H386L320 317Q319 306 318 296Q317 287 317 277Q317 221 349 189Q381 157 444 157Q518 157 565 200Q613 244 626 317L691 688H928L859 301Q841 194 787 125Q733 55 644 22Q555 -12 431 -12Z"/><path transform="translate(545.2 58) scale(0.0640 -0.0640)" d="M28 0 149 688H663Q735 688 782 663Q829 638 852 597Q875 555 875 504Q875 445 857 397Q838 349 803 313Q769 278 719 256L808 0H549L484 221H304L265 0ZM333 385H548Q568 385 587 396Q605 406 617 424Q630 443 630 468Q630 494 615 508Q600 523 576 523H356Z"/><path transform="translate(600.7 58) scale(0.0640 -0.0640)" d="M-38 0 384 688H650L828 0H581L562 93H263L211 0ZM355 258H527L505 371Q503 383 501 398Q498 413 496 429Q493 446 491 463Q488 480 486 495H480Q471 476 459 454Q448 432 437 410Q426 389 416 371Z"/></g></svg><a href="https://www.instagram.com/geri.centura/">@geri.centura</a><a href="mailto:team@gericentura.com">team@gericentura.com</a><p>Mockup. Foto contoh dari Pexels, bukan foto rute sebenarnya.</p></footer></div>
 </section>
-
-<div class="bar" id="bar"><span><b>Padi & Madu</b>Rute motor Tabanan</span><a class="beli" data-beli href="#harga">Beli</a></div>
 <div id="pesan" role="status"></div>
 
 <script>
@@ -266,62 +213,29 @@ h1{font-size:min(17vw,25vh,210px)}
 const LINK_CHECKOUT = '';
 
 const $ = i => document.getElementById(i), diam = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const heks = '<svg viewBox="0 0 17 19"><path d="M8.5 0L17 4.8V14.2L8.5 19L0 14.2V4.8Z" fill="#12372A"/></svg>';
-$('pita').innerHTML = Array(6).fill(['Hamparan sawah','Jalan desa','Pohon tinggi','Kebun madu'].map(t => `<span>${t}${heks}</span>`).join('')).join('');
-$('termasuk').innerHTML = ['Link rute Google Maps, dikirim lewat email','Catatan jam dan bulan terbaik','Tujuan akhir di kebun madu'].map(t => `<li><svg viewBox="0 0 20 20"><path d="M10 0L19 5V15L10 20L1 15V5Z" fill="#2F7D3B"/><path d="M5.5 10l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.2"/></svg>${t}</li>`).join('');
+const panah = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M4 2h6v6"/></svg>';
+const kal = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.500 3h11v9.500h-11zM1.500 6h11M4 1v3M10 1v3"/></svg>', pin = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7 13s4-4 4-7.500a4 4 0 0 0-8 0C3 9 7 13 7 13z"/><circle cx="7" cy="5.500" r="1.300"/></svg>';
+$('kartu').innerHTML = [
+  ['sawah', 'Hamparan Sawah', 'Tabanan → Kebun madu', 'Okt-Mei', 'Hamparan sawah, pemandangan utama di rute ini.'],
+  ['jalan', 'Jalan Berpohon Tinggi', 'Jalan pedesaan', '08.00-12.00', 'Jalan desa di antara pohon-pohon tinggi.'],
+  ['madu', 'Kebun Madu', 'Titik akhir', 'Okt-Mei', 'Rutenya berakhir di sebuah kebun madu.']
+].map(k => `<li><img src="assets/pexels/${k[0]}.webp" alt="" loading="lazy"><div><h3>${k[1]}</h3><p>${k[2]}</p><a class="pojok" href="#harga" aria-label="${k[1]}, lihat harga">${panah}</a></div><div><span class="chip"><span>${kal}${k[3]}</span><span>${pin}Tabanan</span></span><p>${k[4]}</p></div></li>`).join('');
 
-// Tombol beli
+const g = $('kartu'), maju = d => g.scrollBy({ left: d * (g.children[0].offsetWidth + 12), behavior: diam ? 'auto' : 'smooth' });
+$('kiri').onclick = () => maju(-1); $('kanan').onclick = () => maju(1);
+const tombol = () => { $('kiri').disabled = g.scrollLeft < 8; $('kanan').disabled = g.scrollLeft > g.scrollWidth - g.clientWidth - 8; };
+g.addEventListener('scroll', tombol, { passive: true }); addEventListener('resize', tombol); tombol();
+g.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); maju(d); } });
+
+$('langkah').innerHTML = [['Bayar', 'Pakai QRIS, e-wallet, atau kartu lewat Mayar.'], ['Cek Email', 'Link rutenya masuk ke email yang kamu isi saat bayar.'], ['Buka di Google Maps', 'Ketuk linknya dan rutenya terbuka di HP.'], ['Berangkat Pagi', 'Mulai antara jam 08.00 dan 12.00, sampai di kebun madu.']]
+  .map((l, i) => `<button aria-expanded="${!i}">${l[0]}<span>${l[1]}</span></button>`).join('');
+$('langkah').onclick = e => { const b = e.target.closest('button'); if (b) for (const x of $('langkah').children) x.setAttribute('aria-expanded', x === b); };
+
 let jeda;
 document.querySelectorAll('[data-beli]').forEach(a => {
   if (LINK_CHECKOUT) a.href = LINK_CHECKOUT;
-  else if (a.closest('.tiket')) a.addEventListener('click', e => { e.preventDefault(); $('pesan').textContent = 'Mockup: nanti tombol ini membuka halaman bayar Mayar.'; $('pesan').classList.add('ada'); clearTimeout(jeda); jeda = setTimeout(() => $('pesan').classList.remove('ada'), 3200); });
+  else if ('utama' in a.dataset) a.addEventListener('click', e => { e.preventDefault(); $('pesan').textContent = 'Mockup: nanti tombol ini membuka halaman bayar Mayar.'; $('pesan').classList.add('ada'); clearTimeout(jeda); jeda = setTimeout(() => $('pesan').classList.remove('ada'), 3200); });
 });
-
-// Kartu geser
-const g = $('geser'), maju = d => g.scrollBy({ left: d * (g.children[0].offsetWidth + 12), behavior: diam ? 'auto' : 'smooth' });
-$('kiri').onclick = () => maju(-1); $('kanan').onclick = () => maju(1);
-g.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); maju(d); } });
-
-// Tumpukan kartu pos
-const ikon = {
-  sawah: '<path d="M30 62V26" stroke="#FFBE1A" stroke-width="2.5"/><g fill="#FFBE1A"><ellipse cx="30" cy="16" rx="4" ry="8"/><ellipse cx="22" cy="26" rx="4" ry="8" transform="rotate(-32 22 26)"/><ellipse cx="38" cy="26" rx="4" ry="8" transform="rotate(32 38 26)"/><ellipse cx="22" cy="40" rx="4" ry="8" transform="rotate(-32 22 40)"/><ellipse cx="38" cy="40" rx="4" ry="8" transform="rotate(32 38 40)"/></g>',
-  pohon: '<path d="M30 64V30" stroke="#FFBE1A" stroke-width="4"/><path d="M30 6C48 16 48 44 30 48C12 44 12 16 30 6Z" fill="#94C04A"/><path d="M30 6C48 16 48 44 30 48Z" fill="#6BA945"/>',
-  madu: '<path d="M30 10l22 13v26L30 62L8 49V23Z" fill="#FFBE1A"/><path d="M30 24l10 6v12l-10 6l-10-6V30Z" fill="#1B4A34"/>'
-};
-const kartu = [['kartu-sawah','Halo dari sawah','Berangkat pagi, jam 08.00 sampai 12.00.','sawah'],['kartu-pohon','Pelan-pelan saja','Jalan desa di antara pohon tinggi.','pohon'],['kartu-madu','Sampai di kebun madu','Di sini rutenya berakhir.','madu']];
-const t = $('tumpuk');
-t.innerHTML = kartu.map((k, i) => `<span class="pos" data-p="${i}"><span class="atas"><span><b>${k[1]}</b><span>${k[2]}</span></span><span class="prangko"><svg viewBox="0 0 60 70">${ikon[k[3]]}</svg></span></span><span class="foto"><img src="assets/draft/${k[0]}.svg" alt=""></span></span>`).join('');
-let sibuk = false, putar;
-const ganti = () => {
-  if (sibuk) return; sibuk = true;
-  const s = [...t.children], atas = s.find(c => c.dataset.p === '0');
-  if (!diam) atas.classList.add('pergi');
-  setTimeout(() => { s.forEach(c => c.dataset.p = (+c.dataset.p + 2) % 3); atas.classList.remove('pergi'); setTimeout(() => sibuk = false, 350); }, diam ? 0 : 330);
-};
-t.onclick = () => { clearInterval(putar); putar = 0; ganti(); };
-let pernah = false;
-const lihat = new IntersectionObserver(([e]) => {
-  clearInterval(putar);
-  if (e.isIntersecting) { $('meja').classList.add('masuk'); if (!diam && putar !== 0) putar = setInterval(ganti, 3000); }
-});
-lihat.observe($('meja'));
-
-// Motor mengikuti scroll
-const jalan = $('jalan'), lalu = $('lalu'), P = jalan.getTotalLength();
-lalu.setAttribute('d', jalan.getAttribute('d')); $('garis').setAttribute('d', jalan.getAttribute('d'));
-lalu.style.strokeDasharray = P;
-let antre = false;
-const gerak = () => {
-  antre = false;
-  const r = $('jalur').getBoundingClientRect(), s = P * Math.min(1, Math.max(.03, (innerHeight * .6 - r.top) / 640));
-  const a = jalan.getPointAtLength(s), b = jalan.getPointAtLength(Math.max(0, s - 2));
-  $('motor').setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${Math.atan2(a.y - b.y, a.x - b.x) * 57.3})`);
-  lalu.style.strokeDashoffset = P - s;
-  const h = $('harga').getBoundingClientRect();
-  $('bar').classList.toggle('ada', $('atas').getBoundingClientRect().bottom < 60 && !(h.top < innerHeight * .75 && h.bottom > innerHeight * .3));
-};
-const minta = () => { if (!antre) { antre = true; requestAnimationFrame(gerak); } };
-addEventListener('scroll', minta, { passive: true }); addEventListener('resize', minta); gerak();
 }
 </script>
 </body>
