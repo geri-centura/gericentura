@@ -139,6 +139,11 @@ h1{margin:clamp(20px,5.2svh,58px) 14px 0;font:400 min(11.3vw,62px)/1 Judul,Georg
 .kartu h3{font-size:17px;line-height:1.2;font-weight:600;letter-spacing:-.015em;padding-inline:12px}
 .kartu p{font-size:14px;line-height:1.3;opacity:.72;margin-top:3px;padding-inline:12px}
 .kartu li:nth-child(even){margin-top:26px}
+.lembar{height:100%}.lembar>div{position:relative}.lembar em{position:absolute;left:10px;top:10px;font-style:normal;font-size:13px;line-height:1.2;background:#101a18b8;color:#fff;border-radius:6px;padding:4px 8px}
+.kunci{position:absolute;inset:0;display:grid;place-items:center;color:#fff}.kunci svg{width:58px;height:58px;padding:16px;border-radius:50%;background:#101a18a6}
+.kartu .nilai{opacity:1;font-size:14px}.nilai i{font-style:normal;color:#E39A00;font-size:16px}.nilai b{font-weight:750}.kartu .tutup{opacity:1;font-weight:600;font-size:13.5px}
+.catatan{font-size:14px;opacity:.78;margin-top:24px;text-align:center}
+.ulasan{padding-top:96px}.ulasan blockquote{margin:0;max-width:900px;margin-inline:auto;text-align:center}.ulasan blockquote>p:first-child{font:400 clamp(32px,8.6vw,62px)/1.08 Judul,Georgia,serif;letter-spacing:-.02em;text-wrap:balance}.ulasan .arti{margin-top:18px;font-size:18px;opacity:.8}.ulasan footer{display:block;margin:22px 0 0;padding:0;font-size:16px;line-height:1.45}.ulasan footer small{display:block;font-size:14px;opacity:.74;margin-top:8px}
 
 .siap{padding-top:92px}
 .siap .isi{display:grid;gap:56px}
@@ -212,17 +217,18 @@ h1{font-size:min(8.3vw,14.5svh,128px);margin-top:clamp(20px,5svh,54px)}
   <h1 aria-label="Dari sawah ke kebun madu" data-huruf data-dalam="-22">Dari sawah ke kebun madu</h1>
   <p class="kecil naik" style="--d:7">Rute motor di Tabanan, Bali, lewat sawah dan jalan desa berpohon tinggi. Buka linknya, lalu ikuti jalannya.</p>
   <a class="mulai naik" style="--d:9" href="#rute" data-magnet aria-label="Mulai, lihat rutenya"><span>Mulai</span><span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 15L15 3M5 3h10v10"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 15L15 3M5 3h10v10"/></svg></span></a>
-  <div class="cap a"><svg viewBox="0 0 100 100"><path d="M50 2L84 15L98 49L84 84L50 98L16 84L2 49L16 15Z" fill="#FFC21A"/><path d="M50 7L80 19L93 49L80 80L50 93L20 80L7 49L20 19Z" fill="none" stroke="#1d1830" stroke-width="1.4"/><path d="M50 10L78 21L90 49L78 78L50 90L22 78L10 49L22 21Z" fill="none" stroke="#1d1830" stroke-width=".6"/></svg><small>Sekitar</small><b data-hitung="84">84</b><small>Menit</small></div>
+  <div class="cap a"><svg viewBox="0 0 100 100"><path d="M50 2L84 15L98 49L84 84L50 98L16 84L2 49L16 15Z" fill="#FFC21A"/><path d="M50 7L80 19L93 49L80 80L50 93L20 80L7 49L20 19Z" fill="none" stroke="#1d1830" stroke-width="1.4"/><path d="M50 10L78 21L90 49L78 78L50 90L22 78L10 49L22 21Z" fill="none" stroke="#1d1830" stroke-width=".6"/></svg><small>Sekitar</small><b data-hitung="86">86</b><small>Menit</small></div>
   <div class="cap b"><svg viewBox="0 0 100 100"><path d="M4 4H96V96H4Z" fill="#E4F58A"/><path d="M9 9H91V91H9Z" fill="none" stroke="#1d1830" stroke-width="1.4"/><path d="M12 12H88V88H12Z" fill="none" stroke="#1d1830" stroke-width=".6"/></svg><b data-hitung="8">8</b><small>Bulan<br>terbaik</small></div>
 </header>
 
 <div class="sambung panel">
 <section class="senja" id="rute">
   <picture><source media="(min-width:820px)" srcset="assets/pexels/motor-lebar.webp"><img src="assets/pexels/motor.webp" alt="Pengendara duduk di atas motor di padang rumput saat senja" loading="lazy"></picture>
-  <div class="isi"><h2>Rute yang Bakal Kamu Suka</h2><p class="sub" data-m="bawah">Satu perjalanan motor, dipilih untuk pemandangannya.</p></div>
+  <div class="isi"><h2>Rute yang Bakal Kamu Suka</h2><p class="sub" data-m="bawah">Tiga tempat kami buka di sini. Sisanya terbuka setelah kamu beli.</p></div>
   <div class="geser">
     <div class="isi panah"><button id="kiri" aria-label="Kartu sebelumnya" disabled><svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2L2 8l6 6"/></svg></button><button id="kanan" aria-label="Kartu berikutnya"><svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l6 6-6 6"/></svg></button></div>
-    <ul class="kartu" id="kartu" tabindex="0" aria-label="Yang kamu lewati"></ul>
+    <ul class="kartu" id="kartu" tabindex="0" aria-label="Tempat di rute"></ul>
+    <p class="catatan isi">Rating dan ulasan dari Google Maps, 27 Desember 2026.</p>
   </div>
 </section>
 
@@ -233,6 +239,12 @@ h1{font-size:min(8.3vw,14.5svh,128px);margin-top:clamp(20px,5svh,54px)}
 </div>
 
 <div class="gelap" id="gelap"><svg class="aspal" id="aspal" aria-hidden="true"></svg>
+<section class="ulasan"><div class="isi"><blockquote>
+  <p lang="en" data-m="belakang">“An exotic rice terraces, virgin nature far away from the crowd”</p>
+  <p class="arti" data-m="bawah">Terasering yang eksotis, alam yang masih asli, jauh dari keramaian.</p>
+  <footer data-m="bawah">I Made Gede Wahyudiantara, 8 tahun lalu<small>Ulasan Google untuk View Sawah Subak Timbul, salah satu tempat di rute ini. Bukan testimoni pembeli rute.</small></footer>
+</blockquote></div></section>
+
 <section class="siap" id="cara"><div class="isi">
   <div><h2>Dari Bayar Sampai Berangkat</h2><p class="sub" data-m="bawah">Beli sekali, buka di HP, lalu ikuti jalannya.</p><div class="langkah" id="langkah"></div></div>
   <div class="poster" id="poster" aria-hidden="true" data-m="belakang">
@@ -251,10 +263,11 @@ h1{font-size:min(8.3vw,14.5svh,128px);margin-top:clamp(20px,5svh,54px)}
 <section class="tanya" id="tanya"><div class="isi">
   <h2>Sebelum Kamu Beli</h2>
   <div>
-    <details open><summary>Kenapa bayar, kan Google Maps gratis?</summary><p>Google Maps gratis, dan rute ini memang dibuka di sana. Yang kamu beli adalah pilihan jalannya: rute yang disusun untuk pemandangan sawah dan jalan desa, bukan yang paling cepat sampai.</p></details>
+    <details open><summary>Kenapa bayar, kan Google Maps gratis?</summary><p>Google Maps gratis, dan rute ini memang dibuka di sana. Yang kamu beli adalah pilihan jalannya: rute yang disusun untuk pemandangan sawah dan jalan desa, bukan yang paling cepat sampai. Beberapa titiknya bahkan tidak punya nama di Google Maps.</p></details>
+    <details><summary>Tempat apa saja yang dilewati?</summary><p>Tiga yang kami buka: View Sawah Subak Timbul, Jembatan CINTA, dan Monumen MBO, tempat bersejarah yang terkait perjuangan Ngurah Rai. Sisanya, termasuk kebun madu di ujung rute, terbuka setelah kamu beli.</p></details>
     <details><summary>Bisa pakai motor matic?</summary><p><span class="cek">Menunggu kepastian dari Geri</span></p></details>
     <details><summary>Mulainya dari mana?</summary><p>Rute ini ada di Tabanan, Bali. <span class="cek">Titik awal belum final</span></p></details>
-    <details><summary>Berapa lama perjalanannya?</summary><p>Sekitar 1 jam 24 menit berkendara, belum termasuk waktu berhenti. <span class="cek">Dicek ulang setelah titik awal final</span></p></details>
+    <details><summary>Berapa lama perjalanannya?</summary><p>Sekitar 1 jam 26 menit berkendara untuk 41,5 km, belum termasuk waktu berhenti. <span class="cek">Dicek ulang setelah titik awal final</span></p></details>
     <details><summary>Kapan waktu terbaik?</summary><p>Jam 08.00 sampai 12.00, di bulan Oktober sampai Mei.</p></details>
     <details><summary>Apakah harganya termasuk kunjungan ke kebun madu?</summary><p><span class="cek">Menunggu kepastian dari Geri</span></p></details>
   </div>
@@ -276,13 +289,15 @@ const LINK_CHECKOUT = '';
 const VIDEO_HERO = { hp: '', lebar: '' };
 
 const $ = i => document.getElementById(i), diam = matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Rating dibaca dari Google Maps, 27 Desember 2026. Perbarui sebelum tayang.
+const gembok = '<svg viewBox="0 0 16 18" aria-hidden="true"><path d="M4 8V5.500a4 4 0 0 1 8 0V8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1.500" y="8" width="13" height="9" rx="2.500" fill="currentColor"/></svg>';
 $('kartu').innerHTML = [
-  ['sawah', 'Hamparan Sawah', 'Pemandangan utama', '#8CC554'],
-  ['poster2', 'Jalan Desa', 'Pelan-pelan saja', '#3B82F6'],
-  ['jalan', 'Pohon Tinggi', 'Di kiri dan kanan jalan', '#FF7A4D'],
-  ['poster3', 'Rumah Lebah', 'Di kebun madu', '#F06CA8'],
-  ['madu', 'Kebun Madu', 'Titik akhir rute', '#FFC21A']
-].map((k, i) => `<li style="--n:${i}" data-pin><div class="lembar" data-miring><div><img src="assets/pexels/${k[0]}.webp" alt="" loading="lazy"></div><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 46C16 36 3 30 3 18a17 17 0 0 1 34 0C37 30 24 36 20 46Z" fill="${k[3]}" stroke="#fff" stroke-width="7"/><path d="M20 46C16 36 3 30 3 18a17 17 0 0 1 34 0C37 30 24 36 20 46Z" fill="${k[3]}" stroke="#16211c" stroke-width="2.500"/><circle cx="20" cy="18" r="6.500" fill="#fff" stroke="#16211c" stroke-width="2.500"/></svg><h3>${k[1]}</h3><p>${k[2]}</p></div></li>`).join('');
+  ['pexels/sawah.webp', 'View Sawah Subak Timbul', '4,4', 25, '#8CC554', 'Foto contoh'],
+  ['peta/jembatan.svg', 'Jembatan CINTA', '4,8', 8, '#3B82F6', 'Ilustrasi sementara'],
+  ['peta/monumen.svg', 'Monumen MBO', '4,4', 70, '#FF7A4D', 'Ilustrasi sementara'],
+  ['pexels/kunci-sawah.webp', '“Sawah Epic”', '', 'Begitu Geri menandainya', '#F06CA8', 'Foto contoh'],
+  ['pexels/kunci-madu.webp', 'Kebun Madu', '', 'Titik akhir rute', '#FFC21A', 'Foto contoh']
+].map((k, i) => `<li style="--n:${i}" data-pin><div class="lembar" data-miring><div><img src="assets/${k[0]}" alt="" loading="lazy"><em>${k[5]}</em>${k[2] ? '' : `<b class="kunci">${gembok}</b>`}</div><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 46C16 36 3 30 3 18a17 17 0 0 1 34 0C37 30 24 36 20 46Z" fill="${k[4]}" stroke="#fff" stroke-width="7"/><path d="M20 46C16 36 3 30 3 18a17 17 0 0 1 34 0C37 30 24 36 20 46Z" fill="${k[4]}" stroke="#16211c" stroke-width="2.500"/><circle cx="20" cy="18" r="6.500" fill="#fff" stroke="#16211c" stroke-width="2.500"/></svg><h3>${k[1]}</h3>${k[2] ? `<p class="nilai"><i aria-hidden="true">★</i> <b>${k[2]}</b> (${k[3]} ulasan)</p>` : `<p>${k[3]}</p><p class="tutup">Lokasi terbuka setelah beli</p>`}</div></li>`).join('');
 
 const g = $('kartu'), maju = d => g.scrollBy({ left: d * (g.children[0].offsetWidth + 12), behavior: diam ? 'auto' : 'smooth' });
 $('kiri').onclick = () => maju(-1); $('kanan').onclick = () => maju(1);
