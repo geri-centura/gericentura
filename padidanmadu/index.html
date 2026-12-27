@@ -5,6 +5,7 @@
 <title>Rute Padi & Madu</title>
 <meta name="claude:search" content="Mockup halaman produk Padi & Madu, rute motor di Tabanan, Bali. Landing page interaktif: foto gunung dan sawah dengan judul serif, panel bersudut bulat di atas latar putih, kartu tempat yang mekar saat digulir, peta rute bergaya ilustrasi yang berganti gambar, harga, dan FAQ.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="assets/hero-bingkai.webp" media="(max-width:819px)" fetchpriority="high">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Rute motor di Tabanan, Bali, lewat sawah dan jalan desa, berakhir di desa penghasil madu.">
@@ -366,7 +367,7 @@ details p+p{margin-top:-6px}
 .desa.panel{padding-bottom:62px}.akhir h2.merek-akhir{font-size:16.8vw}
 @media(max-width:819px){.tiket{padding-bottom:90px}}
 @media(min-width:820px){.desa.panel{padding-bottom:72px}.akhir h2.merek-akhir{font-size:136px}.dlg-isi{border-radius:26px}.dlg-nav{padding:0;border:0}.dlg-nav span{position:absolute;left:0;right:0;bottom:-34px;text-align:center;color:#fff}.dlg-nav button{position:absolute;top:50%;margin-top:-36px;width:72px;height:72px}.dlg-nav svg{width:17px}.dlg-nav button:first-child{left:-100px}.dlg-nav button:last-child{right:-100px}}
-.film .gerak{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .gerak{transition:opacity .4s!important;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -522,15 +523,18 @@ tl.forEach((b, i) => b.onclick = () => { const buka = b.getAttribute('aria-expan
 
 
 // Semua video lewat sini: v.mau = seharusnya sedang jalan
-const putarVideo = (v, mau) => { v.mau = mau; if (mau) return v.play().catch(e => { if (e.name === 'NotAllowedError') v.dispatchEvent(new Event('diblokir')); }); v.pause(); };
+const putarVideo = (v, mau) => { v.mau = mau; if (mau) return v.play().catch(e => {  }); v.pause(); };
 const berkas = innerWidth < 820 ? VIDEO_HERO.hp || VIDEO_HERO.lebar : VIDEO_HERO.lebar || VIDEO_HERO.hp;
 if (berkas && !navigator.connection?.saveData) {
   const v = document.createElement('video');
   v.muted = v.loop = v.autoplay = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-  v.addEventListener('playing', () => { $('atas').classList.add('pakai-video'); }, { once: true });
-  // HP yang memblokir video otomatis: tampilkan gambar bergerak dulu sampai layar disentuh
-  if (innerWidth < 820) v.addEventListener('diblokir', () => { if ($('atas').querySelector('.gerak')) return; const g = new Image(); g.className = 'gerak'; g.alt = ''; g.onload = () => $('atas').classList.add('pakai-video'); g.src = 'assets/hero-gerak.webp'; film.append(g); v.addEventListener('playing', () => g.remove(), { once: true }); });
-  v.preload = 'auto'; v.src = berkas; const film = document.createElement('div'); film.className = 'film'; film.append(v); $('atas').append(film); putarVideo(v, true);
+  // HP: gerakan pembuka digambar sendiri dari 24 bingkai, tidak bergantung pada pemutar video. Hilang begitu video benar-benar jalan.
+  const lembar = innerWidth < 820 && Object.assign(new Image(), { fetchPriority: 'high' }), jalan = () => { if (v.currentTime < .08) return; v.removeEventListener('timeupdate', jalan); v.nyata = true; $('atas').classList.add('pakai-video'); const c = film.querySelector('.gerak'); if (c) { c.style.opacity = 0; setTimeout(() => c.remove(), 450); } };
+  v.addEventListener('timeupdate', jalan);
+  const zum = innerWidth < 820 ? [...$('atas').querySelectorAll('.foto img')].map(i => i.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.09)' }], { duration: 5000, direction: 'alternate', iterations: 6, easing: 'ease-in-out' })) : [];
+  v.addEventListener('timeupdate', () => zum.splice(0).forEach(z => z.pause()), { once: true });
+  if (lembar) { lembar.onload = () => { if (v.nyata) return; const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 360; c.height = 712; c.className = 'gerak'; c.setAttribute('aria-hidden', 'true'); film.append(c); const t0 = performance.now(), g = (n, a) => { n %= 24; x.globalAlpha = a; x.drawImage(lembar, n % 6 * 360, (n / 6 | 0) * 712, 360, 712, 0, 0, 360, 712); }; const putar = () => { if (!c.isConnected) return; const q = (performance.now() - t0) / 100, n = Math.floor(q); g(n, 1); g(n + 1, q - n); requestAnimationFrame(putar); }; putar(); $('atas').classList.add('pakai-video'); }; lembar.src = 'assets/hero-bingkai.webp'; }
+  v.preload = 'auto'; const isi = () => { if (v.src) return; v.src = berkas; if (v.mau) putarVideo(v, true); }; if (lembar) { lembar.addEventListener('load', isi); lembar.addEventListener('error', isi); setTimeout(isi, 4000); } else v.src = berkas; const film = document.createElement('div'); film.className = 'film'; film.append(v); $('atas').append(film); putarVideo(v, true);
   new IntersectionObserver(([e]) => putarVideo(v, e.isIntersecting)).observe($('atas'));
 }
 
@@ -538,13 +542,21 @@ if (berkas && !navigator.connection?.saveData) {
 // Sentuhan pertama membuka izin semua video, jadi berikutnya jalan sendiri
 const bukaVideo = () => document.querySelectorAll('video').forEach(v => { if (v.izin && !(v.mau && v.paused)) return; v.play().then(() => { v.izin = true; if (!v.mau) v.pause(); }).catch(() => {}); });
 ['touchend', 'click'].forEach(n => addEventListener(n, bukaVideo, { passive: true }));
-// Dibuka dari WhatsApp atau aplikasi lain: halaman bisa dimuat sebelum terlihat, jadi coba putar lagi saat sudah tampil
-const cobaLagi = () => { if (!document.hidden) document.querySelectorAll('video').forEach(v => { if (v.mau && v.paused) putarVideo(v, true); }); };
-document.addEventListener('visibilitychange', cobaLagi); ['pageshow', 'focus'].forEach(n => addEventListener(n, cobaLagi));
-{ const v = document.querySelector('.film video'); let diam0 = 0, posisi = -1; if (v) setInterval(() => { if (document.hidden || !v.mau) { diam0 = 0; return; } cobaLagi(); if (v.currentTime !== posisi) { posisi = v.currentTime; diam0 = 0; return; } diam0++; if (diam0 === (v.readyState > 2 ? 3 : 8)) v.dispatchEvent(new Event('diblokir')); }, 500); }
+// Dibuka dari WhatsApp atau aplikasi lain: pemutaran bisa tersangkut (berstatus jalan tapi diam). Hentikan lalu putar ulang, kalau perlu muat ulang.
+const lepaskan = v => { v.pause(); putarVideo(v, true); };
+const pantau = () => { if (document.hidden) return; document.querySelectorAll('video').forEach(v => {
+  if (!v.mau || !v.src) { v.macet = 0; return; }
+  const b = v.buffered.length ? v.buffered.end(v.buffered.length - 1) : 0;
+  if (v.currentTime !== v.posisi) { v.posisi = v.currentTime; v.terunduh = b; v.macet = 0; return; }
+  v.macet = (v.macet || 0) + 1; const tumbuh = b > (v.terunduh || 0); v.terunduh = b;
+  if (v.paused) putarVideo(v, true); else if (v.readyState > 1 && v.macet % 2 === 0) lepaskan(v); else if (v.readyState < 2 && !tumbuh && [6, 16, 32].includes(v.macet)) { v.load(); putarVideo(v, true); }
+}); };
+setInterval(pantau, 500);
+const tampil = () => { if (!document.hidden) document.querySelectorAll('video').forEach(v => { if (v.src && v.mau && (v.paused || !v.currentTime)) lepaskan(v); }); };
+document.addEventListener('visibilitychange', tampil); ['pageshow', 'focus'].forEach(n => addEventListener(n, tampil));
 // Unduh video berikutnya lebih awal, setelah video atas siap
 const siapkan = () => { siapkan.ya || navigator.connection?.saveData || (siapkan.ya = true, document.querySelectorAll('.gambar video, .tigavid video').forEach((v, i) => setTimeout(() => { if (v.preload !== 'auto') { v.preload = 'auto'; if (v.paused && !v.readyState) v.load(); } }, i * 700))); };
-document.querySelector('.film video')?.addEventListener('canplaythrough', siapkan, { once: true }); addEventListener('load', () => setTimeout(siapkan, 2500));
+document.querySelector('.film video')?.addEventListener('canplaythrough', siapkan, { once: true }); setTimeout(siapkan, 9000);
 if (MUSIK) { const m = new Audio(MUSIK), b = document.createElement('button'); m.loop = true; m.preload = 'none'; m.volume = .6; b.className = 'suara'; b.setAttribute('aria-label', 'Nyalakan musik'); b.textContent = '♪'; b.onclick = () => { const n = m.paused; n ? m.play().catch(() => {}) : m.pause(); b.classList.toggle('nyala', n); b.setAttribute('aria-label', n ? 'Matikan musik' : 'Nyalakan musik'); }; $('atas').append(b); }
 let jeda;
 document.querySelectorAll('[data-beli]').forEach(a => {
