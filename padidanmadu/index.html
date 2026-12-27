@@ -538,6 +538,10 @@ if (berkas && !navigator.connection?.saveData) {
 // Sentuhan pertama membuka izin semua video, jadi berikutnya jalan sendiri
 const bukaVideo = () => document.querySelectorAll('video').forEach(v => { if (v.izin && !(v.mau && v.paused)) return; v.play().then(() => { v.izin = true; if (!v.mau) v.pause(); }).catch(() => {}); });
 ['touchend', 'click'].forEach(n => addEventListener(n, bukaVideo, { passive: true }));
+// Dibuka dari WhatsApp atau aplikasi lain: halaman bisa dimuat sebelum terlihat, jadi coba putar lagi saat sudah tampil
+const cobaLagi = () => { if (!document.hidden) document.querySelectorAll('video').forEach(v => { if (v.mau && v.paused) putarVideo(v, true); }); };
+document.addEventListener('visibilitychange', cobaLagi); ['pageshow', 'focus'].forEach(n => addEventListener(n, cobaLagi));
+{ const v = document.querySelector('.film video'); let diam0 = 0, posisi = -1; if (v) setInterval(() => { if (document.hidden || !v.mau) { diam0 = 0; return; } cobaLagi(); if (v.currentTime !== posisi) { posisi = v.currentTime; diam0 = 0; return; } diam0++; if (diam0 === (v.readyState > 2 ? 3 : 8)) v.dispatchEvent(new Event('diblokir')); }, 500); }
 // Unduh video berikutnya lebih awal, setelah video atas siap
 const siapkan = () => { siapkan.ya || navigator.connection?.saveData || (siapkan.ya = true, document.querySelectorAll('.gambar video, .tigavid video').forEach((v, i) => setTimeout(() => { if (v.preload !== 'auto') { v.preload = 'auto'; if (v.paused && !v.readyState) v.load(); } }, i * 700))); };
 document.querySelector('.film video')?.addEventListener('canplaythrough', siapkan, { once: true }); addEventListener('load', () => setTimeout(siapkan, 2500));
