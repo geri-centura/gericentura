@@ -5,7 +5,6 @@
 <title>Rute Padi & Madu</title>
 <meta name="claude:search" content="Mockup halaman produk Padi & Madu, rute motor di Tabanan, Bali. Landing page interaktif: foto gunung dan sawah dengan judul serif, panel bersudut bulat di atas latar putih, kartu tempat yang mekar saat digulir, peta rute bergaya ilustrasi yang berganti gambar, harga, dan FAQ.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" as="image" href="assets/hero-bingkai.webp" media="(max-width:819px)" fetchpriority="high">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Rute motor di Tabanan, Bali, lewat sawah dan jalan desa, berakhir di desa penghasil madu.">
@@ -53,7 +52,7 @@ h2{font-size:clamp(39px,10.8vw,60px);line-height:1.06;font-weight:400;letter-spa
 .foto{position:absolute;inset:-7% -6%;z-index:-2;will-change:transform}
 .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;animation:masuk 2.2s var(--e) both}
 @keyframes masuk{from{transform:scale(1.28)}}
-.film{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .8s}.film video{display:block;width:100%;height:100%;object-fit:cover}.film::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c161f8c,#0c161f40 45%,#0a0f0a4d)}.pakai-video .film{opacity:1}
+.film{position:absolute;inset:0;z-index:-1}.film video{display:block;width:100%;height:100%;object-fit:cover}.film::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c161f8c,#0c161f40 45%,#0a0f0a4d)}
 .foto.depan{z-index:-1;-webkit-mask:linear-gradient(#0000 50%,#000 64%);mask:linear-gradient(#0000 50%,#000 64%)}
 .foto.belakang::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c161f73,#0c161f33 40%,#0a0f0a00 60%)}
 nav{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:18px 18px 12px;position:relative;z-index:3}
@@ -367,7 +366,7 @@ details p+p{margin-top:-6px}
 .desa.panel{padding-bottom:62px}.akhir h2.merek-akhir{font-size:16.8vw}
 @media(max-width:819px){.tiket{padding-bottom:90px}}
 @media(min-width:820px){.desa.panel{padding-bottom:72px}.akhir h2.merek-akhir{font-size:136px}.dlg-isi{border-radius:26px}.dlg-nav{padding:0;border:0}.dlg-nav span{position:absolute;left:0;right:0;bottom:-34px;text-align:center;color:#fff}.dlg-nav button{position:absolute;top:50%;margin-top:-36px;width:72px;height:72px}.dlg-nav svg{width:17px}.dlg-nav button:first-child{left:-100px}.dlg-nav button:last-child{right:-100px}}
-.film .gerak{transition:opacity .4s!important;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .gerak{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -375,9 +374,10 @@ details p+p{margin-top:-6px}
 <div class="tirai" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header class="hero panel" id="atas">
-  <!-- Video hero: isi VIDEO_HERO di bagian script. Foto di bawah jadi gambar pembuka sebelum video siap. -->
+  <!-- Foto di bawah jadi gambar pembuka sebelum video siap. -->
   <picture class="foto belakang" data-dalam="10"><source media="(min-width:820px)" srcset="assets/foto/video-lebar.webp"><img src="assets/foto/video-hp.webp" alt="Pengendara motor di jalan kecil di tepi ladang" fetchpriority="high"></picture>
   <picture class="foto depan" data-dalam="30" aria-hidden="true"><source media="(min-width:820px)" srcset="assets/foto/video-lebar.webp"><img src="assets/foto/video-hp.webp" alt=""></picture>
+  <div class="film"><video id="videoAtas" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="assets/hero-hp.mp4" type="video/mp4" media="(max-width:819px)"><source src="assets/hero-lebar.mp4" type="video/mp4"></video></div>
   <nav><a href="https://gericentura.com/">Geri Centura</a>
     <div><a class="pil" data-beli href="#harga">Check out</a><a class="pil" href="mailto:team@gericentura.com?subject=Rute%20Padi%20%26%20Madu">Kontak <svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="currentColor"/></svg></a></div></nav>
   <h1 aria-label="Padi dan Madu" data-huruf data-dalam="-22">Padi &amp; Madu</h1>
@@ -452,13 +452,11 @@ details p+p{margin-top:-6px}
 {
 // ===== GANTI DI SINI: link checkout Mayar. Semua tombol Beli ikut berubah. =====
 const LINK_CHECKOUT = '';
-// ===== GANTI DI SINI: video hero (MP4 tanpa suara). hp = tegak 9:16, lebar = mendatar 16:9. =====
 // ===== GANTI DI SINI: musik hero (MP3 berlisensi). Kosong = tombol suara tidak tampil. =====
 const MUSIK = '';
 // ===== HARGA PROMO: lewat waktu ini halaman otomatis menampilkan harga normal. Ubah juga harga di Mayar. =====
 const AKHIR_PROMO = '2027-01-15T00:00:00+08:00', HARGA_NORMAL = 'Rp 150.000';
 if (Date.now() >= Date.parse(AKHIR_PROMO)) { document.getElementById('harganya').textContent = HARGA_NORMAL; document.querySelectorAll('[data-promo]').forEach(e => e.remove()); }
-const VIDEO_HERO = { hp: 'assets/hero-hp.mp4', lebar: 'assets/hero-lebar.mp4' };
 
 const $ = i => document.getElementById(i), diam = matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Rating dibaca dari Google Maps, 27 Desember 2026. Foto milik pengunggahnya: minta izin atau ganti sebelum tayang.
@@ -522,41 +520,22 @@ const tl = [...$('langkah').querySelectorAll('button')];
 tl.forEach((b, i) => b.onclick = () => { const buka = b.getAttribute('aria-expanded') !== 'true'; tl.forEach(x => x.setAttribute('aria-expanded', x === b && buka)); if (buka) { $('jawabIsi').innerHTML = `<h3>${jawaban[i][0]}</h3>${jawaban[i][1]}`; $('jawab').style.setProperty('--w', b.style.getPropertyValue('--w')); $('jawab').style.setProperty('--x', (i * 2 + 1) / 6 * 100 + '%'); } $('jawab').classList.toggle('buka', buka); });
 
 
-// Semua video lewat sini: v.mau = seharusnya sedang jalan
-const putarVideo = (v, mau) => { v.mau = mau; if (mau) return v.play().catch(e => {  }); v.pause(); };
-const berkas = innerWidth < 820 ? VIDEO_HERO.hp || VIDEO_HERO.lebar : VIDEO_HERO.lebar || VIDEO_HERO.hp;
-if (berkas && !navigator.connection?.saveData) {
-  const v = document.createElement('video');
-  v.muted = v.loop = v.autoplay = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-  // HP: gerakan pembuka digambar sendiri dari 24 bingkai, tidak bergantung pada pemutar video. Hilang begitu video benar-benar jalan.
-  const lembar = innerWidth < 820 && Object.assign(new Image(), { fetchPriority: 'high' }), jalan = () => { if (v.currentTime < .08) return; v.removeEventListener('timeupdate', jalan); v.nyata = true; $('atas').classList.add('pakai-video'); const c = film.querySelector('.gerak'); if (c) { c.style.opacity = 0; setTimeout(() => c.remove(), 450); } };
-  v.addEventListener('timeupdate', jalan);
-  const zum = innerWidth < 820 ? [...$('atas').querySelectorAll('.foto img')].map(i => i.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.09)' }], { duration: 5000, direction: 'alternate', iterations: 6, easing: 'ease-in-out' })) : [];
-  v.addEventListener('timeupdate', () => zum.splice(0).forEach(z => z.pause()), { once: true });
-  if (lembar) { lembar.onload = () => { if (v.nyata) return; const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 360; c.height = 712; c.className = 'gerak'; c.setAttribute('aria-hidden', 'true'); film.append(c); const t0 = performance.now(), g = (n, a) => { n %= 24; x.globalAlpha = a; x.drawImage(lembar, n % 6 * 360, (n / 6 | 0) * 712, 360, 712, 0, 0, 360, 712); }; const putar = () => { if (!c.isConnected) return; const q = (performance.now() - t0) / 100, n = Math.floor(q); g(n, 1); g(n + 1, q - n); requestAnimationFrame(putar); }; putar(); $('atas').classList.add('pakai-video'); }; lembar.src = 'assets/hero-bingkai.webp'; }
-  v.preload = 'auto'; const isi = () => { if (v.src) return; v.src = berkas; if (v.mau) putarVideo(v, true); }; if (lembar) { lembar.addEventListener('load', isi); lembar.addEventListener('error', isi); setTimeout(isi, 4000); } else v.src = berkas; const film = document.createElement('div'); film.className = 'film'; film.append(v); $('atas').append(film); putarVideo(v, true);
-  new IntersectionObserver(([e]) => putarVideo(v, e.isIntersecting)).observe($('atas'));
-}
-
-{ const o = new IntersectionObserver(es => es.forEach(e => putarVideo(e.target, e.isIntersecting)), { rootMargin: '80px' }); document.querySelectorAll('.tigavid video').forEach(v => o.observe(v)); }
-// Sentuhan pertama membuka izin semua video, jadi berikutnya jalan sendiri
-const bukaVideo = () => document.querySelectorAll('video').forEach(v => { if (v.izin && !(v.mau && v.paused)) return; v.play().then(() => { v.izin = true; if (!v.mau) v.pause(); }).catch(() => {}); });
-['touchend', 'click'].forEach(n => addEventListener(n, bukaVideo, { passive: true }));
-// Dibuka dari WhatsApp atau aplikasi lain: pemutaran bisa tersangkut (berstatus jalan tapi diam). Hentikan lalu putar ulang, kalau perlu muat ulang.
-const lepaskan = v => { v.pause(); putarVideo(v, true); };
-const pantau = () => { if (document.hidden) return; document.querySelectorAll('video').forEach(v => {
-  if (!v.mau || !v.src) { v.macet = 0; return; }
-  const b = v.buffered.length ? v.buffered.end(v.buffered.length - 1) : 0;
-  if (v.currentTime !== v.posisi) { v.posisi = v.currentTime; v.terunduh = b; v.macet = 0; return; }
-  v.macet = (v.macet || 0) + 1; const tumbuh = b > (v.terunduh || 0); v.terunduh = b;
-  if (v.paused) putarVideo(v, true); else if (v.readyState > 1 && v.macet % 2 === 0) lepaskan(v); else if (v.readyState < 2 && !tumbuh && [6, 16, 32].includes(v.macet)) { v.load(); putarVideo(v, true); }
-}); };
-setInterval(pantau, 500);
-const tampil = () => { if (!document.hidden) document.querySelectorAll('video').forEach(v => { if (v.src && v.mau && (v.paused || !v.currentTime)) lepaskan(v); }); };
-document.addEventListener('visibilitychange', tampil); ['pageshow', 'focus'].forEach(n => addEventListener(n, tampil));
-// Unduh video berikutnya lebih awal, setelah video atas siap
-const siapkan = () => { siapkan.ya || navigator.connection?.saveData || (siapkan.ya = true, document.querySelectorAll('.gambar video, .tigavid video').forEach((v, i) => setTimeout(() => { if (v.preload !== 'auto') { v.preload = 'auto'; if (v.paused && !v.readyState) v.load(); } }, i * 700))); };
-document.querySelector('.film video')?.addEventListener('canplaythrough', siapkan, { once: true }); setTimeout(siapkan, 9000);
+// VIDEO: diputar oleh browser lewat autoplay biasa. Skrip hanya menyiapkan video berikutnya dan membantu kalau ada yang diam.
+const videoAtas = $('videoAtas'), semuaVideo = [...document.querySelectorAll('video')], putarVideo = v => { if (v.paused) v.play().catch(() => {}); };
+const terlihat = v => { const q = v.getBoundingClientRect(), f = v.closest('.gambar>figure'); return q.bottom > 0 && q.top < innerHeight && (!f || f.classList.contains('on')); };
+const nyalakan = v => { if (v.siap) return; v.siap = true; v.autoplay = true; v.setAttribute('autoplay', ''); v.preload = 'auto'; v.load(); };
+videoAtas.siap = true; videoAtas.muted = true;
+semuaVideo.slice(1).forEach(v => new IntersectionObserver(([e]) => { if (e.isIntersecting) nyalakan(v); }, { rootMargin: '150% 0px' }).observe(v.closest('.gambar, .tigavid')));
+videoAtas.addEventListener('playing', () => setTimeout(() => semuaVideo.forEach(nyalakan), 1500), { once: true });
+const bantu = () => { if (!document.hidden) semuaVideo.forEach(v => { if (v.siap && terlihat(v)) putarVideo(v); }); };
+document.addEventListener('visibilitychange', bantu); ['pageshow', 'focus', 'touchend', 'click', 'scroll'].forEach(n => addEventListener(n, bantu, { passive: true }));
+setInterval(() => { if (document.hidden) return; semuaVideo.forEach(v => {
+  if (!v.siap || !terlihat(v)) { v.macet = 0; return; }
+  if (v.currentTime !== v.posisi) { v.posisi = v.currentTime; v.macet = 0; const g = v === videoAtas && v.currentTime > .1 && $('atas').querySelector('.gerak'); if (g) g.remove(); return; }
+  v.macet++; putarVideo(v);
+  if (v.macet % 6 === 4 && v.readyState > 2) { v.style.display = 'none'; v.offsetHeight; v.style.display = ''; }
+  if (v.macet === 8 && v === videoAtas && innerWidth < 820 && !$('atas').querySelector('.gerak')) { const g = new Image(); g.className = 'gerak'; g.alt = ''; g.src = 'assets/hero-cadangan.webp'; v.after(g); }
+}); }, 500);
 if (MUSIK) { const m = new Audio(MUSIK), b = document.createElement('button'); m.loop = true; m.preload = 'none'; m.volume = .6; b.className = 'suara'; b.setAttribute('aria-label', 'Nyalakan musik'); b.textContent = '♪'; b.onclick = () => { const n = m.paused; n ? m.play().catch(() => {}) : m.pause(); b.classList.toggle('nyala', n); b.setAttribute('aria-label', n ? 'Matikan musik' : 'Nyalakan musik'); }; $('atas').append(b); }
 let jeda;
 document.querySelectorAll('[data-beli]').forEach(a => {
@@ -615,7 +594,7 @@ const petaGerak = () => {
   const p = batas(-r.top / (r.height - innerHeight));
   const q = batas((p - .1) / .88) * 3, k = Math.min(2, Math.floor(q));
   baris.forEach((b, i) => b.style.setProperty('--p', batas(q - i)));
-  if (k !== kini) { kini = k; gambar.forEach((f, i) => { const v = f.querySelector('video'); if (v) putarVideo(v, i === k); }); baris.forEach((b, i) => { b.classList.toggle('on', i <= k); b.classList.toggle('kini', i === k); }); gambar.forEach((g, i) => { g.classList.toggle('on', i === k); g.classList.toggle('lewat', i < k); g.setAttribute('aria-hidden', i !== k); }); }
+  if (k !== kini) { kini = k; gambar.forEach((f, i) => { const v = f.querySelector('video'); if (v && v.siap && i === k) putarVideo(v); }); baris.forEach((b, i) => { b.classList.toggle('on', i <= k); b.classList.toggle('kini', i === k); }); gambar.forEach((g, i) => { g.classList.toggle('on', i === k); g.classList.toggle('lewat', i < k); g.setAttribute('aria-hidden', i !== k); }); }
 };
 
 // Kartu mekar dari tumpukan
