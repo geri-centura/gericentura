@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Padi & Madu mockup HP</title>
+<title>Padi & Madu | Geri Centura</title>
 <meta name="claude:search" content="Mockup halaman produk Padi & Madu, rute motor di Tabanan, Bali. Landing page interaktif: foto gunung dan sawah dengan judul serif, panel bersudut bulat di atas latar putih, kartu tempat yang mekar saat digulir, peta rute bergaya ilustrasi yang berganti gambar, harga, dan FAQ.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
@@ -534,7 +534,7 @@ if (MUSIK) { const m = new Audio(MUSIK), b = document.createElement('button'); m
 let jeda;
 document.querySelectorAll('[data-beli]').forEach(a => {
   if (LINK_CHECKOUT) a.href = LINK_CHECKOUT;
-  else if ('utama' in a.dataset) a.addEventListener('click', e => { e.preventDefault(); $('pesan').textContent = 'Mockup: nanti tombol ini membuka halaman bayar Mayar.'; $('pesan').classList.add('ada'); clearTimeout(jeda); jeda = setTimeout(() => $('pesan').classList.remove('ada'), 3200); });
+  else if ('utama' in a.dataset) a.addEventListener('click', e => { e.preventDefault(); $('pesan').textContent = 'Pembayaran segera dibuka. Info: team@gericentura.com'; $('pesan').classList.add('ada'); clearTimeout(jeda); jeda = setTimeout(() => $('pesan').classList.remove('ada'), 3200); });
 });
 
 // ================= GERAKAN =================
