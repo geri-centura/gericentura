@@ -15,7 +15,7 @@
 <!-- ===== TEMPAT META PIXEL (diisi sesi admin) ===== -->
 <!-- ===== AKHIR META PIXEL ===== -->
 
-<!-- Semua foto di assets/pexels/ adalah contoh dari Pexels. Ganti dengan foto dan video rute asli sebelum tayang. -->
+<!-- Semua foto di assets/foto/ dari rekaman Geri sendiri. -->
 <script>document.documentElement.className="js"</script>
 <link rel="preload" href="assets/fonts/judul.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -121,7 +121,7 @@ h1{margin:clamp(20px,5.2svh,58px) 14px 0;font:400 min(11.3vw,62px)/1 Judul,Georg
 
 .sambung{overflow:clip;background:var(--malam)}
 .senja{position:relative;isolation:isolate;padding-top:72px;padding-bottom:30px;text-align:center}
-.senja picture{position:absolute;z-index:-2;inset:0;overflow:hidden}.senja{background:linear-gradient(#12263a,#1f384c 210px,var(--malam) 600px)}.senja picture img{position:absolute;top:135px;left:50%;transform:translateX(-46%);width:max(118%,460px);height:auto;aspect-ratio:2460/2700;-webkit-mask:var(--m);mask:var(--m);--m:linear-gradient(#0000,#000 22%,#000 74%,#0000 99%)}
+.senja picture{position:absolute;z-index:-2;inset:0;overflow:hidden}.senja{background:linear-gradient(#1f416a,#2b496d 210px,var(--malam) 600px)}.senja picture img{position:absolute;top:135px;left:50%;transform:translateX(-46%);width:max(118%,460px);height:auto;aspect-ratio:2086/2290;-webkit-mask:var(--m);mask:var(--m);--m:linear-gradient(#0000,#000 22%,#000 68%,#0000 84%)}
 .senja::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(#101a1800 50%,#101a1866 72%,var(--malam) 96%)}
 .senja .sub{max-width:23em;margin-inline:auto}
 .geser{margin-top:clamp(290px,86vw,480px);text-align:left}
@@ -139,9 +139,7 @@ h1{margin:clamp(20px,5.2svh,58px) 14px 0;font:400 min(11.3vw,62px)/1 Judul,Georg
 .kartu h3{font-size:17px;line-height:1.2;font-weight:600;letter-spacing:-.015em;padding-inline:12px}
 .kartu p{font-size:14px;line-height:1.3;opacity:.72;margin-top:3px;padding-inline:12px}
 .kartu li:nth-child(even){margin-top:26px}
-.lembar{height:100%}.lembar>div{position:relative}.lembar em{position:absolute;left:10px;top:10px;font-style:normal;font-size:13px;line-height:1.2;background:#101a18b8;color:#fff;border-radius:6px;padding:4px 8px}
-.kunci{position:absolute;inset:0;display:grid;place-items:center;color:#fff}.kunci svg{width:58px;height:58px;padding:16px;border-radius:50%;background:#101a18a6}
-.kartu .nilai{opacity:1;font-size:14px}.nilai i{font-style:normal;color:#E39A00;font-size:16px}.nilai b{font-weight:750}.kartu .tutup{opacity:1;font-weight:600;font-size:13.5px}
+.lembar{height:100%}.tempat{max-width:620px;margin:56px auto 0;text-align:left;border-top:1px solid #16211c30}.tempat li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid #16211c30;font-size:17px;line-height:1.25;font-weight:600}.nilai{flex:none;font-weight:400;font-size:15.5px;display:flex;align-items:center;gap:5px}.nilai i{font-style:normal;color:#E39A00;font-size:18px}.nilai b{font-weight:750}.nilai svg{width:13px}.ulasan .catatan{margin-top:16px}
 .catatan{font-size:14px;opacity:.78;margin-top:24px;text-align:center}
 .ulasan{padding-top:96px}.ulasan blockquote{margin:0;max-width:900px;margin-inline:auto;text-align:center}.ulasan blockquote>p:first-child{font:400 clamp(32px,8.6vw,62px)/1.08 Judul,Georgia,serif;letter-spacing:-.02em;text-wrap:balance}.ulasan .arti{margin-top:18px;font-size:18px;opacity:.8}.ulasan footer{display:block;margin:22px 0 0;padding:0;font-size:16px;line-height:1.45}.ulasan footer small{display:block;font-size:14px;opacity:.74;margin-top:8px}
 
@@ -159,8 +157,8 @@ h1{margin:clamp(20px,5.2svh,58px) 14px 0;font:400 min(11.3vw,62px)/1 Judul,Georg
 .poster>.pergi{z-index:5;transform:translate(120%,-10%) rotate(26deg);transition-duration:.38s}
 .poster:is(:hover,.sebar)>[data-p="1"]{transform:rotate(9deg) translate(15%,-5%)}.poster:is(:hover,.sebar)>[data-p="2"]{transform:rotate(-14deg) translate(-19%,1%)}.poster:is(:hover,.sebar)>[data-p="3"]{transform:rotate(17deg) translate(24%,8%)}.poster:is(:hover,.sebar)>[data-p="0"]{transform:scale(1.03) rotate(-1.5deg)}
 .poster b{position:absolute;left:0;right:0;top:23.5%;text-align:center;font:400 min(24.5vw,108px)/1 Poster,serif;color:#F2BE1D;letter-spacing:.02em}
-.poster small{color:#fff;position:absolute;right:14%;top:19.5%;font-size:13px;letter-spacing:.01em}
-.poster .depan{clip-path:polygon(0 43.5%,33% 43.5%,42% 46%,55% 50.5%,75% 55.5%,100% 60.5%,100% 100%,0 100%)}
+.poster small{color:#16211c;font-weight:600;position:absolute;right:14%;top:19.5%;font-size:13px;letter-spacing:.01em}
+.poster .depan{clip-path:polygon(0 46.5%,100% 46%,100% 100%,0 100%)}
 
 .harga,.tanya{padding-top:104px}
 .tanya h2{text-align:right}summary{display:flex;align-items:center;justify-content:space-between;gap:18px}summary::after{content:"";flex:none;width:15px;height:15px;background:linear-gradient(currentColor 0 0) 50%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 50%/2px 100% no-repeat;transition:rotate .35s var(--pegas)}[open] summary::after{rotate:135deg}
@@ -194,13 +192,14 @@ h1{font-size:min(8.3vw,14.5svh,128px);margin-top:clamp(20px,5svh,54px)}
 .cap{width:156px;height:156px}.cap b{font-size:60px}.cap small{font-size:17px}.cap.a{left:3vw;bottom:36px}.cap.b{right:3vw;bottom:70px}
 .layar .isi{grid-template-rows:none;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center;max-width:1140px;padding-block:50px}.gambar{height:100%}
 .nomor li{grid-template-columns:58px 1fr;gap:26px;padding-bottom:34px}.nomor i{width:58px;height:58px;font-size:20px}.nomor li:not(:last-child)::before,.nomor li:not(:last-child)::after{left:28px;top:60px}.nomor h3{font-size:32px}.nomor p{font-size:17px}
-.senja picture img{top:0;--m:linear-gradient(#0000,#000 15%,#000 74%,#0000 99%);width:100%;min-width:1250px;transform:translateX(-50%);aspect-ratio:3800/2700}
+.senja picture img{top:0;--m:linear-gradient(#0000,#000 15%,#000 74%,#0000 94%);width:100%;min-width:1250px;transform:translateX(-50%);aspect-ratio:2560/1819}
 .geser{margin-top:max(430px,calc(62vw - 300px))}
 .kartu{padding-inline:max(var(--g),calc((100% - 1116px)/2));gap:14px}
 .siap .isi{grid-template-columns:1.1fr 1fr;align-items:end}.poster{width:78%}.poster b{font-size:104px}
 .harga .isi,.tanya .isi{grid-template-columns:1fr 1fr;gap:60px}.tanya .isi>div{order:-1}.tanya h2{text-align:left}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tirai,.lebah{display:none}.js [data-m],.js h2 .kata{opacity:1;transform:none}html{scroll-behavior:auto}}
+.senja p{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -209,8 +208,8 @@ h1{font-size:min(8.3vw,14.5svh,128px);margin-top:clamp(20px,5svh,54px)}
 
 <header class="hero panel" id="atas">
   <!-- Video hero: isi VIDEO_HERO di bagian script. Foto di bawah jadi gambar pembuka sebelum video siap. -->
-  <picture class="foto belakang" data-dalam="10"><source media="(min-width:820px)" srcset="assets/pexels/hero-lebar.webp"><img src="assets/pexels/hero-hp.webp" alt="Gunung berawan di atas sawah berundak" fetchpriority="high"></picture>
-  <picture class="foto depan" data-dalam="30" aria-hidden="true"><source media="(min-width:820px)" srcset="assets/pexels/hero-lebar.webp"><img src="assets/pexels/hero-hp.webp" alt=""></picture>
+  <picture class="foto belakang" data-dalam="10"><source media="(min-width:820px)" srcset="assets/foto/hero-lebar.webp"><img src="assets/foto/hero-hp.webp" alt="Pengendara motor di jalan kecil tengah sawah, gunung di belakang" fetchpriority="high"></picture>
+  <picture class="foto depan" data-dalam="30" aria-hidden="true"><source media="(min-width:820px)" srcset="assets/foto/hero-lebar.webp"><img src="assets/foto/hero-hp.webp" alt=""></picture>
   <nav><a href="https://gericentura.com/">Geri Centura</a>
     <div><a class="pil" data-beli data-magnet href="#harga">Check out</a><a class="pil" data-magnet href="mailto:team@gericentura.com?subject=Rute%20Padi%20%26%20Madu">Kontak <svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="currentColor"/></svg></a></div></nav>
   <p class="merek naik" style="--d:0" data-dalam="-14">Padi & Madu</p>
@@ -223,12 +222,11 @@ h1{font-size:min(8.3vw,14.5svh,128px);margin-top:clamp(20px,5svh,54px)}
 
 <div class="sambung panel">
 <section class="senja" id="rute">
-  <picture><source media="(min-width:820px)" srcset="assets/pexels/motor-lebar.webp"><img src="assets/pexels/motor.webp" alt="Pengendara duduk di atas motor di padang rumput saat senja" loading="lazy"></picture>
-  <div class="isi"><h2>Rute yang Bakal Kamu Suka</h2><p class="sub" data-m="bawah">Tiga tempat kami buka di sini. Sisanya terbuka setelah kamu beli.</p></div>
+  <picture><source media="(min-width:820px)" srcset="assets/foto/jalan-lebar.webp"><img src="assets/foto/jalan-hp.webp" alt="Pengendara motor di jalan kecil antara sawah dan ladang" loading="lazy"></picture>
+  <div class="isi"><h2>Rute yang Bakal Kamu Suka</h2><p class="sub" data-m="bawah">Semua foto di halaman ini dari perjalanan Geri sendiri.</p></div>
   <div class="geser">
     <div class="isi panah"><button id="kiri" aria-label="Kartu sebelumnya" disabled><svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2L2 8l6 6"/></svg></button><button id="kanan" aria-label="Kartu berikutnya"><svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l6 6-6 6"/></svg></button></div>
     <ul class="kartu" id="kartu" tabindex="0" aria-label="Tempat di rute"></ul>
-    <p class="catatan isi">Rating dan ulasan dari Google Maps, 27 Desember 2026.</p>
   </div>
 </section>
 
@@ -243,13 +241,16 @@ h1{font-size:min(8.3vw,14.5svh,128px);margin-top:clamp(20px,5svh,54px)}
   <p lang="en" data-m="belakang">“An exotic rice terraces, virgin nature far away from the crowd”</p>
   <p class="arti" data-m="bawah">Terasering yang eksotis, alam yang masih asli, jauh dari keramaian.</p>
   <footer data-m="bawah">I Made Gede Wahyudiantara, 8 tahun lalu<small>Ulasan Google untuk View Sawah Subak Timbul, salah satu tempat di rute ini. Bukan testimoni pembeli rute.</small></footer>
-</blockquote></div></section>
+</blockquote>
+  <ul class="tempat" id="tempat" aria-label="Tempat di rute dan rating Google"></ul>
+  <p class="catatan">Rating Google Maps per 27 Desember 2026. Titik lainnya terbuka setelah kamu beli.</p>
+</div></section>
 
 <section class="siap" id="cara"><div class="isi">
   <div><h2>Dari Bayar Sampai Berangkat</h2><p class="sub" data-m="bawah">Beli sekali, buka di HP, lalu ikuti jalannya.</p><div class="langkah" id="langkah"></div></div>
   <div class="poster" id="poster" aria-hidden="true" data-m="belakang">
-    <div data-p="0"><img src="assets/pexels/bali.webp" alt="" loading="lazy"><small>Dari sawah ke kebun madu</small><b>BALI</b><img class="depan" src="assets/pexels/bali.webp" alt="" loading="lazy"></div>
-    <div data-p="1"><img src="assets/pexels/sawah.webp" alt="" loading="lazy"></div><div data-p="2"><img src="assets/pexels/poster2.webp" alt="" loading="lazy"></div><div data-p="3"><img src="assets/pexels/poster3.webp" alt="" loading="lazy"></div>
+    <div data-p="0"><img src="assets/foto/poster1.webp" alt="" loading="lazy"><small>Dari sawah ke kebun madu</small><b>BALI</b><img class="depan" src="assets/foto/poster1.webp" alt="" loading="lazy"></div>
+    <div data-p="1"><img src="assets/foto/poster2.webp" alt="" loading="lazy"></div><div data-p="2"><img src="assets/foto/poster3.webp" alt="" loading="lazy"></div><div data-p="3"><img src="assets/foto/poster4.webp" alt="" loading="lazy"></div>
   </div>
 </div></section>
 
@@ -275,9 +276,9 @@ h1{font-size:min(8.3vw,14.5svh,128px);margin-top:clamp(20px,5svh,54px)}
 
 </div>
 
-<section class="akhir panel"><img src="assets/pexels/akhir.webp" alt="Sawah berundak di antara pohon kelapa" loading="lazy">
+<section class="akhir panel"><img src="assets/foto/akhir.webp" alt="Pengendara motor di lorong kebun yang rimbun" loading="lazy">
   <div class="isi"><h2>Sampai Ketemu di Tabanan</h2><a class="biru" data-magnet data-beli href="#harga">Beli rutenya</a>
-  <footer><svg class="logo" viewBox="0 -2 659 74" role="img" aria-label="Geri Centura"><path fill="#0251B0" d="M14 0H30L16 70H0Z"/><path fill="#D1FF42" d="M36 0H52L38 70H22Z"/><g fill="currentColor"><path transform="translate(64.0 58) scale(0.0640 -0.0640)" d="M402 -12Q229 -12 140 55Q51 123 51 258Q51 333 69 395Q87 458 120 506Q159 571 220 614Q280 657 360 678Q440 700 533 700Q613 700 681 686Q749 672 801 645Q852 617 880 576Q909 535 909 480Q909 470 908 460Q907 450 905 439H676Q677 442 677 445Q677 448 677 451Q677 470 666 485Q656 500 636 510Q616 520 590 526Q564 531 534 531Q484 531 445 520Q406 509 378 487Q349 465 331 435Q313 404 305 364Q302 343 299 330Q297 316 296 307Q295 298 294 292Q294 286 294 281Q294 240 312 212Q331 185 367 171Q404 157 459 157Q504 157 544 166Q584 176 610 195Q637 214 641 240L642 244H454L479 384H896L828 0H699L689 73Q651 45 606 26Q561 7 511 -3Q460 -12 402 -12Z"/><path transform="translate(123.6 58) scale(0.0640 -0.0640)" d="M28 0 149 688H828L798 519H357L340 428H720L692 268H312L294 169H744L714 0Z"/><path transform="translate(174.5 58) scale(0.0640 -0.0640)" d="M28 0 149 688H663Q735 688 782 663Q829 638 852 597Q875 555 875 504Q875 445 857 397Q838 349 803 313Q769 278 719 256L808 0H549L484 221H304L265 0ZM333 385H548Q568 385 587 396Q605 406 617 424Q630 443 630 468Q630 494 615 508Q600 523 576 523H356Z"/><path transform="translate(230.0 58) scale(0.0640 -0.0640)" d="M28 0 149 688H386L264 0Z"/><path transform="translate(254.0 58) scale(0.0640 -0.0640)" d=""/><path transform="translate(269.2 58) scale(0.0640 -0.0640)" d="M421 -12Q236 -12 143 58Q51 128 51 263Q51 327 68 381Q85 435 116 478Q150 551 205 600Q261 650 338 675Q415 700 511 700Q617 700 695 671Q774 642 816 588Q859 534 859 458Q859 446 858 432Q857 419 854 405H626Q627 412 628 418Q628 424 628 430Q628 460 613 483Q597 506 568 519Q540 531 498 531Q455 531 422 519Q388 506 365 483Q341 460 327 430Q312 400 306 365Q302 344 299 330Q297 317 296 308Q295 299 295 294Q294 288 294 283Q294 247 308 218Q322 189 352 173Q382 157 429 157Q481 157 519 172Q557 187 581 214Q604 242 611 279H832Q817 191 764 125Q711 60 624 24Q537 -12 421 -12Z"/><path transform="translate(324.6 58) scale(0.0640 -0.0640)" d="M28 0 149 688H828L798 519H357L340 428H720L692 268H312L294 169H744L714 0Z"/><path transform="translate(375.5 58) scale(0.0640 -0.0640)" d="M28 0 149 688H352L593 401Q600 392 610 378Q620 365 631 351Q641 338 649 327L657 327Q659 344 663 364Q666 384 670 405L718 688H938L817 0H615L374 290Q360 306 343 326Q327 347 317 361L309 360Q307 343 303 320Q299 297 295 277L248 0Z"/><path transform="translate(434.9 58) scale(0.0640 -0.0640)" d="M243 0 332 504H67L99 688H866L834 504H569L480 0Z"/><path transform="translate(486.4 58) scale(0.0640 -0.0640)" d="M431 -12Q256 -12 166 52Q76 117 76 241Q76 259 78 278Q79 296 83 316L149 688H386L320 317Q319 306 318 296Q317 287 317 277Q317 221 349 189Q381 157 444 157Q518 157 565 200Q613 244 626 317L691 688H928L859 301Q841 194 787 125Q733 55 644 22Q555 -12 431 -12Z"/><path transform="translate(545.2 58) scale(0.0640 -0.0640)" d="M28 0 149 688H663Q735 688 782 663Q829 638 852 597Q875 555 875 504Q875 445 857 397Q838 349 803 313Q769 278 719 256L808 0H549L484 221H304L265 0ZM333 385H548Q568 385 587 396Q605 406 617 424Q630 443 630 468Q630 494 615 508Q600 523 576 523H356Z"/><path transform="translate(600.7 58) scale(0.0640 -0.0640)" d="M-38 0 384 688H650L828 0H581L562 93H263L211 0ZM355 258H527L505 371Q503 383 501 398Q498 413 496 429Q493 446 491 463Q488 480 486 495H480Q471 476 459 454Q448 432 437 410Q426 389 416 371Z"/></g></svg><a href="https://www.instagram.com/geri.centura/">@geri.centura</a><a href="mailto:team@gericentura.com">team@gericentura.com</a><p>Mockup. Foto contoh dari Pexels, bukan foto rute sebenarnya.</p></footer></div>
+  <footer><svg class="logo" viewBox="0 -2 659 74" role="img" aria-label="Geri Centura"><path fill="#0251B0" d="M14 0H30L16 70H0Z"/><path fill="#D1FF42" d="M36 0H52L38 70H22Z"/><g fill="currentColor"><path transform="translate(64.0 58) scale(0.0640 -0.0640)" d="M402 -12Q229 -12 140 55Q51 123 51 258Q51 333 69 395Q87 458 120 506Q159 571 220 614Q280 657 360 678Q440 700 533 700Q613 700 681 686Q749 672 801 645Q852 617 880 576Q909 535 909 480Q909 470 908 460Q907 450 905 439H676Q677 442 677 445Q677 448 677 451Q677 470 666 485Q656 500 636 510Q616 520 590 526Q564 531 534 531Q484 531 445 520Q406 509 378 487Q349 465 331 435Q313 404 305 364Q302 343 299 330Q297 316 296 307Q295 298 294 292Q294 286 294 281Q294 240 312 212Q331 185 367 171Q404 157 459 157Q504 157 544 166Q584 176 610 195Q637 214 641 240L642 244H454L479 384H896L828 0H699L689 73Q651 45 606 26Q561 7 511 -3Q460 -12 402 -12Z"/><path transform="translate(123.6 58) scale(0.0640 -0.0640)" d="M28 0 149 688H828L798 519H357L340 428H720L692 268H312L294 169H744L714 0Z"/><path transform="translate(174.5 58) scale(0.0640 -0.0640)" d="M28 0 149 688H663Q735 688 782 663Q829 638 852 597Q875 555 875 504Q875 445 857 397Q838 349 803 313Q769 278 719 256L808 0H549L484 221H304L265 0ZM333 385H548Q568 385 587 396Q605 406 617 424Q630 443 630 468Q630 494 615 508Q600 523 576 523H356Z"/><path transform="translate(230.0 58) scale(0.0640 -0.0640)" d="M28 0 149 688H386L264 0Z"/><path transform="translate(254.0 58) scale(0.0640 -0.0640)" d=""/><path transform="translate(269.2 58) scale(0.0640 -0.0640)" d="M421 -12Q236 -12 143 58Q51 128 51 263Q51 327 68 381Q85 435 116 478Q150 551 205 600Q261 650 338 675Q415 700 511 700Q617 700 695 671Q774 642 816 588Q859 534 859 458Q859 446 858 432Q857 419 854 405H626Q627 412 628 418Q628 424 628 430Q628 460 613 483Q597 506 568 519Q540 531 498 531Q455 531 422 519Q388 506 365 483Q341 460 327 430Q312 400 306 365Q302 344 299 330Q297 317 296 308Q295 299 295 294Q294 288 294 283Q294 247 308 218Q322 189 352 173Q382 157 429 157Q481 157 519 172Q557 187 581 214Q604 242 611 279H832Q817 191 764 125Q711 60 624 24Q537 -12 421 -12Z"/><path transform="translate(324.6 58) scale(0.0640 -0.0640)" d="M28 0 149 688H828L798 519H357L340 428H720L692 268H312L294 169H744L714 0Z"/><path transform="translate(375.5 58) scale(0.0640 -0.0640)" d="M28 0 149 688H352L593 401Q600 392 610 378Q620 365 631 351Q641 338 649 327L657 327Q659 344 663 364Q666 384 670 405L718 688H938L817 0H615L374 290Q360 306 343 326Q327 347 317 361L309 360Q307 343 303 320Q299 297 295 277L248 0Z"/><path transform="translate(434.9 58) scale(0.0640 -0.0640)" d="M243 0 332 504H67L99 688H866L834 504H569L480 0Z"/><path transform="translate(486.4 58) scale(0.0640 -0.0640)" d="M431 -12Q256 -12 166 52Q76 117 76 241Q76 259 78 278Q79 296 83 316L149 688H386L320 317Q319 306 318 296Q317 287 317 277Q317 221 349 189Q381 157 444 157Q518 157 565 200Q613 244 626 317L691 688H928L859 301Q841 194 787 125Q733 55 644 22Q555 -12 431 -12Z"/><path transform="translate(545.2 58) scale(0.0640 -0.0640)" d="M28 0 149 688H663Q735 688 782 663Q829 638 852 597Q875 555 875 504Q875 445 857 397Q838 349 803 313Q769 278 719 256L808 0H549L484 221H304L265 0ZM333 385H548Q568 385 587 396Q605 406 617 424Q630 443 630 468Q630 494 615 508Q600 523 576 523H356Z"/><path transform="translate(600.7 58) scale(0.0640 -0.0640)" d="M-38 0 384 688H650L828 0H581L562 93H263L211 0ZM355 258H527L505 371Q503 383 501 398Q498 413 496 429Q493 446 491 463Q488 480 486 495H480Q471 476 459 454Q448 432 437 410Q426 389 416 371Z"/></g></svg><a href="https://www.instagram.com/geri.centura/">@geri.centura</a><a href="mailto:team@gericentura.com">team@gericentura.com</a><p>Mockup. Foto oleh Geri Centura.</p></footer></div>
 </section>
 <div id="pesan" role="status"></div>
 
@@ -289,15 +290,17 @@ const LINK_CHECKOUT = '';
 const VIDEO_HERO = { hp: '', lebar: '' };
 
 const $ = i => document.getElementById(i), diam = matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('kartu').innerHTML = [
+  ['sawah', 'Sawah', 'Jalan kecil di tepinya', '#8CC554'],
+  ['kebun', 'Kebun Kelapa', 'Lewat di antara batangnya', '#3B82F6'],
+  ['rindang', 'Jalan Rindang', 'Teduh di kiri dan kanan', '#FF7A4D'],
+  ['desa', 'Jalan Desa', 'Lewat gerbang batu', '#F06CA8'],
+  ['kebun-madu', 'Kebun Madu', 'Titik akhir rute', '#FFC21A']
+].map((k, i) => `<li style="--n:${i}" data-pin><div class="lembar" data-miring><div><img src="assets/foto/${k[0]}.webp" alt="" loading="lazy"></div><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 46C16 36 3 30 3 18a17 17 0 0 1 34 0C37 30 24 36 20 46Z" fill="${k[3]}" stroke="#fff" stroke-width="7"/><path d="M20 46C16 36 3 30 3 18a17 17 0 0 1 34 0C37 30 24 36 20 46Z" fill="${k[3]}" stroke="#16211c" stroke-width="2.500"/><circle cx="20" cy="18" r="6.500" fill="#fff" stroke="#16211c" stroke-width="2.500"/></svg><h3>${k[1]}</h3><p>${k[2]}</p></div></li>`).join('');
 // Rating dibaca dari Google Maps, 27 Desember 2026. Perbarui sebelum tayang.
 const gembok = '<svg viewBox="0 0 16 18" aria-hidden="true"><path d="M4 8V5.500a4 4 0 0 1 8 0V8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1.500" y="8" width="13" height="9" rx="2.500" fill="currentColor"/></svg>';
-$('kartu').innerHTML = [
-  ['pexels/sawah.webp', 'View Sawah Subak Timbul', '4,4', 25, '#8CC554', 'Foto contoh'],
-  ['peta/jembatan.svg', 'Jembatan CINTA', '4,8', 8, '#3B82F6', 'Ilustrasi sementara'],
-  ['peta/monumen.svg', 'Monumen MBO', '4,4', 70, '#FF7A4D', 'Ilustrasi sementara'],
-  ['pexels/kunci-sawah.webp', '“Sawah Epic”', '', 'Begitu Geri menandainya', '#F06CA8', 'Foto contoh'],
-  ['pexels/kunci-madu.webp', 'Kebun Madu', '', 'Titik akhir rute', '#FFC21A', 'Foto contoh']
-].map((k, i) => `<li style="--n:${i}" data-pin><div class="lembar" data-miring><div><img src="assets/${k[0]}" alt="" loading="lazy"><em>${k[5]}</em>${k[2] ? '' : `<b class="kunci">${gembok}</b>`}</div><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 46C16 36 3 30 3 18a17 17 0 0 1 34 0C37 30 24 36 20 46Z" fill="${k[4]}" stroke="#fff" stroke-width="7"/><path d="M20 46C16 36 3 30 3 18a17 17 0 0 1 34 0C37 30 24 36 20 46Z" fill="${k[4]}" stroke="#16211c" stroke-width="2.500"/><circle cx="20" cy="18" r="6.500" fill="#fff" stroke="#16211c" stroke-width="2.500"/></svg><h3>${k[1]}</h3>${k[2] ? `<p class="nilai"><i aria-hidden="true">★</i> <b>${k[2]}</b> (${k[3]} ulasan)</p>` : `<p>${k[3]}</p><p class="tutup">Lokasi terbuka setelah beli</p>`}</div></li>`).join('');
+$('tempat').innerHTML = [['Monumen MBO', '4,4', 70], ['View Sawah Subak Timbul', '4,4', 25], ['Jembatan CINTA', '4,8', 8], ['“Sawah Epic”, begitu Geri menandainya']]
+  .map((t, i) => `<li data-m="${i % 2 ? 'kanan' : 'kiri'}"><span>${t[0]}</span>${t[1] ? `<span class="nilai"><i aria-hidden="true">★</i> <b>${t[1]}</b> (${t[2]} ulasan)</span>` : `<span class="nilai">${gembok} Setelah beli</span>`}</li>`).join('');
 
 const g = $('kartu'), maju = d => g.scrollBy({ left: d * (g.children[0].offsetWidth + 12), behavior: diam ? 'auto' : 'smooth' });
 $('kiri').onclick = () => maju(-1); $('kanan').onclick = () => maju(1);
