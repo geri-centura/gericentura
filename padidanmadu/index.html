@@ -377,7 +377,11 @@ details p+p{margin-top:-6px}
   <!-- Foto di bawah jadi gambar pembuka sebelum video siap. -->
   <picture class="foto belakang" data-dalam="10"><source media="(min-width:820px)" srcset="assets/foto/video-lebar.webp"><img src="assets/foto/video-hp.webp" alt="Pengendara motor di jalan kecil di tepi ladang" fetchpriority="high"></picture>
   <picture class="foto depan" data-dalam="30" aria-hidden="true"><source media="(min-width:820px)" srcset="assets/foto/video-lebar.webp"><img src="assets/foto/video-hp.webp" alt=""></picture>
-  <div class="film"><video id="videoAtas" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="assets/hero-hp.mp4" type="video/mp4" media="(max-width:819px)"><source src="assets/hero-lebar.mp4" type="video/mp4"></video></div>
+  <div class="film"><script>
+// Dipilih dari ukuran layar, karena lebar jendela bisa terbaca salah saat halaman dimuat sebelum tampil
+document.write('<video id="videoAtas" autoplay muted loop playsinline aria-hidden="true"><source src="assets/' + (Math.min(innerWidth || 9999, screen.width) < 820 ? 'hero-hp' : 'hero-lebar') + '.mp4" type="video/mp4"><\/video>');
+(() => { const v = document.getElementById('videoAtas'), main = () => { if (v.paused) v.play().catch(() => {}); }; v.muted = true; main(); ['canplay', 'loadeddata'].forEach(n => v.addEventListener(n, main)); ['pageshow', 'focus', 'click', 'touchstart', 'touchend', 'scroll'].forEach(n => addEventListener(n, main, { passive: true })); document.addEventListener('visibilitychange', main); setInterval(main, 500); })();
+</script></div>
   <nav><a href="https://gericentura.com/">Geri Centura</a>
     <div><a class="pil" data-beli href="#harga">Check out</a><a class="pil" href="mailto:team@gericentura.com?subject=Rute%20Padi%20%26%20Madu">Kontak <svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="currentColor"/></svg></a></div></nav>
   <h1 aria-label="Padi dan Madu" data-huruf data-dalam="-22">Padi &amp; Madu</h1>
@@ -526,15 +530,15 @@ const terlihat = v => { const q = v.getBoundingClientRect(), f = v.closest('.gam
 const nyalakan = v => { if (v.siap) return; v.siap = true; v.autoplay = true; v.setAttribute('autoplay', ''); v.preload = 'auto'; v.load(); };
 videoAtas.siap = true; videoAtas.muted = true;
 semuaVideo.slice(1).forEach(v => new IntersectionObserver(([e]) => { if (e.isIntersecting) nyalakan(v); }, { rootMargin: '150% 0px' }).observe(v.closest('.gambar, .tigavid')));
-videoAtas.addEventListener('playing', () => setTimeout(() => semuaVideo.forEach(nyalakan), 1500), { once: true });
-const bantu = () => { if (!document.hidden) semuaVideo.forEach(v => { if (v.siap && terlihat(v)) putarVideo(v); }); };
+videoAtas.addEventListener('playing', () => setTimeout(() => semuaVideo.forEach(nyalakan), 1500), { once: true }); setTimeout(() => semuaVideo.forEach(nyalakan), 5000);
+const bantu = () => semuaVideo.forEach(v => { if (v.siap && terlihat(v)) putarVideo(v); });
 document.addEventListener('visibilitychange', bantu); ['pageshow', 'focus', 'touchend', 'click', 'scroll'].forEach(n => addEventListener(n, bantu, { passive: true }));
-setInterval(() => { if (document.hidden) return; semuaVideo.forEach(v => {
+setInterval(() => { semuaVideo.forEach(v => {
   if (!v.siap || !terlihat(v)) { v.macet = 0; return; }
   if (v.currentTime !== v.posisi) { v.posisi = v.currentTime; v.macet = 0; const g = v === videoAtas && v.currentTime > .1 && $('atas').querySelector('.gerak'); if (g) g.remove(); return; }
-  v.macet++; putarVideo(v);
-  if (v.macet % 6 === 4 && v.readyState > 2) { v.style.display = 'none'; v.offsetHeight; v.style.display = ''; }
-  if (v.macet === 8 && v === videoAtas && innerWidth < 820 && !$('atas').querySelector('.gerak')) { const g = new Image(); g.className = 'gerak'; g.alt = ''; g.src = 'assets/hero-cadangan.webp'; v.after(g); }
+  v.macet++; if (v.error && v.macet % 4 === 2) v.load(); putarVideo(v);
+  if (v.macet % 6 === 5 && !v.paused && v.readyState > 2) { v.pause(); putarVideo(v); }
+  if (v.macet === 8 && !document.hidden && v === videoAtas && innerWidth < 820 && !$('atas').querySelector('.gerak')) { const g = new Image(); g.className = 'gerak'; g.alt = ''; g.src = 'assets/hero-cadangan.webp'; v.after(g); }
 }); }, 500);
 if (MUSIK) { const m = new Audio(MUSIK), b = document.createElement('button'); m.loop = true; m.preload = 'none'; m.volume = .6; b.className = 'suara'; b.setAttribute('aria-label', 'Nyalakan musik'); b.textContent = '♪'; b.onclick = () => { const n = m.paused; n ? m.play().catch(() => {}) : m.pause(); b.classList.toggle('nyala', n); b.setAttribute('aria-label', n ? 'Matikan musik' : 'Nyalakan musik'); }; $('atas').append(b); }
 let jeda;
