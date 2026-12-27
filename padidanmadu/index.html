@@ -19,7 +19,7 @@
 <script>document.documentElement.className="js";
 // Halaman selalu dibuka dari paling atas: buang #kartu dan sejenisnya, matikan posisi scroll lama
 try{history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}
-(()=>{let sentuh=false;["wheel","touchstart","keydown","pointerdown"].forEach(n=>addEventListener(n,()=>sentuh=true,{once:true,passive:true}));const atas=()=>sentuh||scrollTo({top:0,behavior:"instant"});document.addEventListener("DOMContentLoaded",atas);addEventListener("load",()=>{atas();requestAnimationFrame(atas)})})()</script>
+(()=>{let sentuh=false;["wheel","touchstart","keydown","pointerdown"].forEach(n=>addEventListener(n,()=>sentuh=true,{once:true,passive:true}));const atas=()=>{if(!sentuh&&scrollY>120)scrollTo({top:0,behavior:"instant"})};document.addEventListener("DOMContentLoaded",atas);addEventListener("load",()=>{atas();requestAnimationFrame(atas)})})()</script>
 <link rel="preload" href="assets/fonts/judul.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
