@@ -366,6 +366,7 @@ details p+p{margin-top:-6px}
 .desa.panel{padding-bottom:62px}.akhir h2.merek-akhir{font-size:16.8vw}
 @media(max-width:819px){.tiket{padding-bottom:90px}}
 @media(min-width:820px){.desa.panel{padding-bottom:72px}.akhir h2.merek-akhir{font-size:136px}.dlg-isi{border-radius:26px}.dlg-nav{padding:0;border:0}.dlg-nav span{position:absolute;left:0;right:0;bottom:-34px;text-align:center;color:#fff}.dlg-nav button{position:absolute;top:50%;margin-top:-36px;width:72px;height:72px}.dlg-nav svg{width:17px}.dlg-nav button:first-child{left:-100px}.dlg-nav button:last-child{right:-100px}}
+.film .gerak{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -520,18 +521,26 @@ const tl = [...$('langkah').querySelectorAll('button')];
 tl.forEach((b, i) => b.onclick = () => { const buka = b.getAttribute('aria-expanded') !== 'true'; tl.forEach(x => x.setAttribute('aria-expanded', x === b && buka)); if (buka) { $('jawabIsi').innerHTML = `<h3>${jawaban[i][0]}</h3>${jawaban[i][1]}`; $('jawab').style.setProperty('--w', b.style.getPropertyValue('--w')); $('jawab').style.setProperty('--x', (i * 2 + 1) / 6 * 100 + '%'); } $('jawab').classList.toggle('buka', buka); });
 
 
+// Semua video lewat sini: v.mau = seharusnya sedang jalan
+const putarVideo = (v, mau) => { v.mau = mau; if (mau) return v.play().catch(e => { if (e.name === 'NotAllowedError') v.dispatchEvent(new Event('diblokir')); }); v.pause(); };
 const berkas = innerWidth < 820 ? VIDEO_HERO.hp || VIDEO_HERO.lebar : VIDEO_HERO.lebar || VIDEO_HERO.hp;
 if (berkas && !navigator.connection?.saveData) {
   const v = document.createElement('video');
   v.muted = v.loop = v.autoplay = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
   v.addEventListener('playing', () => { $('atas').classList.add('pakai-video'); }, { once: true });
-  v.src = berkas; const film = document.createElement('div'); film.className = 'film'; film.append(v); $('atas').append(film); v.play().catch(() => {});
-  new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause()).observe($('atas'));
+  // HP yang memblokir video otomatis: tampilkan gambar bergerak dulu sampai layar disentuh
+  if (innerWidth < 820) v.addEventListener('diblokir', () => { if ($('atas').querySelector('.gerak')) return; const g = new Image(); g.className = 'gerak'; g.alt = ''; g.onload = () => $('atas').classList.add('pakai-video'); g.src = 'assets/hero-gerak.webp'; film.append(g); v.addEventListener('playing', () => g.remove(), { once: true }); });
+  v.preload = 'auto'; v.src = berkas; const film = document.createElement('div'); film.className = 'film'; film.append(v); $('atas').append(film); putarVideo(v, true);
+  new IntersectionObserver(([e]) => putarVideo(v, e.isIntersecting)).observe($('atas'));
 }
 
-{ const o = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { rootMargin: '80px' }); document.querySelectorAll('.tigavid video').forEach(v => o.observe(v)); }
-// Mode Daya Rendah memblokir video otomatis: coba lagi saat layar disentuh
-['touchend', 'click'].forEach(n => addEventListener(n, () => document.querySelectorAll('video').forEach(v => { const q = v.getBoundingClientRect(), f = v.closest('.gambar>figure'); if (v.paused && q.bottom > 0 && q.top < innerHeight && (!f || f.classList.contains('on'))) v.play().catch(() => {}); }), { passive: true }));
+{ const o = new IntersectionObserver(es => es.forEach(e => putarVideo(e.target, e.isIntersecting)), { rootMargin: '80px' }); document.querySelectorAll('.tigavid video').forEach(v => o.observe(v)); }
+// Sentuhan pertama membuka izin semua video, jadi berikutnya jalan sendiri
+const bukaVideo = () => document.querySelectorAll('video').forEach(v => { if (v.izin && !(v.mau && v.paused)) return; v.play().then(() => { v.izin = true; if (!v.mau) v.pause(); }).catch(() => {}); });
+['touchend', 'click'].forEach(n => addEventListener(n, bukaVideo, { passive: true }));
+// Unduh video berikutnya lebih awal, setelah video atas siap
+const siapkan = () => { siapkan.ya || navigator.connection?.saveData || (siapkan.ya = true, document.querySelectorAll('.gambar video, .tigavid video').forEach((v, i) => setTimeout(() => { if (v.preload !== 'auto') { v.preload = 'auto'; if (v.paused && !v.readyState) v.load(); } }, i * 700))); };
+document.querySelector('.film video')?.addEventListener('canplaythrough', siapkan, { once: true }); addEventListener('load', () => setTimeout(siapkan, 2500));
 if (MUSIK) { const m = new Audio(MUSIK), b = document.createElement('button'); m.loop = true; m.preload = 'none'; m.volume = .6; b.className = 'suara'; b.setAttribute('aria-label', 'Nyalakan musik'); b.textContent = '♪'; b.onclick = () => { const n = m.paused; n ? m.play().catch(() => {}) : m.pause(); b.classList.toggle('nyala', n); b.setAttribute('aria-label', n ? 'Matikan musik' : 'Nyalakan musik'); }; $('atas').append(b); }
 let jeda;
 document.querySelectorAll('[data-beli]').forEach(a => {
@@ -556,9 +565,9 @@ $('ulasan').innerHTML = ULASAN.map((u, i) => `<article class="ug${i ? '' : ' on'
 $('titikUlasan').innerHTML = ULASAN.map((_, i) => `<button aria-label="Ulasan ${i + 1}"${i ? '' : ' aria-current="true"'}></button>`).join('');
 { const ug = [...$('ulasan').children], tt = [...$('titikUlasan').children]; let n = 0, jalan, tampak = false;
   const ke = i => { n = (i + ug.length) % ug.length; ug.forEach((x, j) => { x.classList.toggle('on', j === n); x.setAttribute('aria-hidden', j !== n); }); tt.forEach((x, j) => j === n ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current')); };
-  const mulai = () => { clearInterval(jalan); if (tampak && !diam) jalan = setInterval(() => ke(n + 1), 1500); };
+  const mulai = () => { clearInterval(jalan); if (tampak) jalan = setInterval(() => ke(n + 1), 1500); };
   tt.forEach((x, i) => x.onclick = () => { ke(i); mulai(); });
-  $('ulasan').addEventListener('pointerenter', () => clearInterval(jalan)); $('ulasan').addEventListener('pointerleave', mulai);
+  $('ulasan').addEventListener('pointerenter', e => e.pointerType === 'mouse' && clearInterval(jalan)); $('ulasan').addEventListener('pointerleave', mulai);
   let sx0 = 0; $('ulasan').addEventListener('touchstart', e => { sx0 = e.touches[0].clientX; }, { passive: true }); $('ulasan').addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - sx0; if (Math.abs(d) > 40) ke(n + (d < 0 ? 1 : -1)); mulai(); }, { passive: true });
   $('ulasan').querySelectorAll('.lihat').forEach(b => { const u = ULASAN[ug.indexOf(b.closest('.ug'))], p = b.previousElementSibling; b.onclick = () => { const a = p.textContent === u.teks; p.textContent = a ? u.asli : u.teks; b.textContent = a ? 'Lihat terjemahan' : 'Lihat versi asli (Inggris)'; clearInterval(jalan); }; });
   new IntersectionObserver(([e]) => { tampak = e.isIntersecting; mulai(); }).observe($('ulasan')); }
@@ -590,7 +599,7 @@ const petaGerak = () => {
   const p = batas(-r.top / (r.height - innerHeight));
   const q = batas((p - .1) / .88) * 3, k = Math.min(2, Math.floor(q));
   baris.forEach((b, i) => b.style.setProperty('--p', batas(q - i)));
-  if (k !== kini) { kini = k; gambar.forEach((f, i) => { const v = f.querySelector('video'); if (v) i === k ? v.play().catch(() => {}) : v.pause(); }); baris.forEach((b, i) => { b.classList.toggle('on', i <= k); b.classList.toggle('kini', i === k); }); gambar.forEach((g, i) => { g.classList.toggle('on', i === k); g.classList.toggle('lewat', i < k); g.setAttribute('aria-hidden', i !== k); }); }
+  if (k !== kini) { kini = k; gambar.forEach((f, i) => { const v = f.querySelector('video'); if (v) putarVideo(v, i === k); }); baris.forEach((b, i) => { b.classList.toggle('on', i <= k); b.classList.toggle('kini', i === k); }); gambar.forEach((g, i) => { g.classList.toggle('on', i === k); g.classList.toggle('lewat', i < k); g.setAttribute('aria-hidden', i !== k); }); }
 };
 
 // Kartu mekar dari tumpukan
