@@ -535,8 +535,8 @@ const bantu = () => semuaVideo.forEach(v => { if (v.siap && terlihat(v)) putarVi
 document.addEventListener('visibilitychange', bantu); ['pageshow', 'focus', 'touchend', 'click', 'scroll'].forEach(n => addEventListener(n, bantu, { passive: true }));
 setInterval(() => { semuaVideo.forEach(v => {
   if (!v.siap || !terlihat(v)) { v.macet = 0; return; }
-  if (v.currentTime !== v.posisi) { v.posisi = v.currentTime; v.macet = 0; const g = v === videoAtas && v.currentTime > .1 && $('atas').querySelector('.gerak'); if (g) g.remove(); return; }
-  v.macet++; if (v.error && v.macet % 4 === 2) v.load(); putarVideo(v);
+  if (v.currentTime !== v.posisi) { v.posisi = v.currentTime; v.macet = 0; if (v.currentTime > 1) v.pernah = true; const g = v === videoAtas && v.currentTime > .1 && $('atas').querySelector('.gerak'); if (g) g.remove(); return; }
+  v.macet++; if (v.error && v.macet % 4 === 2 || v.pernah && v.readyState < 3 && v.macet % 8 === 5) v.load(); putarVideo(v);
   if (v.macet % 6 === 5 && !v.paused && v.readyState > 2) { v.pause(); putarVideo(v); }
   if (v.macet === 8 && !document.hidden && v === videoAtas && innerWidth < 820 && !$('atas').querySelector('.gerak')) { const g = new Image(); g.className = 'gerak'; g.alt = ''; g.src = 'assets/hero-cadangan.webp'; v.after(g); }
 }); }, 500);
