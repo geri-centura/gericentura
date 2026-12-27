@@ -521,7 +521,7 @@ tl.forEach((b, i) => b.onclick = () => { const buka = b.getAttribute('aria-expan
 
 
 const berkas = innerWidth < 820 ? VIDEO_HERO.hp || VIDEO_HERO.lebar : VIDEO_HERO.lebar || VIDEO_HERO.hp;
-if (berkas && !diam && !navigator.connection?.saveData) {
+if (berkas && !navigator.connection?.saveData) {
   const v = document.createElement('video');
   v.muted = v.loop = v.autoplay = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
   v.addEventListener('playing', () => { $('atas').classList.add('pakai-video'); }, { once: true });
@@ -529,7 +529,9 @@ if (berkas && !diam && !navigator.connection?.saveData) {
   new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause()).observe($('atas'));
 }
 
-{ const o = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !diam ? e.target.play().catch(() => {}) : e.target.pause()), { rootMargin: '80px' }); document.querySelectorAll('.tigavid video').forEach(v => o.observe(v)); }
+{ const o = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { rootMargin: '80px' }); document.querySelectorAll('.tigavid video').forEach(v => o.observe(v)); }
+// Mode Daya Rendah memblokir video otomatis: coba lagi saat layar disentuh
+['touchend', 'click'].forEach(n => addEventListener(n, () => document.querySelectorAll('video').forEach(v => { const q = v.getBoundingClientRect(), f = v.closest('.gambar>figure'); if (v.paused && q.bottom > 0 && q.top < innerHeight && (!f || f.classList.contains('on'))) v.play().catch(() => {}); }), { passive: true }));
 if (MUSIK) { const m = new Audio(MUSIK), b = document.createElement('button'); m.loop = true; m.preload = 'none'; m.volume = .6; b.className = 'suara'; b.setAttribute('aria-label', 'Nyalakan musik'); b.textContent = '♪'; b.onclick = () => { const n = m.paused; n ? m.play().catch(() => {}) : m.pause(); b.classList.toggle('nyala', n); b.setAttribute('aria-label', n ? 'Matikan musik' : 'Nyalakan musik'); }; $('atas').append(b); }
 let jeda;
 document.querySelectorAll('[data-beli]').forEach(a => {
@@ -588,7 +590,7 @@ const petaGerak = () => {
   const p = batas(-r.top / (r.height - innerHeight));
   const q = batas((p - .1) / .88) * 3, k = Math.min(2, Math.floor(q));
   baris.forEach((b, i) => b.style.setProperty('--p', batas(q - i)));
-  if (k !== kini) { kini = k; gambar.forEach((f, i) => { const v = f.querySelector('video'); if (v) i === k && !diam ? v.play().catch(() => {}) : v.pause(); }); baris.forEach((b, i) => { b.classList.toggle('on', i <= k); b.classList.toggle('kini', i === k); }); gambar.forEach((g, i) => { g.classList.toggle('on', i === k); g.classList.toggle('lewat', i < k); g.setAttribute('aria-hidden', i !== k); }); }
+  if (k !== kini) { kini = k; gambar.forEach((f, i) => { const v = f.querySelector('video'); if (v) i === k ? v.play().catch(() => {}) : v.pause(); }); baris.forEach((b, i) => { b.classList.toggle('on', i <= k); b.classList.toggle('kini', i === k); }); gambar.forEach((g, i) => { g.classList.toggle('on', i === k); g.classList.toggle('lewat', i < k); g.setAttribute('aria-hidden', i !== k); }); }
 };
 
 // Kartu mekar dari tumpukan
